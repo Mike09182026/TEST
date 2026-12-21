@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>開發進度與未來預告｜CB Tec</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
+        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" class="active" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">接下來我們在做什麼？</span>
+        <h1><span>開發進度</span>與未來新產品預告</h1>
+        <p class="lead">做完電腦版之後我們沒停下來。下面這幾個是團隊正在排程開發的新東西，先跟大家預告一下，等測穩了就會陸續放上來。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card card-accent">
+            <span class="card-num">開發中 ｜ 手機版</span>
+            <h3>Avalon Mobile（iOS / Android 原生版）</h3>
+            <p>把不到 135 KB 的純 C 核心搬到手機上，以後電腦鎖好的 <code>.JBS</code> 檔案，拿去手機也能直接離線打開。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">開發中 ｜ NAS 與冷備份</span>
+            <h3>CB Tec NAS 自動備份守護工具</h3>
+            <p>給公司私有雲或家裡有架 NAS 的人用：設定好要顧的資料夾，就會在背景自動幫你打包成防竄改的 <code>.JBS</code> 離線備份。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">研究中 ｜ 實體金鑰</span>
+            <h3>接上 FIDO2 / YubiKey 硬體鑰匙</h3>
+            <p>除了照片鑰匙跟綁定電腦，未來也打算支援實體 USB 安全鑰匙，讓極度講究物理安全的人多一層選擇。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">規劃中 ｜ 企業管理工具</span>
+            <h3>公司內部批次派送與專屬域設定工具</h3>
+            <p>幫企業 IT 省去一台一台裝的麻煩，可以快速編譯並派送公司專屬的隔離金鑰域到員工電腦上。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="avalon.html">Avalon</a>
+        <a href="donate.html">研發贊助</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

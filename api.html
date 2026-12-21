@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>API 開發整合｜CB Tec &amp; G3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
+        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" class="active" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">給開發者的原生 API 介接</span>
+        <h1>把 <span>G3 引擎</span> 直接接進你們自己的產品裡</h1>
+        <p class="lead">我們把整顆核心壓在 <code>135 KB</code> 以內，提供乾淨的純 C ABI、CLI 跟 Node Addon，完全不帶任何外部密碼庫，工程師大概一天內就能接完上線。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom: 36px;">
+          <div class="card">
+            <span class="card-num">跨平台純 C 核心</span>
+            <h3>靜態庫、動態庫都好接</h3>
+            <p>提供標準 C99 標頭檔，macOS、Windows x64、Linux、Android NDK 跟 iOS 都能跑，記憶體始終只吃約 19 MiB。</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">大檔不卡死</span>
+            <h3>分塊串流＋斷點續傳</h3>
+            <p>跑 20 GB 以上的大檔也很穩，解密時一定先驗完整個封條才寫檔，檔案如果被竄改絕不會吐出半毀的明文。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">專屬隔離編譯</span>
+            <h3>幫你們公司做獨立金鑰域</h3>
+            <p>簽約企業可以客製編譯你們專屬的內部域指紋，不同客戶間的密文完全互不相通，也不必擔心原始碼外流。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-num">簡單看一下呼叫長怎樣</span>
+          <h3>C 原生串流介面概念範例</h3>
+          <pre style="margin-top:14px; padding:18px; background:#060911; border:1px solid var(--border); border-radius:12px; overflow-x:auto; font-family:Consolas, monospace; font-size:13px; color:#cbd5e1;">// 1. 建立離線上下文（不連網、不綁任何外部密碼庫）
+jba_ctx_t ctx;
+jba_init(&amp;ctx, JBA_MODE_KEYFILE | JBA_MODE_HW_UUID);
+
+// 2. 串流加密打包（產出 48B 統一檔頭 + 密文 + 32B 封條）
+int rc = jba_encrypt_stream(&amp;ctx, "input_folder/", "backup.jbs");
+
+// 3. 雙通道驗封條解密（先確認沒被改過，才會寫出還原檔）
+rc = jba_decrypt_stream(&amp;ctx, "backup.jbs", "restored_folder/");</pre>
+          <div style="margin-top:18px;">
+            <a href="enterprise.html" class="btn btn-primary">想要完整 API 手冊或申請測試 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="technology.html">技術與實測</a>
+        <a href="donate.html">研發贊助</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

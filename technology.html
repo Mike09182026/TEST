@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>技術與實測｜CB Tec &amp; G3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
+        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="technology.html" class="active" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">給工程師與評審看的實測筆記</span>
+        <h1>技術怎麼設計？<span>跑出來的數字給你驗</span></h1>
+        <p class="lead">這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數與排程細節，但會用公認的密碼學理論把原理講清楚；下面所有數字都是用 <code>v3.6.0</code> 正式 <code>-O3</code> 編譯跟 Clang ASan + UBSan 實測跑出來的。</p>
+      </div>
+    </div>
+
+    <!-- Section 4: 6 Pillars -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section-title">底層怎麼做？（純 C 從頭寫，不靠 OpenSSL）</h2>
+        <p class="section-desc">非 RSA 類、非 AES 類，也沒用傳統 S-Box 查表，全部包進我們自己的純 C 原生核心裡。</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-num">重點 01</span>
+            <h3>把加密、雜湊、生鑰匙徹底分家（域分離）</h3>
+            <p>我們照著 Bellare &amp; Rogaway 的域分離跟 NUMS 無後門常數原則，讓對稱串流、256-bit 雜湊／MAC 跟 KDF 各自用互不相干的無理數常數域，避免彼此互相干擾或留下結構弱點。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">重點 02</span>
+            <h3>不用 S-Box 查表，全程恆定時間跑完</h3>
+            <p>傳統查表型 S-Box 容易被快取計時攻擊盯上。我們改用無查表 ARX 加混沌混合，並確保整個軟體流程不走條件分支（Constant-Time），讓駭客量時間也量不出任何線索。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">重點 03</span>
+            <h3>動態大素數模運算，堵死線性與差分分析</h3>
+            <p>在密鑰排程跟雜湊吸收裡加入動態大素數模運算，而且用位元遮罩取代 if/else 判斷，既不會洩漏執行時間，也能把傳統的線性跟差分分析路徑切斷。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">重點 04</span>
+            <h3>故意卡死 GPU 算力的 16 MiB 記憶體牆</h3>
+            <p>KDF 階段會先填滿 <span class="mono">16 MiB</span> 記憶體，再做百萬次隨機跳躍混合。你自己在電腦上用只要不到 0.1 秒，無感得很，但想拿 GPU 叢集離線暴力硬猜的人，馬上就會撞上記憶體頻寬牆。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">重點 05</span>
+            <h3>先加密後認證，對量子算力留足空間</h3>
+            <p>全線用 256-bit 主金鑰、128-bit 隨機初值跟 256-bit 全檔封條，就算未來面對量子 Grover 加速仍有 2<sup>128</sup> 等效抗性。解密一定走雙通道先驗封條再寫檔，檔案被偷改 1 bit 就直接停掉，0 字節落地。</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">重點 06</span>
+            <h3>隱形鑰匙檔＋開機四元件自檢</h3>
+            <p>拿任意檔案當鑰匙也不會在檔頭留記號；資料夾串流封裝直接擋掉 <code>../</code> 路徑穿越；每次打開程式都會用純 JBA-256 交叉檢查 4 個核心元件，只要被人改過 1 bit 就直接鎖死不跑。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Benchmarks -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">實測數據與紅藍攻防紀錄</h2>
+        <p class="section-desc">以下都是在 Apple Silicon（macOS）跟 Windows x64 實際測出來的結果，PoC 階段都可以直接重現驗證。</p>
+
+        <h3 style="margin-bottom: 14px;">實測 1｜速度跟記憶體耗用（0 B – 1 GiB）</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>測什麼</th><th class="center">跑出來的數字</th><th>這代表什麼？</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>純串流核心速度</td><td class="center mono">~208 MiB/s</td><td>單核心純軟體跑，不用靠特定 CPU 加速指令</td></tr>
+              <tr><td>100 MiB 資料夾加密（20 檔×5 MiB）</td><td class="center mono">1.284 秒（77.9 MiB/s）</td><td>完全不產生暫存明文檔傷 SSD，直接邊串流邊封條</td></tr>
+              <tr><td>100 MiB 資料夾解密（雙通道驗封條）</td><td class="center mono">1.982 秒（50.5 MiB/s）</td><td>先確認整個封條都對了，才把資料夾還原出來</td></tr>
+              <tr><td>100 MiB 單檔加密（含 3 次覆寫粉碎原檔）</td><td class="center mono">2.041 秒（49.0 MiB/s）</td><td>連同把原本的明文檔安全覆寫 3 次刪掉的總時間</td></tr>
+              <tr><td>1 GiB 大檔完整處理</td><td class="center mono">21.79 秒（~47 MiB/s）</td><td>大影片或備份檔也能順順跑，還支援斷點續傳</td></tr>
+              <tr><td>1 MiB ～ 1 GiB 峰值記憶體</td><td class="center mono">18.4 – 19.4 MiB</td><td>不管檔案多大，記憶體都鎖在 19 MiB 左右不會爆</td></tr>
+              <tr><td>加密後檔案變大多少？</td><td class="center mono">固定 +80 Bytes</td><td>48B 統一檔頭＋32B 封條，不管 1 KB 還是 10 GB 都一樣</td></tr>
+              <tr><td>16 MiB KDF 單次計算時間</td><td class="center mono">64.7 – 81.4 ms</td><td>人幾乎感覺不到等待，但對 GPU 暴力破解非常痛</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">實測 2｜密碼學統計、雪崩效應與側通道檢查</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>檢查項目</th><th>實測結果</th><th class="center">結果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>恆定時間密鑰排程（跑 2,000 次計時比對）</td><td class="mono">1.000× – 1.046×（理想值 1.00×）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>極端全 0 / 全 1 壓測</td><td>Shannon 熵 <span class="mono">7.9998+ bits/byte</span>、均勻度過關</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>雪崩效應（隨便改 1 個參數）</td><td>Hamming 距離 <span class="mono">126 – 139 / 256 bits</span>（理想值 128）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>相近 IV 獨立性檢查</td><td><span class="mono">100 / 100 組</span> 密鑰流完全不重疊</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>雜湊輸出位元檢查</td><td><span class="mono">256 / 256 bits</span> 全活躍，算完馬上清零</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">實測 3｜記憶體安全與紅隊篡改實戰</h3>
+        <div class="table-wrap" style="margin-bottom: 32px;">
+          <table>
+            <thead>
+              <tr><th>測試項目</th><th>實際怎麼測</th><th class="center">結果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Clang ASan + UBSan 數學與邊界測試</td><td>測恆定時間、雪崩、0B 檔案、記憶體清零</td><td class="center"><span class="pill-pass">6 / 6 PASS</span></td></tr>
+              <tr><td>Clang ASan + UBSan 防禦場景測試</td><td>連錯 1,000 次警戒、2-Pass 零明文落地、中斷偷換檔偵測</td><td class="center"><span class="pill-pass">9 / 9 PASS</span></td></tr>
+              <tr><td>四元件偷改 1 bit＋重簽實戰測試</td><td>故意把 <code>app.asar</code> / CLI / Addon / 主程式各改 1 bit 再重簽 <code>codesign</code></td><td class="center"><span class="pill-pass">4 / 4 全部停擺</span></td></tr>
+              <tr><td>跨版本相容與出貨健檢</td><td><code>v3.5.2 → v3.6.0</code> 解密完全一致；Windows 零外部 DLL；Fuses 鎖死</td><td class="center"><span class="pill-pass">ALL PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>想看更完整的書面報告？</h3>
+          <p>下面這 4 份技術報告我們正在整理最終對外版本，有需要提前索取可以直接聯絡我們：</p>
+          <div class="grid-2" style="margin-top: 14px;">
+            <button class="btn btn-outline" onclick="showToast('這份稽核總報告整理中，需要評估歡迎直接來信索取')">📄 商業發布成熟度與純 JBA 稽核總報告</button>
+            <button class="btn btn-outline" onclick="showToast('差異分析報告整理中，需要評估歡迎直接來信索取')">📄 CB Tec 跟傳統對稱加密差在哪？分析報告</button>
+            <button class="btn btn-outline" onclick="showToast('格密碼互補報告整理中，需要評估歡迎直接來信索取')">📄 CB Tec 跟後量子格密碼怎麼分工？分析報告</button>
+            <button class="btn btn-outline" onclick="showToast('操作手冊整理中，正式發布時會一起放上來')">📄 Avalon 500 / G3 使用者操作手冊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="download.html">下載驗真</a>
+        <a href="enterprise.html">企業與問答</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

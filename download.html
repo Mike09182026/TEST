@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>下載與正版驗真｜Avalon 500 &amp; Avalon-Verify</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
+        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" class="active" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">直接下載 ＆ 自己驗真偽</span>
+        <h1>下載 <span>Avalon 500</span>，也順手驗一下是不是正版</h1>
+        <p class="lead">左邊下載主程式就能馬上試用；右邊我們放了獨立的 <code>Avalon-Verify</code> 檢查工具跟 SHA-256 指紋清單，讓你自己確認載到的檔案 100% 沒被人動過手腳。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2">
+          <!-- Left: Avalon 500 Trial -->
+          <div class="card card-accent">
+            <span class="card-num">主程式下載</span>
+            <h3>免費試用 Avalon 500 v1.0 Trial</h3>
+            <p>所有進階加密模式（獨立密碼／照片鑰匙／硬體 UUID）跟資料夾打包全部開放給你測，規則我們也直接講白：</p>
+            <ul class="clean-list">
+              <li>總共可加密：<strong>5 次</strong></li>
+              <li>單檔或單一資料夾上限：<strong>500 MB</strong></li>
+              <li>試用時間：<strong>3 個月（90 天）</strong></li>
+              <li><strong>解密還原永遠免費、不限次數</strong>，絕不會拿你的舊檔案逼你付費</li>
+            </ul>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;">
+              <button class="btn btn-primary" onclick="showToast('macOS 載點準備上架中：Avalon500_v1.0_Trial.dmg')">
+                ⬇ Avalon500_v1.0_Trial.dmg（macOS Intel / Apple Silicon 通用版）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('Windows 安裝檔準備上架中：Avalon500_Setup_v1.0_Trial.exe')">
+                ⬇ Avalon500_Setup_v1.0_Trial.exe（Windows 10 / 11 x64）
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Avalon-Verify -->
+          <div class="card">
+            <span class="card-num">原廠正版驗真（標準 SHA-256）</span>
+            <h3>獨立檢驗小工具：Avalon-Verify</h3>
+            <p>主程式啟動時會自己用 JBA-256 檢查有沒有被竄改；而這支獨立的 <strong>Avalon-Verify</strong> 則是純用系統內建標準 <strong>SHA-256</strong>（裡面完全沒有 JBA 專有程式碼，Windows 版才 <span class="mono">26 KB</span>），按一下就能掃描安裝檔跟 4 個核心元件，確認是不是我們原廠出的。</p>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;">
+              <button class="btn btn-outline" onclick="showToast('macOS 驗真工具準備上架中：Avalon-Verify_macOS.dmg')">
+                🛡️ Avalon-Verify_macOS.dmg（macOS 通用版）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('Windows 單檔驗真工具準備上架中：Avalon-Verify.exe')">
+                🛡️ Avalon-Verify.exe（Windows 免安裝單檔，26 KB）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('官方 SHA-256 指紋清單會隨正式載點同步公開')">
+                📄 SHA256SUMS_Avalon500_v1.0_Trial.txt（官方公告指紋清單）
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="technology.html">技術與實測</a>
+        <a href="enterprise.html">企業與問答</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

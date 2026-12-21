@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>G3 正式版引擎｜CB Tec</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
+        <a href="g3.html" class="active" data-zh="G3" data-en="G3">G3</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">JBA128G3 v3.6.0 正式核心</span>
+        <h1><span>G3</span>：不限容量、穩跑大檔的正式版核心</h1>
+        <p class="lead">這是 CB Tec 真正用來扛重度工作的無上限版本。不管你要鎖幾 GB 的影片、AI 模型還是整包備份，記憶體都穩穩壓在 19 MiB 左右，中途斷掉也能接續跑。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-3">
+          <div class="card card-accent">
+            <span class="card-num">不限檔案大小</span>
+            <h3>大檔直接上，還支援斷點續傳</h3>
+            <p>拿掉試用版的 500 MB 門檻，處理 1 GB 到幾十 GB 的影音檔、資料庫備份或 AI 模型都沒問題，中途暫停也不用重來。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">記憶體穩在 19 MiB</span>
+            <h3>檔案再大也不會把電腦吃當機</h3>
+            <p>實測從 1 MiB 一路測到 1 GiB，記憶體佔用始終維持在 <span class="mono">18.4 – 19.4 MiB</span>，不會因為檔案太大就把 RAM 吃爆閃退。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">舊檔照樣解得開</span>
+            <h3>跨版本 100% 相容</h3>
+            <p>我們實測過用舊版 <code>v3.5.2</code>（包含硬體 UUID 綁定）鎖的檔案，換到 <code>v3.6.0</code> 一樣 100% 完整解回原檔，不用擔心升級後舊資料變孤兒。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="avalon.html">Avalon</a>
+        <a href="technology.html">技術與實測</a>
+        <a href="api.html">API</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

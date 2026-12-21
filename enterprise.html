@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>企業合作與常見問答｜CB Tec</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
+        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" class="active" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">企業 SDK 合作 ＆ 大家最常問的事</span>
+        <h1>想談企業導入，或有疑問？<span>這裡直接跟你說清楚</span></h1>
+        <p class="lead">不管你是公司想接進自家系統，還是一般用戶擔心密碼忘了或怕刪到原檔，你想問的我們都在下面老實回答。</p>
+      </div>
+    </div>
+
+    <!-- Enterprise SDK -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-3">
+          <div class="card card-accent">
+            <span class="card-num">體積不到 135 KB</span>
+            <h3>很輕、全平台都能接</h3>
+            <p>整個原生核心不到 <span class="mono">135 KB</span>（macOS / Windows / Linux / Android NDK / iOS 都支援），不帶外部開源密碼庫，也不用整天跟著修第三方套件的 CVE 漏洞。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">每間公司各自獨立</span>
+            <h3>幫你們客製「專屬金鑰域」</h3>
+            <p>簽約企業我們可以單獨編譯一組你們自己專用的內部隔離指紋，跟別間公司的密文徹底切開、互不相通，也不必外流原始碼。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">最常拿來用在哪裡？</span>
+            <h3>四個實際落地場景</h3>
+            <ul class="clean-list">
+              <li>保護 AI 模型權重或遊戲素材不被抽走</li>
+              <li>公司內部私有雲、NAS 機密歸檔</li>
+              <li>Web3 冷錢包助記詞的純離線備份</li>
+              <li>跨國研發團隊、法務合約交付</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top: 26px;">
+          <button class="btn btn-primary" onclick="showToast('歡迎直接寄信到 contact@cerbertec.com，跟我們聊聊你們的需求！')">
+            📩 寄信聊聊企業 SDK 評估與測試（contact@cerbertec.com）
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">大家最常問的 4 個問題</h2>
+        <p class="section-desc">不講官腔，直接照實回答。</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Q1：萬一我忘記密碼、弄丟照片鑰匙，或換了新電腦，找你們救得回來嗎？</h3>
+            <p><strong>真的沒辦法。</strong> 我們連後門跟雲端備份都沒有做，原廠手上完全沒有萬能鑰匙。所以拜託一定要自己把密碼跟那張當鑰匙的照片離線備份好！</p>
+          </div>
+          <div class="card">
+            <h3>Q2：用資料夾加密，會把我原本的工作資料夾刪掉嗎？</h3>
+            <p><strong>絕對不會。</strong> 資料夾加密會把你原本的資料夾原封不動留著，另外幫你生出一個 <code>.JBS</code> 加密檔。為了避免弄壞系統，它還會自動跳過隱藏檔、隱藏資料夾跟符號連結，加密前也會先秀出清單給你看。</p>
+          </div>
+          <div class="card">
+            <h3>Q3：我怎麼知道你們不會偷連網路、把我的檔案傳回公司？</h3>
+            <p>程式裡根本沒寫網路傳輸跟回傳追蹤的程式碼。最簡單的驗證方式就是<strong>直接把網路線拔掉、Wi-Fi 關掉</strong>，在完全斷網的電腦上測試加解密跟 <code>Avalon-Verify</code> 驗真，照樣跑得好好的。</p>
+          </div>
+          <div class="card">
+            <h3>Q4：為什麼對外驗真用標準 SHA-256，程式裡面自檢卻用自家的 JBA-256？</h3>
+            <p>因為分工不同：<strong>對外驗安裝檔</strong>用大家熟悉的標準 SHA-256，你隨便開系統終端機或用 <code>Avalon-Verify</code> 都能自己對指紋；而<strong>程式裡面的加解密跟開機自檢</strong>則堅持 100% 用自家 JBA 核心，既不依賴外部套件，也能保護專有演算法。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="technology.html">技術與實測</a>
+        <a href="download.html">下載驗真</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

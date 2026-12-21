@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>安全通報｜CB Tec</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
+        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" class="active" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">SECURITY ADVISORIES</span>
+        <h1><span>安全通報</span>：最近外面到底發生了什麼事？</h1>
+        <p class="lead">我們會定期整理美國 CISA、NIST 發布的公開資安警告，以及實際發生的暴力破解與套件漏洞案例，順便用白話告訴你該怎麼保護硬碟裡的檔案。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card card-accent">
+            <span class="card-num">CISA 提醒 ｜ 先偷走、以後再解</span>
+            <h3>駭客現在不只勒索，還會直接偷走你的備份檔</h3>
+            <p>美國網路安全局（CISA）一直提醒大家，很多攻擊者現在會先把沒鎖好或密碼太弱的靜態備份偷走，就算今天解不開，也等以後算力更強再慢慢破。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：直接用 256-bit 後量子對稱鎖碼打包，連檔名跟子資料夾結構一起藏乾淨。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">NIST 建議 ｜ 別等量子電腦真的來了才動手</span>
+            <h3>重要檔案如果打算保存好幾年，現在就該升級保護</h3>
+            <p>美國國家標準局（NIST）最近一直在催公私部門加快汰換舊加密法，特別是研發、法務、財務這些要保存很久的敏感資料。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：就算面對未來的量子加速搜尋仍有 2<sup>128</sup> 等效抗性，跟網路層的格密碼正好一外一內互相配合。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">算力變化 ｜ GPU 暴力猜密碼越來越快</span>
+            <h3>只設一組自己背得起來的密碼，其實很不保險</h3>
+            <p>現在拿多張顯卡組起來離線硬猜密碼的速度快得嚇人，傳統只做淺層雜湊的壓縮檔或加密工具，短密碼常常幾分鐘就被撞開。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：把 KDF 加上 16 MiB 記憶體牆卡死顯卡算力，還能順手多加一張照片當 256-bit 隱形鑰匙或綁定這台電腦。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">套件風險 ｜ 大家用同一個開源庫的麻煩</span>
+            <h3>底層套件一爆出 CVE，一整票軟體跟著亮紅燈</h3>
+            <p>這幾年常見的開源加密套件每隔一段時間就會爆出高風險漏洞，很多公司光是追更新補洞就疲於奔命。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：我們整顆核心都用純 C 從零自己寫，完全沒裝 OpenSSL 或其他外部密碼庫，徹底避開這類供應鏈地雷。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original US Government Sources -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">近期美國官方公開通報原文（CISA / NIST）</h2>
+        <p class="section-desc">不想只聽我們說？下面附上美國政府機構的公開通報原文，可以直接點進去核對。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>單位 / 編號</th>
+                <th>日期</th>
+                <th>原文標題與重點</th>
+                <th class="center">看官方原文</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-293A</span></td>
+                <td>2026-10-20</td>
+                <td><strong>#StopRansomware: SafePay Ransomware</strong><br>CISA 聯合國際夥伴警告 SafePay 勒索集團已波及全球約 600 個受害者，專挑外洩的 VPN 帳密下手、順手刪掉備份並進行雙重勒索。</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 CISA 原文 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-222A</span></td>
+                <td>2026-08-10</td>
+                <td><strong>#StopRansomware: Gunra Ransomware</strong><br>針對政府與關鍵設施的雙重勒索通報，CISA 在建議裡特別強調一定要做好「離線、不可被改動」的獨立備份。</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 CISA 原文 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">NISTIR 8547</span></td>
+                <td>2026-10</td>
+                <td><strong>Transition to Post-Quantum Cryptography Standards</strong><br>NIST 正式釋出的後量子遷移路線圖，明確列出 RSA、ECDSA 等舊標準該怎麼一步步退場。</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 NIST 原文 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>NIST / NSA</strong><br><span class="mono">PQC Statement</span></td>
+                <td>2026-12</td>
+                <td><strong>Urgent Post-Quantum Migration Guidance</strong><br>NIST 與美國國安單位共同喊話，提醒公私部門加快把高機密與長期保存的資料往抗量子架構遷移。</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 NIST 原文 ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="technology.html">技術與實測</a>
+        <a href="download.html">下載驗真</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
