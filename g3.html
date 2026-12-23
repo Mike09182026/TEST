@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>G3 正式版引擎｜CB Tec</title>
+  <title>JBA256G3 v1.0 正式版引擎｜CB Tec</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
       </nav>
       <div class="nav-actions">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
       </div>
     </div>
   </header>
@@ -37,30 +37,58 @@
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">JBA128G3 v3.6.0 正式核心</span>
-        <h1><span>G3</span>：不限容量、穩跑大檔的正式版核心</h1>
-        <p class="lead">這是 CB Tec 真正用來扛重度工作的無上限版本。不管你要鎖幾 GB 的影片、AI 模型還是整包備份，記憶體都穩穩壓在 19 MiB 左右，中途斷掉也能接續跑。</p>
+        <span class="badge">JBA256G3 v1.0 正式完整版・100% 純原生不到 1 MB</span>
+        <h1><span>JBA256G3 v1.0</span>：不限容量、秒開穩跑的純原生加密引擎</h1>
+        <p class="lead">這是 CB Tec 真正用來扛重度日常與企業工作的無上限正式版。脫離 Electron 與外部密碼庫，Windows 單檔僅 291 KB、macOS 雙架構 866 KB、Linux 101 KB；從幾 KB 的合約到幾十 GB 的影音與 AI 模型都能順暢處理，記憶體始終穩在約 33.3 MiB。</p>
       </div>
     </div>
 
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <div class="grid-3">
+        <div class="grid-3" style="margin-bottom: 24px;">
           <div class="card card-accent">
-            <span class="card-num">不限檔案大小</span>
-            <h3>大檔直接上，還支援斷點續傳</h3>
-            <p>拿掉試用版的 500 MB 門檻，處理 1 GB 到幾十 GB 的影音檔、資料庫備份或 AI 模型都沒問題，中途暫停也不用重來。</p>
+            <span class="card-num">不到 1 MB 純原生秒開</span>
+            <h3>零 Electron・零外部密碼庫</h3>
+            <p>正式版直接呼叫系統原生介面：Windows 單檔 <span class="mono">291 KB</span> 免安裝、macOS Universal <span class="mono">866 KB</span>、Linux <span class="mono">101 KB</span>，點開毫秒啟動，不藏任何網路模組與第三方加密庫。</p>
           </div>
           <div class="card">
-            <span class="card-num">記憶體穩在 19 MiB</span>
-            <h3>檔案再大也不會把電腦吃當機</h3>
-            <p>實測從 1 MiB 一路測到 1 GiB，記憶體佔用始終維持在 <span class="mono">18.4 – 19.4 MiB</span>，不會因為檔案太大就把 RAM 吃爆閃退。</p>
+            <span class="card-num">不限容量・記憶體常數</span>
+            <h3>穩跑大檔，支援斷點續傳</h3>
+            <p>拿掉試用版的 500 MB 限制，實測 1 GiB 大檔約 <span class="mono">21.79 秒</span>跑完；1 MiB 到 1 GiB 峰值記憶體（RSS）都穩壓在 <span class="mono">~33.3 MiB</span>（32 MiB KDF 階段，串流常數），絕不因檔大吃爆記憶體。</p>
           </div>
           <div class="card">
-            <span class="card-num">舊檔照樣解得開</span>
-            <h3>跨版本 100% 相容</h3>
-            <p>我們實測過用舊版 <code>v3.5.2</code>（包含硬體 UUID 綁定）鎖的檔案，換到 <code>v3.6.0</code> 一樣 100% 完整解回原檔，不用擔心升級後舊資料變孤兒。</p>
+            <span class="card-num">舊檔照樣 100% 解得開</span>
+            <h3>向下相容，不怕資料變孤兒</h3>
+            <p>跨版本實測已確認：用早期版本（包含舊密碼格式與資料夾容器）鎖好的 <code>.JBS</code> 檔案，換到 <code>JBA256G3 v1.0</code> 一樣 100% 位元組完整還原。</p>
           </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 28px;">
+          <div class="card">
+            <span class="card-num">32 MiB 雙階段 KDF × 多因子</span>
+            <h3>把離線暴力門檻拉高 2.3 倍</h3>
+            <p>採用 32 MiB 雙階段抗側通道記憶體硬化 KDF（單次約 <span class="mono">146.3 ms</span>），並強制要求密碼搭配獨立檔案密碼、實體檔案憑證或本機綁定至少一項，單檔固定開銷不到 <span class="mono">150 Bytes</span>。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">貼心防呆設計</span>
+            <h3>雙擊直接解密，同名自動 <code>(1)</code></h3>
+            <p>支援直接雙擊 <code>.JBS</code> 檔進入解密流程。資料夾加密與解密預設保留原項並提供確認刪除選項；同目錄遇到同名時自動另存為 <code>專案資料夾 (1)</code>，絕不覆蓋你的既有工作檔案。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">三平台啟動自檢</span>
+            <h3>遭偷改 1 bit 立刻紅屏停擺</h3>
+            <p>每次啟動都在毫秒內完成純 JBA-256 完整性自我檢查，一旦發現執行檔遭未授權修改就立即鎖死停用加解密，官網另附標準 SHA-256 的 <code>JBA256G3-Verify</code> 讓你交叉驗真。</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          貼心提醒：CB Tec 嚴格做到零後門、零雲端金鑰代管，我們沒有萬能鑰匙。如果開啟「綁定本機」模式，請務必在更換電腦硬體前先解密解除綁定；高機密檔案建議再搭配獨立檔案密碼或高熵檔案憑證。
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top: 24px;">
+          <a href="download.html" class="btn btn-primary">先下載 JBA256G3 Trial v1.0 免費體驗 →</a>
+          <a href="technology.html" class="btn btn-outline">查看完整 12 項實測數據</a>
+          <a href="enterprise.html" class="btn btn-outline">詢問正式版與企業 SDK 授權</a>
         </div>
       </div>
     </section>

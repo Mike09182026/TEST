@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>企業合作與常見問答｜CB Tec</title>
+  <title>企業商業評估、B2B SDK 與常見問答｜CB Tec</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
       </nav>
       <div class="nav-actions">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
       </div>
     </div>
   </header>
@@ -37,41 +37,140 @@
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">企業 SDK 合作 ＆ 大家最常問的事</span>
-        <h1>想談企業導入，或有疑問？<span>這裡直接跟你說清楚</span></h1>
-        <p class="lead">不管你是公司想接進自家系統，還是一般用戶擔心密碼忘了或怕刪到原檔，你想問的我們都在下面老實回答。</p>
+        <span class="badge">給老闆、採購、IT 主管與一般用戶的透明說明</span>
+        <h1>想談<span>企業導入</span>，或有疑問？這裡一次說清楚</h1>
+        <p class="lead">這頁不用你先懂密碼學公式：上面先用白話幫老闆和主管算清楚商業效益、導入流程與成本差別；下面則老實回答大家最常問的 4 個實務問題。</p>
       </div>
     </div>
 
-    <!-- Enterprise SDK -->
+    <!-- Business Value: 4 Pillars -->
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <div class="grid-3">
+        <h2 class="section-title">站在公司營運的角度，導入 CB Tec 直接解決哪 4 件事？</h2>
+        <p class="section-desc">多數企業不是沒有買防毒或防火牆，而是「檔案一旦被複製到隨身碟、外包筆電或離線備份，就徹底失控」。</p>
+        <div class="grid-4" style="margin-bottom: 36px;">
+          <div class="card">
+            <span class="card-num">效益 01 ｜ 離職與外包防帶走</span>
+            <h3>核心資產離開公司也打不開</h3>
+            <p>研發圖檔、報價底價或 AI 模型權重，可以直接鎖成「指定檔案憑證＋本機綁定」，即使檔案被偷偷拷貝出去，換台電腦或少了憑證一樣打不開。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">效益 02 ｜ 省下 CVE 救火人事費</span>
+            <h3>告別開源加密套件連環修補</h3>
+            <p>原生核心零 OpenSSL、零 BoringSSL、零 Electron 依賴，不會每次開源界爆出高風險漏洞，工程師就得全體緊急加班更新重發版。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">效益 03 ｜ 零雲端月費與外洩風險</span>
+            <h3>廠區內網拔掉網路線也能跑</h3>
+            <p>不用把公司機密上傳第三方雲端，也沒有按人頭計算的雲端金鑰月租費，特別適合對資安合規與機密不離廠要求嚴格的環境。</p>
+          </div>
           <div class="card card-accent">
-            <span class="card-num">體積不到 135 KB</span>
-            <h3>很輕、全平台都能接</h3>
-            <p>整個原生核心不到 <span class="mono">135 KB</span>（macOS / Windows / Linux / Android NDK / iOS 都支援），不帶外部開源密碼庫，也不用整天跟著修第三方套件的 CVE 漏洞。</p>
-          </div>
-          <div class="card">
-            <span class="card-num">每間公司各自獨立</span>
-            <h3>幫你們客製「專屬金鑰域」</h3>
-            <p>簽約企業我們可以單獨編譯一組你們自己專用的內部隔離指紋，跟別間公司的密文徹底切開、互不相通，也不必外流原始碼。</p>
-          </div>
-          <div class="card">
-            <span class="card-num">最常拿來用在哪裡？</span>
-            <h3>四個實際落地場景</h3>
-            <ul class="clean-list">
-              <li>保護 AI 模型權重或遊戲素材不被抽走</li>
-              <li>公司內部私有雲、NAS 機密歸檔</li>
-              <li>Web3 冷錢包助記詞的純離線備份</li>
-              <li>跨國研發團隊、法務合約交付</li>
-            </ul>
+            <span class="card-num">效益 04 ｜ 極輕導入、公司專屬隔離</span>
+            <h3>&lt; 135 KB 核心＋專屬私有金鑰域</h3>
+            <p>全平台原生 SDK 體積不到 135 KB，我們還能為簽約企業編譯獨立專屬的內部域隔離指紋，跟別間公司的密文徹底隔開、不外流原始碼。</p>
           </div>
         </div>
-        <div style="margin-top: 26px;">
-          <button class="btn btn-primary" onclick="showToast('歡迎直接寄信到 contact@cerbertec.com，跟我們聊聊你們的需求！')">
-            📩 寄信聊聊企業 SDK 評估與測試（contact@cerbertec.com）
+
+        <!-- 4 Industry Playbooks -->
+        <h2 class="section-title">四大行業實際怎麼用？</h2>
+        <p class="section-desc">不管是軟體研發、專業顧問、傳統製造還是數位資產託管，都能直接套用現成做法。</p>
+        <div class="grid-2" style="margin-bottom: 36px;">
+          <div class="card">
+            <span class="card-num">場景 01 ｜ AI 研發與遊戲工作室</span>
+            <h3>保護模型權重、訓練集與遊戲美術資產</h3>
+            <p>數 GB 的 AI 模型與未公開美術包，用 <code>JBA256G3 v1.0</code> 串流封裝，記憶體穩在 ~33.3 MiB 不卡機，外包交付或測試包發放都能加上專屬憑證防抽離。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">場景 02 ｜ 法務、會計與跨國顧問</span>
+            <h3>整包盡職調查與機密合約安全交付</h3>
+            <p>把整個專案資料夾直接打包成單一 <code>.JBS</code>，連裡面的子目錄跟檔案名稱全都藏乾淨，客戶端免裝肥大軟體（不到 1 MB 秒開）就能驗封條還原。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">場景 03 ｜ 製造業、IC 設計與內網 NAS</span>
+            <h3>斷網廠區歸檔與跨部門機密留存</h3>
+            <p>完全不連網、零遙測的特性，讓 Air-Gapped 斷網產線電腦與公司私有 NAS 備份可以直接上線，資料夾預設保留原檔且同名自動另存 <code>(1)</code>，不怕員工誤蓋。</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">場景 04 ｜ 金融機構與 Web3 資產託管</span>
+            <h3>冷錢包助記詞離線備份（Avalon ColdKey）</h3>
+            <p>Web3 私鑰與助記詞可採用獨立產品 <a href="avalon.html" style="color:var(--accent); font-weight:700;">Avalon ColdKey</a> 進行純斷網多因子冷備份；需要合規認證的受監管金融場景，也可洽談另行規劃的 B2B 雙模式企業客製方案。</p>
+          </div>
+        </div>
+
+        <!-- Business Cost Comparison Table -->
+        <h2 class="section-title">採購評估表：為什麼不直接用「免費開源加密套件」？</h2>
+        <p class="section-desc">「免費的」往往最貴在後續維護、外殼體積跟出事成本，這張表幫採購跟技術主管一起核對。</p>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr>
+                <th>公司最在意的評估點</th>
+                <th class="center">自包免費開源套件<br>（如 OpenSSL＋Electron）</th>
+                <th class="center">商用雲端加密服務<br>（SaaS 訂閱制）</th>
+                <th class="center col-highlight">CB Tec / JBA256G3 v1.0 企業版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>開源套件 CVE 漏洞修補負擔</td>
+                <td class="center">❌ 每次爆洞都要緊急重編重測</td>
+                <td class="center">⚠️ 依賴廠商雲端端點更新</td>
+                <td class="center col-highlight">✅ 零外部密碼庫依賴，免追開源補丁</td>
+              </tr>
+              <tr>
+                <td>軟體體積與員工電腦部署門檻</td>
+                <td class="center">⚠️ 常超過 100 MB、吃 RAM</td>
+                <td class="center">⚠️ 需綁定帳號與網路權限</td>
+                <td class="center col-highlight">✅ 桌面不到 1 MB／SDK &lt; 135 KB，免裝即跑</td>
+              </tr>
+              <tr>
+                <td>完全斷網（Air-Gapped）廠區可用？</td>
+                <td class="center">✅ 可自行魔改</td>
+                <td class="center">❌ 斷網常無法驗證授權</td>
+                <td class="center col-highlight">✅ 100% 純離線運作，拔網路線照跑</td>
+              </tr>
+              <tr>
+                <td>不同公司之間的密文隔離</td>
+                <td class="center">❌ 大家都用同一套公開格式</td>
+                <td class="center">⚠️ 金鑰多半托管在雲端</td>
+                <td class="center col-highlight">✅ 可客製企業專屬私有金鑰域，天然隔離</td>
+              </tr>
+              <tr>
+                <td>紅隊安全報告與專屬技術窗口</td>
+                <td class="center">❌ 無原廠擔保，出事自己扛</td>
+                <td class="center">⚠️ 高階方案通常價格昂貴</td>
+                <td class="center col-highlight">✅ 簽 NDA 即可審閱完整紅隊報告與 PoC 協助</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3-Step Onboarding Process -->
+        <h2 class="section-title">透明 3 步驟企業導入流程</h2>
+        <p class="section-desc">不強迫一開始就簽大合約，先讓你們內部實際摸得到、測得過再談正式授權。</p>
+        <div class="grid-3" style="margin-bottom: 26px;">
+          <div class="card">
+            <span class="card-num">步驟 01 ｜ 免費先試用</span>
+            <h3>先拿試用版跑實際檔案</h3>
+            <p>直接去下載 <a href="download.html" style="color:var(--accent); font-weight:700;">JBA256G3 Trial v1.0</a>，丟你們自己的測試資料夾跟大檔進去跑看看速度、介面跟斷網驗真，完全不用先付費。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">步驟 02 ｜ 簽 NDA 深度驗測</span>
+            <h3>審閱紅隊報告＋SDK PoC 測試包</h3>
+            <p>確認方向吻合後簽署保密協議（NDA），我們提供完整獨立紅隊密碼分析複測報告、純原生 SDK 評估包與技術規格給你們團隊實測。</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">步驟 03 ｜ 專屬客製交付</span>
+            <h3>編譯公司專屬私有金鑰域上線</h3>
+            <p>依照貴公司平台（Win／macOS／Linux／Android NDK／iOS）編譯獨立專屬的私有金鑰域版本，快速上線無後顧之憂。</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button class="btn btn-primary" onclick="showToast('歡迎直接寄信到 contact@cerbertec.com，索取 NDA 紅隊報告與企業評估包！')">
+            📩 聯絡企業導入窗口（contact@cerbertec.com）
           </button>
+          <a href="api.html" class="btn btn-outline">查看原生 SDK / API 介接說明</a>
+          <a href="technology.html" class="btn btn-outline">查看公開實測數據</a>
         </div>
       </div>
     </section>
@@ -79,24 +178,24 @@
     <!-- FAQ -->
     <section class="section">
       <div class="container">
-        <h2 class="section-title">大家最常問的 4 個問題</h2>
-        <p class="section-desc">不講官腔，直接照實回答。</p>
+        <h2 class="section-title">大家最常問的 4 個問題（精選 FAQ）</h2>
+        <p class="section-desc">不講官腔，直接把所有安全邊界跟使用細節照實說清楚。</p>
         <div class="grid-2">
           <div class="card">
-            <h3>Q1：萬一我忘記密碼、弄丟照片鑰匙，或換了新電腦，找你們救得回來嗎？</h3>
-            <p><strong>真的沒辦法。</strong> 我們連後門跟雲端備份都沒有做，原廠手上完全沒有萬能鑰匙。所以拜託一定要自己把密碼跟那張當鑰匙的照片離線備份好！</p>
+            <h3>Q1：密碼、檔案憑證遺失，或換電腦了，原廠能幫忙解開嗎？</h3>
+            <p><strong>絕對不行。</strong> CB Tec 嚴守零後門與零雲端金鑰代管原則，我們原廠手上沒有任何萬能鑰匙。請務必離線妥善備份你的密碼與指定憑證檔；如果有勾選「綁定本機」，請記得在<strong>更換硬體前先解密解除綁定</strong>。</p>
           </div>
           <div class="card">
-            <h3>Q2：用資料夾加密，會把我原本的工作資料夾刪掉嗎？</h3>
-            <p><strong>絕對不會。</strong> 資料夾加密會把你原本的資料夾原封不動留著，另外幫你生出一個 <code>.JBS</code> 加密檔。為了避免弄壞系統，它還會自動跳過隱藏檔、隱藏資料夾跟符號連結，加密前也會先秀出清單給你看。</p>
+            <h3>Q2：資料夾加密／解密會誤刪原本的檔案，或把已存在的資料夾覆蓋掉嗎？</h3>
+            <p><strong>絕不會自動誤刪或覆蓋。</strong> 資料夾加密預設保留原目錄完整不動，等加密驗證完成後，再讓你視需要點選確認是否刪除原資料夾；資料夾解密完成後也一樣（預設保留原 <code>.JBS</code> 備份檔，可確認刪除）。如果同目錄下已經有同名資料夾或檔案，解密時會<strong>自動加序號另存（例如 <code>專案資料夾 (1)</code>）</strong>，絕不覆蓋既有檔案；此外也會自動略過所有隱藏檔、隱藏目錄、符號連結與系統風險檔，並在加密前明確列出掃描統計。</p>
           </div>
           <div class="card">
-            <h3>Q3：我怎麼知道你們不會偷連網路、把我的檔案傳回公司？</h3>
-            <p>程式裡根本沒寫網路傳輸跟回傳追蹤的程式碼。最簡單的驗證方式就是<strong>直接把網路線拔掉、Wi-Fi 關掉</strong>，在完全斷網的電腦上測試加解密跟 <code>Avalon-Verify</code> 驗真，照樣跑得好好的。</p>
+            <h3>Q3：怎麼證明 CB Tec 不會偷偷連網回傳我的檔案？</h3>
+            <p>純原生執行檔體積不到 1 MB，而且裡面根本沒有任何網路通訊模組與遙測追蹤機制。最直接的驗證方法就是<strong>把網路線拔掉、關掉 Wi-Fi</strong>，在實體斷網（Air-Gapped）的電腦上完成全部加解密跟 <code>JBA256G3-Verify</code> 正版驗真。</p>
           </div>
           <div class="card">
-            <h3>Q4：為什麼對外驗真用標準 SHA-256，程式裡面自檢卻用自家的 JBA-256？</h3>
-            <p>因為分工不同：<strong>對外驗安裝檔</strong>用大家熟悉的標準 SHA-256，你隨便開系統終端機或用 <code>Avalon-Verify</code> 都能自己對指紋；而<strong>程式裡面的加解密跟開機自檢</strong>則堅持 100% 用自家 JBA 核心，既不依賴外部套件，也能保護專有演算法。</p>
+            <h3>Q4：為什麼公開驗真用 SHA-256，程式內部自檢卻用純 JBA-256？</h3>
+            <p>因為兩者各司其職：<strong>對外驗包</strong>採用國際通用的 SHA-256，讓任何人直接用系統內建指令或 <code>JBA256G3-Verify</code> 就能獨立核對下載檔真偽；<strong>程式內部加解密與啟動自檢</strong>則堅持 100% 純自研 JBA 架構，既杜絕外部密碼庫依賴，也能避免專有演算法對外暴露。</p>
           </div>
         </div>
       </div>

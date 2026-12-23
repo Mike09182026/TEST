@@ -29,7 +29,7 @@
       </nav>
       <div class="nav-actions">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
       </div>
     </div>
   </header>
@@ -39,7 +39,7 @@
       <div class="container">
         <span class="badge">接下來我們在做什麼？</span>
         <h1><span>開發進度</span>與未來新產品預告</h1>
-        <p class="lead">做完電腦版之後我們沒停下來。下面這幾個是團隊正在排程開發的新東西，先跟大家預告一下，等測穩了就會陸續放上來。</p>
+        <p class="lead">把三平台不到 1 MB 的純原生 <code>JBA256G3 v1.0</code> 磨穩之後，我們沒有停下來。下面這幾個是團隊正在開發與規劃中的下一步，等我們實測過關就會陸續開放。</p>
       </div>
     </div>
 
@@ -47,24 +47,24 @@
       <div class="container">
         <div class="grid-2">
           <div class="card card-accent">
-            <span class="card-num">開發中 ｜ 手機版</span>
-            <h3>Avalon Mobile（iOS / Android 原生版）</h3>
-            <p>把不到 135 KB 的純 C 核心搬到手機上，以後電腦鎖好的 <code>.JBS</code> 檔案，拿去手機也能直接離線打開。</p>
+            <span class="card-num">重點獨立產品 ｜ Web3 冷備份</span>
+            <h3>Avalon ColdKey（冷錢包助記詞離線備份）</h3>
+            <p>專為 Web3 助記詞與核心私鑰打造的純離線冷備份產品，沿用 CB Tec 32 MiB 雙階段 KDF 與隱形檔案憑證，在完全斷網環境下完成封裝與還原。<a href="avalon.html" style="color:var(--accent); font-weight:700;">看 Avalon ColdKey 介紹 →</a></p>
           </div>
           <div class="card">
-            <span class="card-num">開發中 ｜ NAS 與冷備份</span>
-            <h3>CB Tec NAS 自動備份守護工具</h3>
-            <p>給公司私有雲或家裡有架 NAS 的人用：設定好要顧的資料夾，就會在背景自動幫你打包成防竄改的 <code>.JBS</code> 離線備份。</p>
+            <span class="card-num">開發中 ｜ 行動端原生支援</span>
+            <h3>Android（純 SAF 零危險權限）與 iOS 原生版</h3>
+            <p>把不到 135 KB 的純原生核心延伸到手機端（Android 採純 SAF 儲存架構、不索取多餘危險權限），讓電腦打包好的 <code>.JBS</code> 檔案在手機上也能離線開啟。</p>
           </div>
           <div class="card">
-            <span class="card-num">研究中 ｜ 實體金鑰</span>
-            <h3>接上 FIDO2 / YubiKey 硬體鑰匙</h3>
-            <p>除了照片鑰匙跟綁定電腦，未來也打算支援實體 USB 安全鑰匙，讓極度講究物理安全的人多一層選擇。</p>
+            <span class="card-num">開發與研究中 ｜ 備份與硬體金鑰</span>
+            <h3>NAS 自動備份守護工具 ＆ FIDO2 / YubiKey 支援</h3>
+            <p>幫企業私有雲或家用 NAS 自動排程把指定資料夾打包成防竄改 <code>.JBS</code> 離線備份；並研究整合實體 USB 安全金鑰，讓重視物理隔離的使用者多一道防線。</p>
           </div>
           <div class="card">
-            <span class="card-num">規劃中 ｜ 企業管理工具</span>
-            <h3>公司內部批次派送與專屬域設定工具</h3>
-            <p>幫企業 IT 省去一台一台裝的麻煩，可以快速編譯並派送公司專屬的隔離金鑰域到員工電腦上。</p>
+            <span class="card-num">B2B 企業專案規劃 ｜ 合規與派送</span>
+            <h3>受監管金融雙模式客製 ＆ 企業批次部署工具</h3>
+            <p>針對需要合規認證的金融與政府場景，規劃 B2B 雙模式企業客製方案（尚未納入目前單機發行版），並提供 IT 團隊快速派送企業專屬私有金鑰域的部署工具。</p>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>互動試玩｜CB Tec &amp; Avalon 500</title>
+  <title>互動試玩｜CB Tec &amp; JBA256G3</title>
   <link rel="stylesheet" href="styles.css">
   <style>
     .demo-box { display: flex; flex-direction: column; gap: 14px; }
@@ -16,7 +16,7 @@
     .pill-opt.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .sim-output {
       padding: 16px; border-radius: 12px; background: #0f172a; color: #e2e8f0;
-      font-family: Consolas, monospace; font-size: 13px; line-height: 1.6;
+      font-family: Consolas, monospace; font-size: 13px; line-height: 1.65;
     }
     .sim-alert {
       padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
@@ -52,7 +52,7 @@
       </nav>
       <div class="nav-actions">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
       </div>
     </div>
   </header>
@@ -61,8 +61,8 @@
     <div class="page-header">
       <div class="container">
         <span class="badge">不用下載，先點點看</span>
-        <h1>花 30 秒<span>自己點點看</span>，馬上懂它在幹嘛</h1>
-        <p class="lead">這頁純粹在你的瀏覽器裡模擬流程（不會上傳任何東西），讓你先玩看看加密、抓竄改跟大檔記憶體的差別。</p>
+        <h1>花 30 秒<span>自己點點看</span>，馬上懂 JBA256G3 在幹嘛</h1>
+        <p class="lead">這頁純粹在你的瀏覽器裡模擬操作流程（不會上傳任何資料），讓你先體會多因子鎖檔、防竄改攔截、同名零覆蓋跟大檔記憶體的差別。</p>
       </div>
     </div>
 
@@ -76,28 +76,29 @@
           <div class="grid-2">
             <div style="display:flex; flex-direction:column; gap:14px;">
               <div>
-                <strong style="font-size:13px;">1. 先選一個假想檔案：</strong>
+                <strong style="font-size:13px;">1. 先選一個假想檔案或資料夾：</strong>
                 <div class="pill-group" id="target-group" style="margin-top:6px;">
                   <button class="pill-opt active" onclick="setTarget(this, '機密合約.pdf')">📄 機密合約.pdf</button>
-                  <button class="pill-opt" onclick="setTarget(this, '工作專案資料夾/')">📁 工作專案資料夾/</button>
+                  <button class="pill-opt" onclick="setTarget(this, '專案資料夾/')">📁 專案資料夾/</button>
                 </div>
               </div>
               <div>
-                <strong style="font-size:13px;">2. 再挑你要加的第二道鎖：</strong>
+                <strong style="font-size:13px;">2. 再挑你要強制搭配的第二道憑證：</strong>
                 <div class="pill-group" id="mode-group" style="margin-top:6px;">
-                  <button class="pill-opt active" onclick="setMode(this, '照片隱形鑰匙')">🖼️ 拿一張照片當鑰匙</button>
-                  <button class="pill-opt" onclick="setMode(this, '硬體 UUID 綁定')">💻 綁定這台電腦</button>
-                  <button class="pill-opt" onclick="setMode(this, '獨立第二密碼')">🔑 多設一組密碼</button>
+                  <button class="pill-opt active" onclick="setMode(this, '指定照片／檔案憑證')">🖼️ 拿一張照片當憑證</button>
+                  <button class="pill-opt" onclick="setMode(this, '綁定本機')">💻 只准這台電腦開</button>
+                  <button class="pill-opt" onclick="setMode(this, '獨立檔案密碼')">🔑 多設一組獨立密碼</button>
                 </div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
                 <button class="btn btn-primary btn-sm" onclick="runEncryptSim()">▶ 試著加密看看</button>
                 <button class="btn btn-outline btn-sm" onclick="runTamperSim()">⚠️ 假裝駭客偷改 1 bit</button>
+                <button class="btn btn-outline btn-sm" onclick="runDecryptSim()">🔓 模擬同名解密還原</button>
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:10px;">
               <div id="sim-status" class="sim-alert">還沒開始，先按左邊的「試著加密看看」</div>
-              <div id="sim-log" class="sim-output">等你的操作...<br>打包出來的會是：統一 48B 無線索檔頭 + 256-bit 密文 + 32B 全檔封條</div>
+              <div id="sim-log" class="sim-output">等你的操作...<br>打包特性：固定極低開銷（&lt; 150 Bytes）＋統一無線索封裝外觀＋256-bit 全檔認證封條</div>
             </div>
           </div>
         </div>
@@ -111,11 +112,11 @@
           <div class="grid-2" style="margin-top:8px;">
             <div>
               <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <span><strong>CB Tec / G3 吃的記憶體</strong>（永遠固定）</span>
-                <span class="mono" id="cb-mem">19.1 MiB</span>
+                <span><strong>CB Tec / JBA256G3 峰值記憶體</strong>（32 MiB KDF，串流常數）</span>
+                <span class="mono" id="cb-mem">~33.3 MiB</span>
               </div>
-              <div class="bar-track"><div class="bar-fill" style="width:8%; background:var(--accent);"></div></div>
-              <p style="margin-top:6px; font-size:12px;">大概需要時間：<strong id="cb-time">約 2.0 秒</strong></p>
+              <div class="bar-track"><div class="bar-fill" style="width:10%; background:var(--accent);"></div></div>
+              <p style="margin-top:6px; font-size:12px;">大概需要時間：<strong id="cb-time">約 2.0 秒</strong>（支援斷點續傳）</p>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:13px;">
@@ -130,13 +131,14 @@
 
         <!-- 3. 20 秒安全防護推薦小測驗 -->
         <div class="card demo-box">
-          <span class="card-num">試玩 03 ｜ 不知道該用哪個模式？</span>
+          <span class="card-num">試玩 03 ｜ 不知道該選哪一個版本或模式？</span>
           <h3>選一個最像你的情況，直接告訴你怎麼配</h3>
           <p>點下面其中一個選項：</p>
           <div class="pill-group">
-            <button class="pill-opt" onclick="showRec('personal')">👤 我只想把私人照片或合約鎖好，不想放雲端</button>
+            <button class="pill-opt" onclick="showRec('personal')">👤 我想把私人照片、合約或整個專案資料夾離線鎖好</button>
             <button class="pill-opt" onclick="showRec('laptop')">💻 筆電常常帶出門，怕弄丟被人拆硬碟看資料</button>
-            <button class="pill-opt" onclick="showRec('b2b')">🏢 我們公司要做系統整合、保護 AI 模型或資產</button>
+            <button class="pill-opt" onclick="showRec('web3')">🪙 我要離線冷備份 Web3 錢包助記詞或私鑰</button>
+            <button class="pill-opt" onclick="showRec('b2b')">🏢 我們公司要做系統整合、保護 AI 模型或核心檔案</button>
           </div>
           <div id="rec-box" class="sim-alert" style="display:none;"></div>
         </div>
@@ -159,7 +161,7 @@
   <script src="app.js"></script>
   <script>
     let simTarget = '機密合約.pdf';
-    let simMode = '照片隱形鑰匙';
+    let simMode = '指定照片／檔案憑證';
 
     function setTarget(btn, val) {
       simTarget = val;
@@ -174,16 +176,27 @@
     function runEncryptSim() {
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert';
-      st.textContent = '✅ 鎖好了！裡面的檔名跟目錄全都藏起來了';
+      st.textContent = '✅ 鎖好了！32 MiB 雙階段 KDF 派生完成，檔名與結構全部藏起來了';
+      const origNote = simTarget.endsWith('/')
+        ? '預設完整保留原本的專案資料夾（驗證後再由你確認是否刪除）'
+        : '單檔驗證封裝完好後安全粉碎原檔';
       document.getElementById('sim-log').innerHTML =
-        `鎖住的目標：${simTarget}<br>加的第二道鎖：${simMode}（檔頭完全看不出你選了哪一種）<br>產出的檔案：vault_archive.jbs（體積只固定多 +80 Bytes，含 48B 統一檔頭 + 32B 全檔封條）`;
+        `鎖住目標：${simTarget}<br>搭配憑證：主密碼 ＋ ${simMode}（檔頭完全不留保護策略線索）<br>產出容器：vault_archive.jbs（固定極低開銷 &lt; 150 Bytes）<br>原檔保護：${origNote}`;
     }
     function runTamperSim() {
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert danger';
-      st.textContent = '🛡️ 抓到了！檔案被偷改 1 bit，直接擋下！';
+      st.textContent = '🛡️ 抓到了！檔案被偷改 1 bit，直接攔截停擺！';
       document.getElementById('sim-log').innerHTML =
-        `第一步檢查全檔封條就沒過（MAC 不符）<br>處理方式：立刻中止解密，<strong>0 字節寫進硬碟</strong>，絕不吐出被動過手腳的壞檔。`;
+        `Pass 1 雙通道驗封條未通過（256-bit 全檔認證不符）<br>處理結果：立刻中止解密，<strong>0 字節明文寫入硬碟</strong>，絕不吐出半毀或遭調包的壞檔。`;
+    }
+    function runDecryptSim() {
+      const st = document.getElementById('sim-status');
+      st.className = 'sim-alert';
+      st.textContent = '✅ 雙擊 .JBS 驗真通過！偵測到同目錄已有同名項目，已自動安全另存';
+      const outName = simTarget.endsWith('/') ? '專案資料夾 (1)/' : '機密合約 (1).pdf';
+      document.getElementById('sim-log').innerHTML =
+        `驗證流程：Pass 1 全檔封條確認無誤 → 還原寫入<br>防覆蓋機制：自動改存為 <strong>${outName}</strong>，絕不覆蓋你原本的工作檔案<br>原備份檔：預設保留原 .JBS 檔，還原完成後可自行確認是否刪除。`;
     }
     function updateScaleSim(mb) {
       mb = Number(mb);
@@ -202,11 +215,13 @@
       box.style.display = 'block';
       box.className = 'sim-alert';
       if (type === 'personal') {
-        box.innerHTML = '建議直接用：<strong>Avalon 500 ＋「照片隱形鑰匙」</strong>。隨手挑一張自己的照片當鑰匙，不用怕密碼太短，檔案也完全不用上傳雲端。';
+        box.innerHTML = '建議直接下載：<strong>JBA256G3 Trial v1.0 ＋「指定照片／檔案憑證」</strong>。不到 1 MB 秒開，隨手挑一張自己的照片當 256-bit 隱形憑證，不用上傳雲端，解密永久免費。';
       } else if (type === 'laptop') {
-        box.innerHTML = '建議直接用：<strong>Avalon 500 ＋「綁定這台電腦（UUID）」</strong>。就算筆電不幸弄丟，別人把硬碟拆走換台電腦一樣打不開。';
+        box.innerHTML = '建議直接用：<strong>JBA256G3 ＋「綁定本機 ＋ 獨立檔案密碼」</strong>。換電腦直接打不開；記得更換筆電硬體前先解密解除綁定喔！';
+      } else if (type === 'web3') {
+        box.innerHTML = '推薦關注我們的獨立產品：<strong>Avalon ColdKey</strong>（Web3 冷錢包助記詞離線備份），目前可先用 <strong>JBA256G3 Trial v1.0</strong> 體驗同一套純斷網底層。';
       } else {
-        box.innerHTML = '建議直接找我們談：<strong>G3 原生 SDK（&lt; 135 KB）</strong>。我們可以幫你們編譯公司專屬的獨立金鑰域，一天內就能接進自家產品。';
+        box.innerHTML = '建議直接到企業頁面洽談：<strong>JBA256G3 v1.0 原生 SDK（&lt; 135 KB）</strong>。可簽署 NDA 審閱完整紅隊報告，並客製公司專屬私有金鑰域。';
       }
     }
   </script>

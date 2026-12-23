@@ -29,7 +29,7 @@
       </nav>
       <div class="nav-actions">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
       </div>
     </div>
   </header>
@@ -39,7 +39,7 @@
       <div class="container">
         <span class="badge">SECURITY ADVISORIES</span>
         <h1><span>安全通報</span>：最近外面到底發生了什麼事？</h1>
-        <p class="lead">我們會定期整理美國 CISA、NIST 發布的公開資安警告，以及實際發生的暴力破解與套件漏洞案例，順便用白話告訴你該怎麼保護硬碟裡的檔案。</p>
+        <p class="lead">我們會定期整理美國 CISA、NIST 發布的公開資安警告，以及實際發生的暴力破解與套件漏洞案例，順便用白話告訴你該怎麼保護硬碟裡的靜態檔案。</p>
       </div>
     </div>
 
@@ -51,16 +51,16 @@
             <h3>駭客現在不只勒索，還會直接偷走你的備份檔</h3>
             <p>美國網路安全局（CISA）一直提醒大家，很多攻擊者現在會先把沒鎖好或密碼太弱的靜態備份偷走，就算今天解不開，也等以後算力更強再慢慢破。</p>
             <ul class="clean-list">
-              <li><strong>我們怎麼擋</strong>：直接用 256-bit 後量子對稱鎖碼打包，連檔名跟子資料夾結構一起藏乾淨。</li>
+              <li><strong>我們怎麼擋</strong>：直接用 <code>JBA256G3</code> 256-bit 離線多因子鎖碼打包，連檔名跟子資料夾結構一起藏乾淨，且全程零雲端落地。</li>
             </ul>
           </div>
 
           <div class="card">
             <span class="card-num">NIST 建議 ｜ 別等量子電腦真的來了才動手</span>
             <h3>重要檔案如果打算保存好幾年，現在就該升級保護</h3>
-            <p>美國國家標準局（NIST）最近一直在催公私部門加快汰換舊加密法，特別是研發、法務、財務這些要保存很久的敏感資料。</p>
+            <p>美國國家標準局（NIST）一直在催公私部門加快汰換舊加密法，特別是研發、法務、財務這些要保存很久的敏感靜態資料。</p>
             <ul class="clean-list">
-              <li><strong>我們怎麼擋</strong>：就算面對未來的量子加速搜尋仍有 2<sup>128</sup> 等效抗性，跟網路層的格密碼正好一外一內互相配合。</li>
+              <li><strong>我們怎麼擋</strong>：網路層交給 NIST 標準格密碼（FIPS 203/204/205），硬碟與冷備份交給 256-bit 金鑰搭配多因子高熵憑證的 CB Tec，各司其職、一外一內互相補位。</li>
             </ul>
           </div>
 
@@ -69,16 +69,16 @@
             <h3>只設一組自己背得起來的密碼，其實很不保險</h3>
             <p>現在拿多張顯卡組起來離線硬猜密碼的速度快得嚇人，傳統只做淺層雜湊的壓縮檔或加密工具，短密碼常常幾分鐘就被撞開。</p>
             <ul class="clean-list">
-              <li><strong>我們怎麼擋</strong>：把 KDF 加上 16 MiB 記憶體牆卡死顯卡算力，還能順手多加一張照片當 256-bit 隱形鑰匙或綁定這台電腦。</li>
+              <li><strong>我們怎麼擋</strong>：把 KDF 升級為 <strong>32 MiB 雙階段記憶體硬化牆</strong>（較舊版 16 MiB 拉高 2.3× 暴力門檻），並強制搭配獨立檔案密碼、256-bit 照片／檔案憑證或本機綁定。</li>
             </ul>
           </div>
 
           <div class="card">
             <span class="card-num">套件風險 ｜ 大家用同一個開源庫的麻煩</span>
             <h3>底層套件一爆出 CVE，一整票軟體跟著亮紅燈</h3>
-            <p>這幾年常見的開源加密套件每隔一段時間就會爆出高風險漏洞，很多公司光是追更新補洞就疲於奔命。</p>
+            <p>這幾年常見的開源加密套件與跨平台瀏覽器外殼每隔一段時間就會爆出高風險漏洞，很多公司光是追更新補洞就疲於奔命。</p>
             <ul class="clean-list">
-              <li><strong>我們怎麼擋</strong>：我們整顆核心都用純 C 從零自己寫，完全沒裝 OpenSSL 或其他外部密碼庫，徹底避開這類供應鏈地雷。</li>
+              <li><strong>我們怎麼擋</strong>：整顆核心純原生從零自研，不到 1 MB 且零 Electron、零 Chromium、零 OpenSSL／BoringSSL 依賴，徹底避開外部套件供應鏈地雷。</li>
             </ul>
           </div>
         </div>

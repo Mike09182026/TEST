@@ -32,9 +32,36 @@ function toggleLang() {
 document.addEventListener('DOMContentLoaded', () => {
   applyLang(currentLang);
 
-  // Security Advisory Ticker right below navbar
   const header = document.querySelector('header.navbar');
   if (header) {
+    // 1. Auto-build responsive mobile/tablet hamburger menu from desktop nav-links
+    const navLinks = header.querySelector('.nav-links');
+    const navActions = header.querySelector('.nav-actions');
+    if (navLinks && navActions && !header.querySelector('.menu-toggle')) {
+      const toggleBtn = document.createElement('button');
+      toggleBtn.className = 'menu-toggle';
+      toggleBtn.setAttribute('aria-label', '開啟選單');
+      toggleBtn.textContent = '☰';
+
+      const drawer = document.createElement('div');
+      drawer.className = 'mobile-drawer';
+      const grid = document.createElement('div');
+      grid.className = 'mobile-drawer-grid';
+      navLinks.querySelectorAll('a').forEach(a => {
+        grid.appendChild(a.cloneNode(true));
+      });
+      drawer.appendChild(grid);
+      header.appendChild(drawer);
+      navActions.appendChild(toggleBtn);
+
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('open');
+        toggleBtn.textContent = isOpen ? '✕' : '☰';
+      });
+      applyLang(currentLang);
+    }
+
+    // 2. Security Advisory Ticker right below navbar
     const ticker = document.createElement('div');
     ticker.className = 'advisory-ticker';
     const itemsHtml = `
@@ -52,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     header.insertAdjacentElement('afterend', ticker);
   }
 
-  // Persistent floating Cerberus donate button (icon-only, fixed mid-right)
+  // 3. Persistent floating Cerberus donate button (icon-only, fixed mid-right)
   if (!window.location.pathname.endsWith('donate.html')) {
     const widget = document.createElement('a');
     widget.href = 'donate.html';

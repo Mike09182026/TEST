@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>API 開發整合｜CB Tec &amp; G3</title>
+  <title>API 與原生 SDK 介接｜CB Tec &amp; JBA256G3 v1.0</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
       </nav>
       <div class="nav-actions">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
       </div>
     </div>
   </header>
@@ -37,9 +37,9 @@
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">給開發者的原生 API 介接</span>
-        <h1>把 <span>G3 引擎</span> 直接接進你們自己的產品裡</h1>
-        <p class="lead">我們把整顆核心壓在 <code>135 KB</code> 以內，提供乾淨的純 C ABI、CLI 跟 Node Addon，完全不帶任何外部密碼庫，工程師大概一天內就能接完上線。</p>
+        <span class="badge">企業可控原生 SDK ＆ 純靜態／動態庫介接</span>
+        <h1>把 <span>JBA256G3 v1.0</span> 直接接進你們自己的產品裡</h1>
+        <p class="lead">我們把整個原生加密核心壓在 <code>135 KB</code> 以內，不帶 Electron、不綁 OpenSSL 或任何外部密碼庫，提供乾淨的跨平台純原生函式庫與命令列工具，讓研發團隊不用重造輪子，也不用擔心開源 CVE 連環修補。</p>
       </div>
     </div>
 
@@ -47,36 +47,46 @@
       <div class="container">
         <div class="grid-3" style="margin-bottom: 36px;">
           <div class="card">
-            <span class="card-num">跨平台純 C 核心</span>
+            <span class="card-num">跨平台極簡原生核心</span>
             <h3>靜態庫、動態庫都好接</h3>
-            <p>提供標準 C99 標頭檔，macOS、Windows x64、Linux、Android NDK 跟 iOS 都能跑，記憶體始終只吃約 19 MiB。</p>
+            <p>支援 macOS、Windows x64（零外部 DLL）、Linux x64、Android NDK 與 iOS。核心不到 <span class="mono">135 KB</span>，處理大檔時記憶體始終穩在 <span class="mono">~33.3 MiB</span>（32 MiB KDF 峰值，串流常數）。</p>
           </div>
           <div class="card card-accent">
-            <span class="card-num">大檔不卡死</span>
-            <h3>分塊串流＋斷點續傳</h3>
-            <p>跑 20 GB 以上的大檔也很穩，解密時一定先驗完整個封條才寫檔，檔案如果被竄改絕不會吐出半毀的明文。</p>
+            <span class="card-num">大檔不卡死・先驗後解</span>
+            <h3>串流容器＋斷點續傳</h3>
+            <p>從幾 KB 設定檔到幾十 GB 的 AI 模型與影音備份都能順暢處理，單檔封裝開銷固定不到 <span class="mono">150 Bytes</span>。解密嚴格執行雙通道先驗全檔封條，檔案被竄改 1 bit 就是 0 字節落地。</p>
           </div>
           <div class="card">
-            <span class="card-num">專屬隔離編譯</span>
-            <h3>幫你們公司做獨立金鑰域</h3>
-            <p>簽約企業可以客製編譯你們專屬的內部域指紋，不同客戶間的密文完全互不相通，也不必擔心原始碼外流。</p>
+            <span class="card-num">企業專屬私有加密宇宙</span>
+            <h3>獨立編譯，不外流原始碼</h3>
+            <p>可為簽約企業編譯專屬的內部域隔離指紋，確保不同公司之間的密文天然互不相通；若受監管金融場景另有雙模式合規客製需求，也可於企業專案中另行規劃。</p>
           </div>
         </div>
 
-        <div class="card">
-          <span class="card-num">簡單看一下呼叫長怎樣</span>
-          <h3>C 原生串流介面概念範例</h3>
-          <pre style="margin-top:14px; padding:18px; background:#060911; border:1px solid var(--border); border-radius:12px; overflow-x:auto; font-family:Consolas, monospace; font-size:13px; color:#cbd5e1;">// 1. 建立離線上下文（不連網、不綁任何外部密碼庫）
-jba_ctx_t ctx;
-jba_init(&amp;ctx, JBA_MODE_KEYFILE | JBA_MODE_HW_UUID);
-
-// 2. 串流加密打包（產出 48B 統一檔頭 + 密文 + 32B 封條）
-int rc = jba_encrypt_stream(&amp;ctx, "input_folder/", "backup.jbs");
-
-// 3. 雙通道驗封條解密（先確認沒被改過，才會寫出還原檔）
-rc = jba_decrypt_stream(&amp;ctx, "backup.jbs", "restored_folder/");</pre>
-          <div style="margin-top:18px;">
-            <a href="enterprise.html" class="btn btn-primary">想要完整 API 手冊或申請測試 →</a>
+        <div class="card" style="margin-bottom: 24px;">
+          <span class="card-num">保護商業資產・不對外公開原始碼與函式簽章</span>
+          <h3>企業介接怎麼走？三步驟就能完成驗證上線</h3>
+          <p style="margin-bottom: 18px;">為維護核心資產安全，官網不張貼任何 SDK 程式碼與介面細節；有整合需求的技術團隊，照下面三步走最快：</p>
+          <div class="grid-3">
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">步驟 01</span>
+              <h3>需求盤點與平台確認</h3>
+              <p>告訴我們你們要跑在哪個平台（Windows／macOS／Linux／Android／iOS）、是單檔還是資料夾流、要不要綁定裝置或實體憑證。</p>
+            </div>
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">步驟 02</span>
+              <h3>簽署 NDA 拿 PoC 測試包</h3>
+              <p>簽完保密協議後，直接提供正式接口規格文件、獨立紅隊複測完整報告與可上機實測的原生 SDK 評估包，讓你們工程團隊實際跑數據。</p>
+            </div>
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">步驟 03</span>
+              <h3>專屬金鑰域編譯交付</h3>
+              <p>確認效能與相容性都過關後，為貴公司編譯獨立專屬的私有金鑰域版本正式交付，直接整合進產品或內網排程系統。</p>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
+            <a href="enterprise.html" class="btn btn-primary">申請 NDA 技術規格與 SDK 評估 →</a>
+            <a href="technology.html" class="btn btn-outline">先看公開實測數據與六大防線</a>
           </div>
         </div>
       </div>

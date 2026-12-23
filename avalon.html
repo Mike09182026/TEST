@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>Avalon 500 介紹｜CB Tec</title>
+  <title>Avalon ColdKey｜Web3 冷錢包助記詞離線備份｜CB Tec</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
       </nav>
       <div class="nav-actions">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
       </div>
     </div>
   </header>
@@ -37,33 +37,41 @@
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">AVALON 500 v1.0 免費試用版</span>
-        <h1><span>Avalon 500</span>：不用連網的本機檔案保險箱</h1>
-        <p class="lead">這是我們做給一般人跟資安評測者直接上手的 500 MB 免費試用版。三種進階保護模式全部都有開，資料夾打包不會亂刪你的原檔，而且以後解密永遠免費。</p>
+        <span class="badge">AVALON COLDKEY｜CB Tec 獨立產品線</span>
+        <h1><span>Avalon ColdKey</span>：專為 Web3 助記詞與私鑰打造的離線冷備份</h1>
+        <p class="lead">在 CB Tec 最新的產品架構裡，<strong>Avalon ColdKey</strong> 是專門用來保護加密貨幣冷錢包助記詞（12／24 字）與核心私鑰的獨立離線備份方案；而原本的桌面檔案與資料夾 500 MB 免費試用版，已統一整合為更輕快的 <strong>JBA256G3 Trial v1.0</strong>。</p>
       </div>
     </div>
 
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-num">模式 1</span>
-            <h3>多加一組獨立密碼</h3>
-            <p>主帳密只會暫存在記憶體裡不寫硬碟，再搭一組單獨給這個檔案用的密碼，就算外人猜到其中一組也沒轍。</p>
-          </div>
+        <div class="grid-3" style="margin-bottom: 28px;">
           <div class="card card-accent">
-            <span class="card-num">模式 2</span>
-            <h3>拿一張照片當隱形鑰匙</h3>
-            <p>隨手挑一張只有你知道的照片或任意檔案，直接拿來當 256-bit 鑰匙。最關鍵的是：加密後的檔頭完全看不出你有沒有用這招。</p>
+            <span class="card-num">專攻高價值私鑰</span>
+            <h3>告別手抄紙張跟手機截圖的風險</h3>
+            <p>助記詞抄在紙上怕水怕火怕被偷拍，存在雲端筆記又怕帳號被盜。Avalon ColdKey 承襲 CB Tec 純原生斷網底層，把你的助記詞封裝進零雲端、零外部密碼庫的離線防竄改容器裡。</p>
           </div>
           <div class="card">
-            <span class="card-num">模式 3</span>
-            <h3>只准「這台電腦」打開</h3>
-            <p>勾一下就綁定這台電腦的硬體 UUID。就算檔案跟密碼不幸被偷走，拿到別台電腦一樣打不開。</p>
+            <span class="card-num">多因子隱形憑證</span>
+            <h3>密碼＋照片憑證＋本機綁定</h3>
+            <p>結合 32 MiB 記憶體硬化 KDF 與強制多重憑證：你可以拿一張日常照片當隱形 256-bit 憑證，檔頭不留任何提示，就算備份隨身碟遺失，外人也完全猜不出你的防護組合。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">零遙測・斷網可用</span>
+            <h3>拔掉網路線也能完整操作與驗真</h3>
+            <p>全程不連網、不寫明文暫存檔，用完即刻清零記憶體，支援在完全離線（Air-Gapped）的舊筆電或獨立電腦上完成建立與還原，不把私鑰交給任何第三方平台。</p>
           </div>
         </div>
-        <div style="margin-top: 28px;">
-          <a href="download.html" class="btn btn-primary">去下載 Avalon 500 試試看 →</a>
+
+        <div class="card" style="margin-bottom: 24px;">
+          <span class="card-num">找桌面檔案／資料夾免費試用版嗎？</span>
+          <h3>一般檔案與資料夾加密，請直接體驗 <code>JBA256G3 Trial v1.0</code></h3>
+          <p style="margin-bottom: 16px;">如果你要找的是 500 MB 免費桌面加密試用版（全部三種防護模式全開、支援整個資料夾封裝、預設保留原夾、解密同名自動 <code>(1)</code> 零覆蓋、解密永久免費），現在已經全面升級為不到 1 MB 秒開的 <strong>JBA256G3 Trial v1.0</strong>。</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="download.html" class="btn btn-primary">免費下載 JBA256G3 Trial v1.0 →</a>
+            <a href="roadmap.html" class="btn btn-outline">查看 Avalon ColdKey 開發進度</a>
+            <a href="enterprise.html" class="btn btn-outline">機構級冷備份合作洽談</a>
+          </div>
         </div>
       </div>
     </section>
