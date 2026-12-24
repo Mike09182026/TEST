@@ -16,15 +16,17 @@
       </a>
       <nav class="nav-links">
         <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
-        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
-        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
         <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
         <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
         <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
         <a href="api.html" data-zh="API" data-en="API">API</a>
         <a href="advisories.html" class="active" data-zh="安全通報" data-en="Advisories">安全通報</a>
         <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
-        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
         <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
       </nav>
       <div class="nav-actions">
@@ -51,7 +53,7 @@
             <h3>駭客現在不只勒索，還會直接偷走你的備份檔</h3>
             <p>美國網路安全局（CISA）一直提醒大家，很多攻擊者現在會先把沒鎖好或密碼太弱的靜態備份偷走，就算今天解不開，也等以後算力更強再慢慢破。</p>
             <ul class="clean-list">
-              <li><strong>我們怎麼擋</strong>：直接用 <code>JBA256G3</code> 256-bit 離線多因子鎖碼打包，連檔名跟子資料夾結構一起藏乾淨，且全程零雲端落地。</li>
+              <li><strong>我們怎麼擋</strong>：直接用 <code>JBA256G3</code> 256-bit 純離線鎖碼打包，連檔名跟子資料夾結構一起藏乾淨，且全程零雲端落地。</li>
             </ul>
           </div>
 
@@ -60,7 +62,7 @@
             <h3>重要檔案如果打算保存好幾年，現在就該升級保護</h3>
             <p>美國國家標準局（NIST）一直在催公私部門加快汰換舊加密法，特別是研發、法務、財務這些要保存很久的敏感靜態資料。</p>
             <ul class="clean-list">
-              <li><strong>我們怎麼擋</strong>：網路層交給 NIST 標準格密碼（FIPS 203/204/205），硬碟與冷備份交給 256-bit 金鑰搭配多因子高熵憑證的 CB Tec，各司其職、一外一內互相補位。</li>
+              <li><strong>我們怎麼擋</strong>：網路層交給 NIST 標準格密碼（FIPS 203/204/205），硬碟與冷備份交給 256-bit 金鑰搭配自訂數位憑證的 CB Tec，各司其職、一外一內互相補位。</li>
             </ul>
           </div>
 
@@ -69,7 +71,7 @@
             <h3>只設一組自己背得起來的密碼，其實很不保險</h3>
             <p>現在拿多張顯卡組起來離線硬猜密碼的速度快得嚇人，傳統只做淺層雜湊的壓縮檔或加密工具，短密碼常常幾分鐘就被撞開。</p>
             <ul class="clean-list">
-              <li><strong>我們怎麼擋</strong>：把 KDF 升級為 <strong>32 MiB 雙階段記憶體硬化牆</strong>（較舊版 16 MiB 拉高 2.3× 暴力門檻），並強制搭配獨立檔案密碼、256-bit 照片／檔案憑證或本機綁定。</li>
+              <li><strong>我們怎麼擋</strong>：把 KDF 升級為 <strong>32 MiB 雙階段記憶體硬化牆</strong>（較舊代 16 MiB 拉高 2.3× 暴力門檻），並可搭配自訂數位憑證（照片／影音／文件）、獨立金鑰或本機鎖定。</li>
             </ul>
           </div>
 
@@ -137,8 +139,8 @@
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
         <a href="index.html">首頁</a>
-        <a href="technology.html">技術與實測</a>
-        <a href="download.html">下載驗真</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
       </div>
     </div>
   </footer>

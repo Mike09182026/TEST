@@ -16,15 +16,17 @@
       </a>
       <nav class="nav-links">
         <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
-        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
-        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
         <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
         <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
         <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
         <a href="api.html" data-zh="API" data-en="API">API</a>
         <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
         <a href="roadmap.html" class="active" data-zh="開發進度" data-en="Roadmap">開發進度</a>
-        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
         <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
       </nav>
       <div class="nav-actions">
@@ -39,7 +41,7 @@
       <div class="container">
         <span class="badge">接下來我們在做什麼？</span>
         <h1><span>開發進度</span>與未來新產品預告</h1>
-        <p class="lead">把三平台不到 1 MB 的純原生 <code>JBA256G3 v1.0</code> 磨穩之後，我們沒有停下來。下面這幾個是團隊正在開發與規劃中的下一步，等我們實測過關就會陸續開放。</p>
+        <p class="lead">完成主力核心加密引擎後，團隊持續往不同使用情境延伸。下面是目前正在推進與規劃中的產品清單，完成內部安全測試後就會陸續釋出。</p>
       </div>
     </div>
 
@@ -47,24 +49,24 @@
       <div class="container">
         <div class="grid-2">
           <div class="card card-accent">
-            <span class="card-num">重點獨立產品 ｜ Web3 冷備份</span>
-            <h3>Avalon ColdKey（冷錢包助記詞離線備份）</h3>
-            <p>專為 Web3 助記詞與核心私鑰打造的純離線冷備份產品，沿用 CB Tec 32 MiB 雙階段 KDF 與隱形檔案憑證，在完全斷網環境下完成封裝與還原。<a href="avalon.html" style="color:var(--accent); font-weight:700;">看 Avalon ColdKey 介紹 →</a></p>
+            <span class="card-num">主力持續演進 ｜ 跨平台與多語系</span>
+            <h3>JBA256G3（多語系與行動端延伸）</h3>
+            <p>持續強化主力檔案與資料夾加密引擎的多國語言介面與跨平台體驗（包含 Android 純 SAF 零危險權限與 iOS 原生支援），讓電腦與手機間的 <code>.JBS</code> 檔案都能流暢離線互通。<a href="g3.html" style="color:var(--accent); font-weight:700;">看 JBA256G3 介紹 →</a></p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">獨立產品 ｜ Web3 冷備份</span>
+            <h3>Avalon ColdKey（冷錢包助記詞與私鑰離線備份）</h3>
+            <p>專為 Web3 助記詞與核心私鑰打造的純離線冷備份產品，透過數位憑證與本機綁定封裝，兼顧高強度斷網保存與指定對象安全交接。<a href="avalon.html" style="color:var(--accent); font-weight:700;">看 Avalon ColdKey 介紹 →</a></p>
           </div>
           <div class="card">
-            <span class="card-num">開發中 ｜ 行動端原生支援</span>
-            <h3>Android（純 SAF 零危險權限）與 iOS 原生版</h3>
-            <p>把不到 135 KB 的純原生核心延伸到手機端（Android 採純 SAF 儲存架構、不索取多餘危險權限），讓電腦打包好的 <code>.JBS</code> 檔案在手機上也能離線開啟。</p>
+            <span class="card-num">規劃開發中 ｜ 集中封存產品</span>
+            <h3>機密金庫／金櫃（長期資產離線保管）</h3>
+            <p>針對個人與企業需要長期封存的重要證件、帳務紀錄與高敏感檔案，打造更直覺的集中式離線保險櫃管理體驗，讓歸檔與檢索更省心。</p>
           </div>
           <div class="card">
-            <span class="card-num">開發與研究中 ｜ 備份與硬體金鑰</span>
-            <h3>NAS 自動備份守護工具 ＆ FIDO2 / YubiKey 支援</h3>
-            <p>幫企業私有雲或家用 NAS 自動排程把指定資料夾打包成防竄改 <code>.JBS</code> 離線備份；並研究整合實體 USB 安全金鑰，讓重視物理隔離的使用者多一道防線。</p>
-          </div>
-          <div class="card">
-            <span class="card-num">B2B 企業專案規劃 ｜ 合規與派送</span>
-            <h3>受監管金融雙模式客製 ＆ 企業批次部署工具</h3>
-            <p>針對需要合規認證的金融與政府場景，規劃 B2B 雙模式企業客製方案（尚未納入目前單機發行版），並提供 IT 團隊快速派送企業專屬私有金鑰域的部署工具。</p>
+            <span class="card-num">企業專屬規劃 ｜ 防偽來源驗證</span>
+            <h3>企業專屬防偽數位憑證與來源驗證</h3>
+            <p>突破公開雜湊只能驗「檔案是否被改」的限制：為企業打造專屬的私有驗證憑證與來源核對機制，100% 確認檔案確實出自特定企業主機簽發，外部完全無法偽造。<a href="enterprise.html" style="color:var(--accent); font-weight:700;">看企業合作方案 →</a></p>
           </div>
         </div>
       </div>
@@ -76,8 +78,8 @@
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
         <a href="index.html">首頁</a>
-        <a href="avalon.html">Avalon</a>
-        <a href="donate.html">研發贊助</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
       </div>
     </div>
   </footer>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>聯絡我們｜CB Tec</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" class="active" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">CONTACT US ｜ 分類聯繫窗口</span>
+        <h1><span>聯絡我們</span>：有想法、企業需求或安全回報，直接找我們</h1>
+        <p class="lead">先選一個最符合你需求的主題，我們已經幫你整理好對應的聯繫主旨與來信重點，點一下就能開啟信件或複製範本寄給團隊（<code>contact@cerbertec.com</code>）。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section-title">1. 請選擇您想聯繫的主題</h2>
+        <p class="section-desc">點選下方對應項目，下方會自動切換成該類別的來信指引與範本。</p>
+
+        <div class="topic-grid" id="topic-grid">
+          <button class="topic-btn active" data-topic="enterprise" onclick="selectTopic('enterprise')">
+            <strong>🏢 企業合作與專屬客製</strong>
+            <span>JBA256G3 正式版、原生 SDK、企業專有加密與防偽憑證、NDA 內部安全測試報告</span>
+          </button>
+          <button class="topic-btn" data-topic="support" onclick="selectTopic('support')">
+            <strong>💡 產品使用問題與建議</strong>
+            <span>操作疑問、功能許願、Avalon ColdKey 詢問，或任何使用上的想法回饋</span>
+          </button>
+          <button class="topic-btn" data-topic="security" onclick="selectTopic('security')">
+            <strong>🛡️ 資安漏洞與攻破回報</strong>
+            <span>發現程式 Bug、異常行為，或認為能攻破我們的防護？歡迎直接通報技術團隊</span>
+          </button>
+          <button class="topic-btn" data-topic="other" onclick="selectTopic('other')">
+            <strong>🤝 其他合作與一般詢問</strong>
+            <span>媒體採訪、通路夥伴、社群合作、研發贊助或其他一般事項</span>
+          </button>
+        </div>
+
+        <div class="card card-accent" id="contact-panel">
+          <span class="card-num" id="panel-tag">已選擇：企業合作與專屬客製</span>
+          <h3 id="panel-title">企業導入、原生 SDK 與專屬防偽憑證洽談</h3>
+          <p id="panel-desc" style="margin-bottom: 12px;">若貴公司正在評估離線靜態檔案加密、原生 SDK 整合，或想了解企業專有加密與防偽來源驗證憑證，歡迎來信預約說明並申請 NDA 內部安全測試報告。</p>
+          <ul class="clean-list" id="panel-checklist"></ul>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top: 22px;">
+            <a id="mailto-btn" href="mailto:contact@cerbertec.com" class="btn btn-primary">📩 開啟郵件軟體直接寄信</a>
+            <button class="btn btn-outline" onclick="copyText('contact@cerbertec.com', '已複製官方信箱：contact@cerbertec.com')">📋 複製信箱（contact@cerbertec.com）</button>
+            <button class="btn btn-outline" onclick="copyCurrentTemplate()">📝 複製本類別來信範本</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 28px;">
+          <div class="card">
+            <span class="card-num">先查常見問題</span>
+            <h3>一般使用疑問先看 FAQ</h3>
+            <p style="margin-bottom: 14px;">關於遺失金鑰、資料夾零覆蓋、數位憑證強度與斷網驗證，我們都先整理好了。</p>
+            <a href="faq.html" class="btn btn-outline btn-sm">前往常見問答 →</a>
+          </div>
+          <div class="card">
+            <span class="card-num">企業與技術評估</span>
+            <h3>想看成本比較與導入流程？</h3>
+            <p style="margin-bottom: 14px;">完整商業效益、四大行業實戰場景與 3 步驟企業導入流程都在企業合作頁。</p>
+            <a href="enterprise.html" class="btn btn-outline btn-sm">前往企業合作 →</a>
+          </div>
+          <div class="card">
+            <span class="card-num">支持獨立研發</span>
+            <h3>認同純離線資安理念？</h3>
+            <p style="margin-bottom: 14px;">歡迎透過 Ko-fi 贊助 J Will 團隊，支持三平台維護與持續安全測試。</p>
+            <a href="donate.html" class="btn btn-outline btn-sm">前往研發贊助 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="faq.html">常見問答</a>
+        <a href="enterprise.html">企業合作</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const TOPICS = {
+      enterprise: {
+        tag: '已選擇：企業合作與專屬客製',
+        title: '企業導入、原生 SDK 與專屬防偽憑證洽談',
+        desc: '若貴公司正在評估離線加密方案、原生 SDK 整合，或需要打造企業專有加密與防偽來源驗證憑證，歡迎來信聯繫並申請 NDA 內部安全測試報告。',
+        checklist: [
+          '公司名稱與聯絡人稱呼（及偏好回覆方式）',
+          '預期使用平台（Windows / macOS / Linux / Android / iOS / NAS）',
+          '大致應用場景（檔案保護、原生 SDK 整合、或企業專屬防偽憑證）',
+          '是否需要安排 NDA 簽署以審閱完整內部安全測試報告與 PoC 評估包'
+        ],
+        subject: '[企業合作洽談] CB Tec / JBA256G3 評估與專屬方案詢問',
+        body: '您好，我們正在評估導入 CB Tec / JBA256G3：\n\n1. 公司／團隊名稱：\n2. 聯絡人與職稱：\n3. 預計使用平台（Win / macOS / Linux / Mobile）：\n4. 需求說明（正式版授權 / 原生 SDK / 企業專屬防偽憑證 / 申請 NDA 安全測試報告）：\n'
+      },
+      support: {
+        tag: '已選擇：產品使用問題與建議',
+        title: '使用操作疑問、功能許願與意見回饋',
+        desc: '使用 JBA256G3 Trial、JBA256G3-Verify 時遇到任何疑問，或對 Avalon ColdKey 與未來產品有想法建議，都很歡迎直接寫信告訴我們。',
+        checklist: [
+          '您使用的產品名稱與作業系統版本（如 Windows 11 / macOS / Linux）',
+          '遇到的狀況描述或希望新增的功能想法',
+          '如方便，可簡述操作步驟協助我們更快回覆您'
+        ],
+        subject: '[產品疑問與建議] CB Tec 使用回饋',
+        body: '您好，我有以下使用問題／功能建議想分享：\n\n1. 產品與系統環境（如 Windows 11 / macOS）：\n2. 問題描述或建議內容：\n'
+      },
+      security: {
+        tag: '已選擇：資安漏洞與攻破回報（Bug / Security Report）',
+        title: '程式 Bug、安全異常或攻破驗證回報',
+        desc: '我們重視每一次真實的外部測試。如果你發現程式 Bug、異常行為，或認為找到可突破我們加密／驗真機制的方法，請直接通報技術團隊，我們會優先查核並回覆。',
+        checklist: [
+          '回報類型（程式 Bug ／ 邏輯異常 ／ 密碼學或防竄改突破驗證）',
+          '測試環境（作業系統、軟體版本與操作方式）',
+          '可重現步驟或概念驗證（PoC）說明（請勿夾帶真實個人機密資料）'
+        ],
+        subject: '[資安與 Bug 回報] CB Tec 安全通報',
+        body: '您好，我要回報一個程式 Bug／安全測試發現：\n\n1. 回報類型（Bug / 安全漏洞 / 攻破測試）：\n2. 測試版本與作業系統環境：\n3. 重現步驟與觀察結果：\n'
+      },
+      other: {
+        tag: '已選擇：其他合作與一般詢問',
+        title: '媒體採訪、異業合作與其他聯繫事項',
+        desc: '無論是技術交流、媒體聯繫、通路合作或其他任何想法，都歡迎直接透過以下方式與我們聯繫。',
+        checklist: [
+          '您的稱呼與所屬單位（若為個人交流可免填）',
+          '想洽談或詢問的主題簡述',
+          '希望我們回覆的聯絡方式與時間'
+        ],
+        subject: '[一般聯繫] CB Tec 合作與詢問',
+        body: '您好，想與 CB Tec 團隊聯繫以下事項：\n\n1. 聯絡人／單位：\n2. 事項說明：\n'
+      }
+    };
+
+    let currentTopic = 'enterprise';
+
+    function selectTopic(key) {
+      if (!TOPICS[key]) key = 'enterprise';
+      currentTopic = key;
+      const t = TOPICS[key];
+      document.querySelectorAll('#topic-grid .topic-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-topic') === key);
+      });
+      document.getElementById('panel-tag').textContent = t.tag;
+      document.getElementById('panel-title').textContent = t.title;
+      document.getElementById('panel-desc').textContent = t.desc;
+      document.getElementById('panel-checklist').innerHTML = t.checklist.map(item => `<li>${item}</li>`).join('');
+      const mailto = `mailto:contact@cerbertec.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+      document.getElementById('mailto-btn').setAttribute('href', mailto);
+    }
+
+    function copyCurrentTemplate() {
+      const t = TOPICS[currentTopic];
+      const full = `收件人：contact@cerbertec.com\n主旨：${t.subject}\n\n${t.body}`;
+      copyText(full, '已複製來信範本，可直接貼到信箱寄出！');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('topic');
+      selectTopic(TOPICS[q] ? q : 'enterprise');
+    });
+  </script>
+</body>
+</html>

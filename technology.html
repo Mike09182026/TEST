@@ -16,15 +16,17 @@
       </a>
       <nav class="nav-links">
         <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
-        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
-        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
         <a href="technology.html" class="active" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
         <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
         <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
         <a href="api.html" data-zh="API" data-en="API">API</a>
         <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
         <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
-        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
         <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
       </nav>
       <div class="nav-actions">
@@ -39,7 +41,7 @@
       <div class="container">
         <span class="badge">給工程師、技術主管與 CISO 看的去敏實測報告</span>
         <h1>技術怎麼設計？<span>跑出來的數字給你驗</span></h1>
-        <p class="lead">這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把六大防線講明白；下方數據皆來自 <code>JBA256G3 v1.0</code> 與 <code>JBA256G3 Trial v1.0</code> 正式純原生編譯、Clang ASan + UBSan 與跨模型獨立紅隊實測紀錄。</p>
+        <p class="lead">這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把六大防線講明白；下方數據皆來自 <code>JBA256G3 v1.0</code> 與 <code>JBA256G3 Trial v1.0</code> 正式純原生編譯、Clang ASan + UBSan 與內部安全測試實測紀錄。</p>
       </div>
     </div>
 
@@ -52,7 +54,7 @@
           <div class="card">
             <span class="card-num">支柱 01 ｜ 域分離多原語正交設計</span>
             <h3>加密、雜湊、生鑰匙徹底分家</h3>
-            <p>依循 Bellare &amp; Rogaway 的域分離原則與無後門常數（NUMS）原則，把高通量對稱串流、256-bit 雜湊／訊息認證（MAC）與記憶體硬化 KDF 分配到數學上互無交集的正交無理數常數域，阻斷跨原語相關性，隨機初值則直接取自作業系統原生 CSPRNG。</p>
+            <p>依循 Bellare &amp; Rogaway 的域分離原則與無後門常數（NUMS）原則，把高通量對稱串流、256-bit 雜湊／訊息認證（MAC）與記憶體硬化 KDF 分配到數學上互無交集的正交常數域，阻斷跨原語相關性，隨機初值則直接取自作業系統原生 CSPRNG。</p>
           </div>
           <div class="card">
             <span class="card-num">支柱 02 ｜ ARX 非線性擴散 × 高維混沌混淆</span>
@@ -67,22 +69,18 @@
           <div class="card">
             <span class="card-num">支柱 04 ｜ 32 MiB 雙階段抗時空權衡 KDF</span>
             <h3>故意卡死 GPU／ASIC 離線暴力的記憶體牆</h3>
-            <p>採用 100% 純 JBA 自研原語的雙階段抗側通道記憶體硬化結構（<span class="mono">32 MiB</span> 工作空間混合策略），並強制搭配多重憑證因子（登入密碼＋獨立檔案密碼、實體檔案憑證或本機綁定至少其一）。Apple Silicon 單核實測單次僅約 <span class="mono">~146.3 ms</span>（峰值記憶體約 <span class="mono">33.3 MiB</span>），比舊版 16 MiB 拉高 <strong>2.3 倍</strong>離線暴力門檻。</p>
+            <p>採用 100% 純 JBA 自研原語的雙階段抗側通道記憶體硬化結構（<span class="mono">32 MiB</span> 工作空間混合策略），並可搭配自訂數位憑證、獨立金鑰或本機鎖定強化離線防護。Apple Silicon 單核實測單次僅約 <span class="mono">~146.3 ms</span>（峰值記憶體約 <span class="mono">33.3 MiB</span>），比舊代 16 MiB 拉高 <strong>2.3 倍</strong>離線暴力門檻。</p>
           </div>
           <div class="card">
-            <span class="card-num">支柱 05 ｜ 嚴格先加密後認證（EtM）與誠實邊界</span>
-            <h3>先驗全檔封條才寫檔，不吹牛也不誇大</h3>
+            <span class="card-num">支柱 05 ｜ 嚴格先加密後認證（EtM）</span>
+            <h3>先驗全檔封條才寫檔，遭改 0 字節落地</h3>
             <p>採 Encrypt-then-MAC（EtM）結構，搭配 256-bit 主金鑰、128-bit 原生 CSPRNG 隨機初值與 256-bit 全檔封條。解密走雙通道（Two-Pass）先驗後解與檔鎖防 TOCTOU，遭改 1 bit 就是 <strong>0 字節明文落地</strong>。</p>
           </div>
           <div class="card card-accent">
-            <span class="card-num">支柱 06 ｜ 實體憑證放大與純原生防竄改</span>
-            <h3>隱形憑證檔、防路徑穿越與毫秒級啟動自檢</h3>
-            <p>任意實體檔案皆可轉為 256-bit 滿熵加密憑證，所有防護模式輸出完全一致的統一封裝外觀，檔頭零線索。資料夾串流封裝零明文中繼檔落地 SSD，防路徑穿越與符號連結逃逸，同名解密自動另存 <code>(1)</code> 防覆蓋；程式啟動更內建毫秒級純 JBA-256 自檢，偵測遭改立即紅屏鎖死。</p>
+            <span class="card-num">支柱 06 ｜ 數位憑證放大與純原生防竄改</span>
+            <h3>隱形數位憑證、防路徑穿越與毫秒級啟動自檢</h3>
+            <p>任意實體檔案皆可轉為 256-bit 滿熵數位憑證，所有保護模式輸出完全一致的統一封裝外觀，檔頭零線索。資料夾串流封裝零明文中繼檔落地 SSD，防路徑穿越與符號連結逃逸，同名解密自動另存 <code>(1)</code> 防覆蓋；程式啟動更內建毫秒級純 JBA-256 自檢，偵測遭改立即鎖死。</p>
           </div>
-        </div>
-
-        <div class="quote-box" style="margin-top: 28px;">
-          <strong>誠實安全邊界聲明：</strong>CB Tec 核心原語為純自研架構，目前尚未經過國際公開密碼學同行評審，我們也不會宣稱具備形式化安全證明或 FIPS 140-3 認證（若金融等監管場景需要合規認證，請洽詢另行規劃的 B2B 雙模式企業客製方案，該方案尚未納入本單機發行版）。實際離線抗猜測強度取決於 <strong>32 MiB KDF × 多因子高熵憑證</strong>——如果只選「綁定本機」而遺失整台電腦，防線將仰賴登入密碼強度，因此高機密資料強烈建議加配獨立檔案密碼或高熵實體檔案憑證。
         </div>
       </div>
     </section>
@@ -90,7 +88,7 @@
     <!-- Section 5: Benchmarks -->
     <section class="section">
       <div class="container">
-        <h2 class="section-title">公開實測數據與紅藍攻防紀錄</h2>
+        <h2 class="section-title">公開實測數據與內部安全測試紀錄</h2>
         <p class="section-desc">以下為 <code>JBA256G3 v1.0</code> 與 <code>JBA256G3 Trial v1.0</code> 純原生編譯實測紀錄，企業技術團隊於 PoC 評估階段均可直接複現驗證。</p>
 
         <h3 style="margin-bottom: 14px;">實測 1｜全區間效能、程式體積與記憶體基準（0 B – 1 GiB）</h3>
@@ -100,7 +98,7 @@
               <tr><th>測試項目</th><th class="center">實測數值</th><th>工程意義</th></tr>
             </thead>
             <tbody>
-              <tr><td>純原生正式版體積（Win / Linux / macOS）</td><td class="center mono">291 KB / 101 KB / 866 KB</td><td>徹底脫離 Electron 與 Chromium，零外部 DLL／依賴，毫秒秒開（試用版亦低於 1 MB）</td></tr>
+              <tr><td>純原生正式版體積（Win / Linux / macOS）</td><td class="center mono">291 KB / 101 KB / 866 KB</td><td>徹底脫離 Electron 與 Chromium，零外部 DLL／依賴，毫秒秒開</td></tr>
               <tr><td>純串流核心吞吐量</td><td class="center mono">~208 MiB/s</td><td>單核心純軟體執行，不依賴特定 CPU 硬體加速指令集</td></tr>
               <tr><td>100 MiB 資料夾容器加密（20 檔×5 MiB，原夾不粉碎）</td><td class="center mono">1.284 s（77.9 MiB/s）</td><td>零明文暫存檔落地 SSD，即時串流封裝＋全檔封條</td></tr>
               <tr><td>100 MiB 資料夾容器解密（雙通道驗封條＋還原）</td><td class="center mono">1.982 s（50.5 MiB/s）</td><td>Pass 1 驗完完整封條後，才建立還原目錄樹</td></tr>
@@ -109,7 +107,7 @@
               <tr><td>1 GiB 大檔端對端處理</td><td class="center mono">21.79 s（~47 MiB/s）</td><td>支援加密斷點續傳，大型影音與備份檔順暢不卡頓</td></tr>
               <tr><td>1 MiB ～ 1 GiB 峰值記憶體（RSS）</td><td class="center mono">~33.3 MiB（串流常數）</td><td>常數記憶體消耗（KDF 階段峰值），絕不因檔案大小成長而 OOM</td></tr>
               <tr><td>單檔密文封裝膨脹</td><td class="center mono">固定極低開銷（&lt; 150 Bytes）</td><td>固定大小認證檔頭與全檔封條，1 KB 到 10 GB 都不額外膨脹</td></tr>
-              <tr><td>32 MiB 雙階段 Anti-TMTO KDF 單次延遲</td><td class="center mono">~146.3 ms（Apple Silicon 單核中位數）</td><td>較舊版 16 MiB 拉高 2.3× 離線暴力門檻，體感依然順暢</td></tr>
+              <tr><td>32 MiB 雙階段 Anti-TMTO KDF 單次延遲</td><td class="center mono">~146.3 ms（Apple Silicon 單核中位數）</td><td>較舊代 16 MiB 拉高 2.3× 離線暴力門檻，體感依然順暢</td></tr>
             </tbody>
           </table>
         </div>
@@ -122,19 +120,19 @@
             </thead>
             <tbody>
               <tr><td>恆定時間密鑰排程（2,000 次平滑數 vs. 半質數計時比）</td><td class="mono">1.000× – 1.046×（理論完美值 1.00×）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
-              <tr><td>極端退化輸入壓測（全 0 / 全 1 帳密加密全 0 / 全 1 檔）</td><td>Shannon 熵 <span class="mono">7.9998+ bits/byte</span>、Chi-Square 均勻分布通過、0 內部參數外洩</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
-              <tr><td>雪崩效應與域分離距離（單一參數／因子翻轉）</td><td>Hamming 距離 <span class="mono">126 – 139 / 256 bits</span>（理想值 128 bits）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>極端退化輸入壓測（全 0 / 全 1 帳密加密全 0 / 全 1 檔）</td><td>Shannon 熵 <span class="mono">7.9998+ bits/byte</span>（白噪音等級）、Chi-Square 均勻分布通過、0 內部參數外洩</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>雪崩效應與域分離距離（單一參數翻轉）</td><td>Hamming 距離 <span class="mono">126 – 139 / 256 bits</span>（理想值 128 bits）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
               <tr><td>相關 IV 非重疊測試（<code>iv + delta</code> vs. <code>counter = delta</code>）</td><td><span class="mono">100 / 100 組</span> 密鑰流完全獨立無重疊</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
               <tr><td>雜湊輸出位元活性驗證</td><td><span class="mono">256 / 256 bits</span> 全數活躍，零死位元、上下文用畢立即清零</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3 style="margin-bottom: 14px;">實測 3｜記憶體安全、獨立紅隊攻防與原生防竄改</h3>
+        <h3 style="margin-bottom: 14px;">實測 3｜記憶體安全、內部安全測試與原生防竄改</h3>
         <div class="table-wrap" style="margin-bottom: 32px;">
           <table>
             <thead>
-              <tr><th>驗證套件</th><th>涵蓋測試與攻防項目</th><th class="center">實測結果</th></tr>
+              <tr><th>驗證套件</th><th>涵蓋驗證與測試項目</th><th class="center">實測結果</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -143,8 +141,8 @@
                 <td class="center"><span class="pill-pass">全項 PASS（0 錯誤）</span></td>
               </tr>
               <tr>
-                <td>獨立紅隊密碼分析與模糊測試（Fuzzing）</td>
-                <td>恆定時間代數非線性層與側通道檢定、32 MiB 雙階段 KDF 與強制第二因子邊界、檔頭認證區位元翻轉、數萬次異常格式與斷點續傳變異測試（誠實邊界：高警戒與本機試用計數屬應用層護欄；完整稽核明細供企業簽署 NDA 後審閱）</td>
+                <td>內部安全測試與模糊測試（Fuzzing）</td>
+                <td>恆定時間代數非線性層與側通道檢定、32 MiB 雙階段 KDF 強度驗證、檔頭認證區位元翻轉、數萬次異常格式與斷點續傳變異測試（完整測試報告供企業簽署 NDA 後審閱）</td>
                 <td class="center"><span class="pill-pass">核心實作 PASS</span></td>
               </tr>
               <tr>
@@ -158,11 +156,6 @@
                 <td class="center"><span class="pill-pass">啟動立即攔截鎖死</span></td>
               </tr>
               <tr>
-                <td>跨版本向後相容實測</td>
-                <td>使用舊版加密檔（含早期密碼格式與資料夾容器）由 <code>JBA256G3 v1.0</code> 解密還原</td>
-                <td class="center"><span class="pill-pass">100% 位元組一致</span></td>
-              </tr>
-              <tr>
                 <td>跨平台二進位與純度健檢</td>
                 <td>全 C / Objective-C 零警告；零 Electron／Chromium／BoringSSL／OpenSSL／AES／SHA／Argon2；macOS Universal、Windows x64（零外部 DLL）、Linux x64（GTK3＋TUI）、Android（純 SAF、零危險權限）</td>
                 <td class="center"><span class="pill-pass">ALL PASS</span></td>
@@ -173,12 +166,12 @@
 
         <div class="card">
           <h3>想看更完整的書面技術文件？</h3>
-          <p>前三份公開摘要與操作手冊會隨正式發佈同步開放下載；第四份獨立紅隊完整複測明細涉及細節保護，企業客戶簽署 NDA 後即可完整審閱：</p>
+          <p>前三份公開摘要與操作手冊將隨正式發布同步開放下載；第四份內部安全測試完整報告涉及核心細節保護，企業客戶簽署 NDA 後即可完整審閱：</p>
           <div class="grid-2" style="margin-top: 14px;">
-            <button class="btn btn-outline" onclick="showToast('《CB Tec 與傳統對稱加密架構差異分析報告（公開摘要版）》整理中，歡迎來信預約')">📄 CB Tec 與傳統對稱加密架構差異分析報告（公開摘要）</button>
-            <button class="btn btn-outline" onclick="showToast('《CB Tec 與後量子格密碼互補定位分析報告（公開摘要版）》整理中，歡迎來信預約')">📄 CB Tec 與後量子格密碼（FIPS 203/204/205）互補分析</button>
+            <button class="btn btn-outline" onclick="showToast('《CB Tec 與傳統對稱加密架構差異分析報告（公開摘要版）》整理中，歡迎透過聯絡我們預約')">📄 CB Tec 與傳統對稱加密架構差異分析報告（公開摘要）</button>
+            <button class="btn btn-outline" onclick="showToast('《CB Tec 與後量子格密碼互補定位分析報告（公開摘要版）》整理中，歡迎透過聯絡我們預約')">📄 CB Tec 與後量子格密碼（FIPS 203/204/205）互補分析</button>
             <button class="btn btn-outline" onclick="showToast('《JBA256G3 v1.0 / Trial v1.0 使用者操作手冊》將隨正式載點同步開放')">📄 JBA256G3 v1.0 / Trial v1.0 使用者操作手冊</button>
-            <button class="btn btn-primary" onclick="showToast('完整紅隊密碼分析與複測報告供企業簽署 NDA 後提供，請至企業頁面聯繫')">🔐 獨立紅隊密碼分析與複測完整報告（企業 NDA 審閱）</button>
+            <a href="contact.html?topic=enterprise" class="btn btn-primary">🔐 JBA256G3 v1.0 內部安全測試完整報告（企業 NDA 審閱）→</a>
           </div>
         </div>
       </div>
@@ -190,8 +183,8 @@
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
         <a href="index.html">首頁</a>
-        <a href="download.html">下載驗真</a>
-        <a href="enterprise.html">企業與問答</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
       </div>
     </div>
   </footer>

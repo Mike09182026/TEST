@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>JBA256G3 v1.0 正式版引擎｜CB Tec</title>
+  <title>JBA256G3 v1.0 主力正式版｜CB Tec</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,15 +16,17 @@
       </a>
       <nav class="nav-links">
         <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
-        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
-        <a href="g3.html" class="active" data-zh="G3" data-en="G3">G3</a>
+        <a href="g3.html" class="active" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
         <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
         <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
         <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
         <a href="api.html" data-zh="API" data-en="API">API</a>
         <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
         <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
-        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
         <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
       </nav>
       <div class="nav-actions">
@@ -37,9 +39,9 @@
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">JBA256G3 v1.0 正式完整版・100% 純原生不到 1 MB</span>
-        <h1><span>JBA256G3 v1.0</span>：不限容量、秒開穩跑的純原生加密引擎</h1>
-        <p class="lead">這是 CB Tec 真正用來扛重度日常與企業工作的無上限正式版。脫離 Electron 與外部密碼庫，Windows 單檔僅 291 KB、macOS 雙架構 866 KB、Linux 101 KB；從幾 KB 的合約到幾十 GB 的影音與 AI 模型都能順暢處理，記憶體始終穩在約 33.3 MiB。</p>
+        <span class="badge">JBA256G3 v1.0 主力正式版・100% 純原生離線加密核心</span>
+        <h1><span>JBA256G3 v1.0</span>：2²⁵⁶ 等級自研鎖碼、不到 1 MB 秒開的主力引擎</h1>
+        <p class="lead">這是 CB Tec 針對重度個人與企業防護打造的主力無上限正式版。零 Electron、零外部密碼庫，結合高熵白噪音級輸出、數位憑證、一鍵本機鎖定與 32 MiB 抗離線暴力防線，從幾 KB 合約到數十 GB 影音與 AI 模型皆能穩跑不卡機。</p>
       </div>
     </div>
 
@@ -47,48 +49,48 @@
       <div class="container">
         <div class="grid-3" style="margin-bottom: 24px;">
           <div class="card card-accent">
-            <span class="card-num">不到 1 MB 純原生秒開</span>
-            <h3>零 Electron・零外部密碼庫</h3>
-            <p>正式版直接呼叫系統原生介面：Windows 單檔 <span class="mono">291 KB</span> 免安裝、macOS Universal <span class="mono">866 KB</span>、Linux <span class="mono">101 KB</span>，點開毫秒啟動，不藏任何網路模組與第三方加密庫。</p>
+            <span class="card-num">核心強度 01 ｜ 2²⁵⁶ 加密 × 白噪音輸出</span>
+            <h3>高強度自研鎖碼，白噪音級高熵</h3>
+            <p>採用 256-bit 金鑰空間（2²⁵⁶ 等級）自主架構；即使在極端全 0 或全 1 的退化檔案壓測下，輸出密文仍達接近完美白噪音的 Shannon 熵 <span class="mono">7.9998+ bits/byte</span>，零結構特徵外洩。</p>
           </div>
           <div class="card">
-            <span class="card-num">不限容量・記憶體常數</span>
-            <h3>穩跑大檔，支援斷點續傳</h3>
-            <p>拿掉試用版的 500 MB 限制，實測 1 GiB 大檔約 <span class="mono">21.79 秒</span>跑完；1 MiB 到 1 GiB 峰值記憶體（RSS）都穩壓在 <span class="mono">~33.3 MiB</span>（32 MiB KDF 階段，串流常數），絕不因檔大吃爆記憶體。</p>
+            <span class="card-num">核心強度 02 ｜ 不到 1 MB 純原生秒開</span>
+            <h3>零 Electron・零外部密碼庫・純離線</h3>
+            <p>正式版直接呼叫系統原生介面：Windows 單檔僅 <span class="mono">291 KB</span> 免安裝、macOS 雙架構 <span class="mono">866 KB</span>、Linux <span class="mono">101 KB</span>，毫秒啟動、全程斷網執行、不藏任何網路模組。</p>
           </div>
-          <div class="card">
-            <span class="card-num">舊檔照樣 100% 解得開</span>
-            <h3>向下相容，不怕資料變孤兒</h3>
-            <p>跨版本實測已確認：用早期版本（包含舊密碼格式與資料夾容器）鎖好的 <code>.JBS</code> 檔案，換到 <code>JBA256G3 v1.0</code> 一樣 100% 位元組完整還原。</p>
+          <div class="card card-accent">
+            <span class="card-num">核心強度 03 ｜ 符合人類習慣的保護</span>
+            <h3>自訂數位憑證 × 一鍵鎖定本機</h3>
+            <p>不用死背怪符號複雜密碼！可挑選照片、家庭影片或任意文件作為滿熵數位憑證，強度絕不打折；也能像 iPhone 一樣一鍵鎖定本機，換台電腦即無法解密。</p>
           </div>
         </div>
 
         <div class="grid-3" style="margin-bottom: 28px;">
           <div class="card">
-            <span class="card-num">32 MiB 雙階段 KDF × 多因子</span>
-            <h3>把離線暴力門檻拉高 2.3 倍</h3>
-            <p>採用 32 MiB 雙階段抗側通道記憶體硬化 KDF（單次約 <span class="mono">146.3 ms</span>），並強制要求密碼搭配獨立檔案密碼、實體檔案憑證或本機綁定至少一項，單檔固定開銷不到 <span class="mono">150 Bytes</span>。</p>
+            <span class="card-num">核心強度 04 ｜ 抗暴力 × 嚴苛實戰驗證</span>
+            <h3>32 MiB 記憶體硬化，新生架構通過測試</h3>
+            <p>採 32 MiB 雙階段抗側通道 KDF（單次約 <span class="mono">146.3 ms</span>），較舊代拉高 <strong>2.3 倍</strong>離線破解門檻；全新原生演算法即使面對已知主流攻擊模型與多項內部安全測試（側通道、雪崩、模糊測試）皆全數過關。</p>
           </div>
           <div class="card">
-            <span class="card-num">貼心防呆設計</span>
-            <h3>雙擊直接解密，同名自動 <code>(1)</code></h3>
-            <p>支援直接雙擊 <code>.JBS</code> 檔進入解密流程。資料夾加密與解密預設保留原項並提供確認刪除選項；同目錄遇到同名時自動另存為 <code>專案資料夾 (1)</code>，絕不覆蓋你的既有工作檔案。</p>
+            <span class="card-num">核心強度 05 ｜ 大檔常數記憶體 × 防呆</span>
+            <h3>不限容量穩跑，同名自動 <code>(1)</code> 零覆蓋</h3>
+            <p>1 MiB 到數十 GB 峰值記憶體穩壓在 <span class="mono">~33.3 MiB</span>（單檔開銷 <span class="mono">&lt; 150 Bytes</span>），支援斷點續傳與雙擊 <code>.JBS</code> 直接解密；資料夾預設保留原項，同名自動另存 <code>(1)</code> 絕不覆蓋既有檔案。</p>
           </div>
           <div class="card">
-            <span class="card-num">三平台啟動自檢</span>
-            <h3>遭偷改 1 bit 立刻紅屏停擺</h3>
-            <p>每次啟動都在毫秒內完成純 JBA-256 完整性自我檢查，一旦發現執行檔遭未授權修改就立即鎖死停用加解密，官網另附標準 SHA-256 的 <code>JBA256G3-Verify</code> 讓你交叉驗真。</p>
+            <span class="card-num">核心強度 06 ｜ 程式＋檔案雙重防竄改</span>
+            <h3>遭偷改 1 bit 立即停擺、0 字節落地</h3>
+            <p>程式每次啟動都在毫秒內自我檢查，一旦遭未授權修改 1 bit 立刻鎖死停用加解密；加密檔案解密前必先驗完全檔封條，遭改動直接攔截、絕不寫出半毀明文。</p>
           </div>
         </div>
 
         <div class="quote-box">
-          貼心提醒：CB Tec 嚴格做到零後門、零雲端金鑰代管，我們沒有萬能鑰匙。如果開啟「綁定本機」模式，請務必在更換電腦硬體前先解密解除綁定；高機密檔案建議再搭配獨立檔案密碼或高熵檔案憑證。
+          貼心提醒：CB Tec 嚴格做到零後門、零雲端金鑰代管，我們沒有萬能鑰匙。請務必離線妥善保管你的金鑰與數位憑證；如果開啟「綁定本機」模式，請記得在更換電腦硬體前先解密解除綁定。
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top: 24px;">
-          <a href="download.html" class="btn btn-primary">先下載 JBA256G3 Trial v1.0 免費體驗 →</a>
-          <a href="technology.html" class="btn btn-outline">查看完整 12 項實測數據</a>
-          <a href="enterprise.html" class="btn btn-outline">詢問正式版與企業 SDK 授權</a>
+          <a href="download.html" class="btn btn-primary">免費下載 JBA256G3 Trial v1.0 體驗 →</a>
+          <a href="technology.html" class="btn btn-outline">查看完整技術與內部安全測試數據</a>
+          <a href="contact.html?topic=enterprise" class="btn btn-outline">洽詢正式版與企業 SDK 授權</a>
         </div>
       </div>
     </section>
@@ -98,9 +100,9 @@
     <div class="container footer-inner">
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
-        <a href="avalon.html">Avalon</a>
+        <a href="avalon.html">Avalon ColdKey</a>
         <a href="technology.html">技術與實測</a>
-        <a href="api.html">API</a>
+        <a href="contact.html">聯絡我們</a>
       </div>
     </div>
   </footer>

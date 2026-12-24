@@ -16,15 +16,17 @@
       </a>
       <nav class="nav-links">
         <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
-        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
-        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
         <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
         <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
         <a href="download.html" class="active" data-zh="下載驗真" data-en="Download">下載驗真</a>
         <a href="api.html" data-zh="API" data-en="API">API</a>
         <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
         <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
-        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
         <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
       </nav>
       <div class="nav-actions">
@@ -45,12 +47,12 @@
 
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="grid-2">
           <!-- Left: JBA256G3 Trial v1.0 -->
           <div class="card card-accent">
             <span class="card-num">左欄 ｜ 免費體驗主程式（100% 純原生秒開）</span>
             <h3>JBA256G3 Trial v1.0（Win / macOS / Linux）</h3>
-            <p>全部防護模式（獨立檔案密碼／指定檔案憑證／綁定本機）與資料夾整包加密全部開放，預設保留原夾並提供確認刪除選項、雙擊 <code>.JBS</code> 可直接解密、同名自動另存 <code>(1)</code> 絕不覆蓋。試用規則完全透明：</p>
+            <p>全部防護模式（獨立金鑰／數位憑證／綁定本機）與資料夾整包加密全部開放，預設保留原夾並提供確認刪除選項、雙擊 <code>.JBS</code> 可直接解密、同名自動另存 <code>(1)</code> 絕不覆蓋。試用規則完全透明：</p>
             <ul class="clean-list">
               <li>總加密次數：<strong>5 次</strong></li>
               <li>單檔或單一資料夾上限：<strong>500 MB</strong></li>
@@ -58,14 +60,14 @@
               <li><strong>解密還原永久免費、無限次</strong>，絕不以授權綁架你的既有檔案</li>
             </ul>
             <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
-              <button class="btn btn-primary" onclick="showToast('Windows 單檔試用版準備上架中：JBA256G3_Trial_v1.0.exe（296 KB）')">
-                ⬇ JBA256G3_Trial_v1.0.exe（Windows 10/11 免安裝單檔，296 KB）
+              <button class="btn btn-primary" onclick="showToast('Windows 單檔試用版準備上架中：JBA256G3_Trial_v1.0.exe')">
+                ⬇ JBA256G3_Trial_v1.0.exe（Windows 10/11 免安裝單檔）
               </button>
-              <button class="btn btn-outline" onclick="showToast('macOS 通用試用版準備上架中：JBA256G3_Trial_v1.0.dmg（593 KB）')">
-                ⬇ JBA256G3_Trial_v1.0.dmg（macOS Intel / Apple Silicon，593 KB）
+              <button class="btn btn-outline" onclick="showToast('macOS 通用試用版準備上架中：JBA256G3_Trial_v1.0.dmg')">
+                ⬇ JBA256G3_Trial_v1.0.dmg（macOS Intel / Apple Silicon）
               </button>
-              <button class="btn btn-outline" onclick="showToast('Linux 試用版準備上架中：.deb（102 KB）/ 獨立執行檔（177 KB）')">
-                ⬇ JBA256G3_Trial_v1.0_amd64.deb（102 KB）／ x86_64 單檔（177 KB）
+              <button class="btn btn-outline" onclick="showToast('Linux 試用版準備上架中：JBA256G3_Trial_v1.0_amd64.deb / x86_64')">
+                ⬇ JBA256G3_Trial_v1.0_amd64.deb ／ Linux x86_64 單檔
               </button>
             </div>
           </div>
@@ -74,27 +76,22 @@
           <div class="card">
             <span class="card-num">右欄 ｜ 原廠正版檢驗工具（標準 SHA-256）</span>
             <h3>獨立驗真工具：JBA256G3-Verify</h3>
-            <p><code>JBA256G3</code> 啟動時會先以純 JBA-256 自我檢查是否遭修改；而獨立下載的 <strong>JBA256G3-Verify</strong> 則是純用作業系統原生標準 <strong>SHA-256</strong>（完全不含任何 JBA 專有程式碼，Windows 僅 <span class="mono">81 KB</span>、Linux 僅 <span class="mono">27 KB</span>），一鍵幫你比對下載檔或已安裝版本，確認 100% 原廠正版。</p>
+            <p><code>JBA256G3</code> 啟動時會先以純 JBA-256 自我檢查是否遭修改；而獨立下載的 <strong>JBA256G3-Verify</strong> 則是純用作業系統原生標準 <strong>SHA-256</strong>（完全不含任何 JBA 專有程式碼），一鍵幫你比對下載檔或已安裝版本，確認 100% 原廠正版。</p>
             <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
-              <button class="btn btn-outline" onclick="showToast('Windows 驗真工具準備上架中：JBA256G3-Verify.exe（81 KB）')">
-                🛡️ JBA256G3-Verify.exe（Windows x64 免安裝單檔，81 KB）
+              <button class="btn btn-outline" onclick="showToast('Windows 驗真工具準備上架中：JBA256G3-Verify.exe')">
+                🛡️ JBA256G3-Verify.exe（Windows x64 免安裝單檔）
               </button>
-              <button class="btn btn-outline" onclick="showToast('macOS 驗真工具準備上架中：JBA256G3-Verify_macOS.dmg（814 KB）')">
-                🛡️ JBA256G3-Verify_macOS.dmg（macOS 通用版，814 KB）
+              <button class="btn btn-outline" onclick="showToast('macOS 驗真工具準備上架中：JBA256G3-Verify_macOS.dmg')">
+                🛡️ JBA256G3-Verify_macOS.dmg（macOS 通用版）
               </button>
-              <button class="btn btn-outline" onclick="showToast('Linux 驗真工具準備上架中：JBA256G3-Verify_linux_x86_64（27 KB）')">
-                🛡️ JBA256G3-Verify_linux_x86_64（Linux x64 單檔，27 KB）
+              <button class="btn btn-outline" onclick="showToast('Linux 驗真工具準備上架中：JBA256G3-Verify_linux_x86_64')">
+                🛡️ JBA256G3-Verify_linux_x86_64（Linux x64 單檔）
               </button>
               <button class="btn btn-outline" onclick="showToast('官方 SHA-256 指紋清單將隨正式載點同步公告')">
                 📄 SHA256SUMS_JBA256G3_Trial_v1.0.txt ／ JBA256G3_v1.0.txt
               </button>
             </div>
           </div>
-        </div>
-
-        <div class="card">
-          <h3>版本體積小提醒（給仔細核對的工程師）</h3>
-          <p>正式無上限版 <strong>JBA256G3 v1.0</strong> 體積為 Windows <span class="mono">291 KB</span>、macOS Universal <span class="mono">866 KB</span>、Linux <span class="mono">101 KB</span>；上方公開試用版 <strong>JBA256G3 Trial v1.0</strong> 因包含三平台試用介面與規則提示，體積略有數十 KB 差異，但同樣 100% 純原生、不到 1 MB 且零外部密碼庫依賴。需要無上限正式版或企業授權，請直接前往 <a href="enterprise.html" style="color:var(--accent); font-weight:700;">企業與問答頁</a> 聯繫我們。</p>
         </div>
       </div>
     </section>
@@ -105,8 +102,8 @@
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
         <a href="index.html">首頁</a>
-        <a href="technology.html">技術與實測</a>
-        <a href="enterprise.html">企業與問答</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
       </div>
     </div>
   </footer>

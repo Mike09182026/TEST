@@ -12,6 +12,32 @@ function showToast(msg) {
   window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
 }
 
+function copyText(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(successMsg || '已複製到剪貼簿');
+    }).catch(() => fallbackCopy(text, successMsg));
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(successMsg || '已複製到剪貼簿');
+  } catch (e) {
+    showToast('請手動複製：' + text);
+  }
+  document.body.removeChild(ta);
+}
+
 let currentLang = localStorage.getItem('cbtec_lang') || 'zh';
 
 function applyLang(lang) {

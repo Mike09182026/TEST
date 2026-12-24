@@ -39,15 +39,17 @@
       </a>
       <nav class="nav-links">
         <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
-        <a href="avalon.html" data-zh="Avalon" data-en="Avalon">Avalon</a>
-        <a href="g3.html" data-zh="G3" data-en="G3">G3</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
         <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
         <a href="demo.html" class="active" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
         <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
         <a href="api.html" data-zh="API" data-en="API">API</a>
         <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
         <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
-        <a href="enterprise.html" data-zh="企業與問答" data-en="Enterprise">企業與問答</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
         <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
       </nav>
       <div class="nav-actions">
@@ -62,7 +64,7 @@
       <div class="container">
         <span class="badge">不用下載，先點點看</span>
         <h1>花 30 秒<span>自己點點看</span>，馬上懂 JBA256G3 在幹嘛</h1>
-        <p class="lead">這頁純粹在你的瀏覽器裡模擬操作流程（不會上傳任何資料），讓你先體會多因子鎖檔、防竄改攔截、同名零覆蓋跟大檔記憶體的差別。</p>
+        <p class="lead">這頁純粹在你的瀏覽器裡模擬操作流程（不會上傳任何資料），讓你先體會數位憑證鎖檔、防竄改攔截、同名零覆蓋跟大檔記憶體的差別。</p>
       </div>
     </div>
 
@@ -83,11 +85,11 @@
                 </div>
               </div>
               <div>
-                <strong style="font-size:13px;">2. 再挑你要強制搭配的第二道憑證：</strong>
+                <strong style="font-size:13px;">2. 挑一種你要搭配的保護方式：</strong>
                 <div class="pill-group" id="mode-group" style="margin-top:6px;">
-                  <button class="pill-opt active" onclick="setMode(this, '指定照片／檔案憑證')">🖼️ 拿一張照片當憑證</button>
-                  <button class="pill-opt" onclick="setMode(this, '綁定本機')">💻 只准這台電腦開</button>
-                  <button class="pill-opt" onclick="setMode(this, '獨立檔案密碼')">🔑 多設一組獨立密碼</button>
+                  <button class="pill-opt active" onclick="setMode(this, '自訂數位憑證（照片／影音／文件）')">🖼️ 拿照片／影片當數位憑證</button>
+                  <button class="pill-opt" onclick="setMode(this, '一鍵鎖定本機')">💻 只准這台電腦解密</button>
+                  <button class="pill-opt" onclick="setMode(this, '專屬獨立金鑰')">🔑 設定專屬獨立金鑰</button>
                 </div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
@@ -138,7 +140,7 @@
             <button class="pill-opt" onclick="showRec('personal')">👤 我想把私人照片、合約或整個專案資料夾離線鎖好</button>
             <button class="pill-opt" onclick="showRec('laptop')">💻 筆電常常帶出門，怕弄丟被人拆硬碟看資料</button>
             <button class="pill-opt" onclick="showRec('web3')">🪙 我要離線冷備份 Web3 錢包助記詞或私鑰</button>
-            <button class="pill-opt" onclick="showRec('b2b')">🏢 我們公司要做系統整合、保護 AI 模型或核心檔案</button>
+            <button class="pill-opt" onclick="showRec('b2b')">🏢 我們公司要做系統整合、專屬加密或防偽憑證</button>
           </div>
           <div id="rec-box" class="sim-alert" style="display:none;"></div>
         </div>
@@ -152,8 +154,8 @@
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
         <a href="index.html">首頁</a>
-        <a href="download.html">下載驗真</a>
-        <a href="enterprise.html">企業與問答</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
       </div>
     </div>
   </footer>
@@ -161,7 +163,7 @@
   <script src="app.js"></script>
   <script>
     let simTarget = '機密合約.pdf';
-    let simMode = '指定照片／檔案憑證';
+    let simMode = '自訂數位憑證（照片／影音／文件）';
 
     function setTarget(btn, val) {
       simTarget = val;
@@ -176,12 +178,12 @@
     function runEncryptSim() {
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert';
-      st.textContent = '✅ 鎖好了！32 MiB 雙階段 KDF 派生完成，檔名與結構全部藏起來了';
+      st.textContent = '✅ 鎖好了！32 MiB 雙階段 KDF 完成，檔名與結構全部藏起來了';
       const origNote = simTarget.endsWith('/')
         ? '預設完整保留原本的專案資料夾（驗證後再由你確認是否刪除）'
         : '單檔驗證封裝完好後安全粉碎原檔';
       document.getElementById('sim-log').innerHTML =
-        `鎖住目標：${simTarget}<br>搭配憑證：主密碼 ＋ ${simMode}（檔頭完全不留保護策略線索）<br>產出容器：vault_archive.jbs（固定極低開銷 &lt; 150 Bytes）<br>原檔保護：${origNote}`;
+        `鎖住目標：${simTarget}<br>保護方式：${simMode}（檔頭完全不留保護策略線索）<br>產出容器：vault_archive.jbs（固定極低開銷 &lt; 150 Bytes）<br>原檔保護：${origNote}`;
     }
     function runTamperSim() {
       const st = document.getElementById('sim-status');
@@ -196,7 +198,7 @@
       st.textContent = '✅ 雙擊 .JBS 驗真通過！偵測到同目錄已有同名項目，已自動安全另存';
       const outName = simTarget.endsWith('/') ? '專案資料夾 (1)/' : '機密合約 (1).pdf';
       document.getElementById('sim-log').innerHTML =
-        `驗證流程：Pass 1 全檔封條確認無誤 → 還原寫入<br>防覆蓋機制：自動改存為 <strong>${outName}</strong>，絕不覆蓋你原本的工作檔案<br>原備份檔：預設保留原 .JBS 檔，還原完成後可自行確認是否刪除。`;
+        `驗證流程：Pass 1 全檔封條確認無誤 → 還原寫入<br>防覆蓋機制：自動改存為 <strong>${outName}</strong>，絕不覆蓋既有檔案<br>原備份檔：預設保留原 .JBS 檔，還原完成後可自行確認是否刪除。`;
     }
     function updateScaleSim(mb) {
       mb = Number(mb);
@@ -215,13 +217,13 @@
       box.style.display = 'block';
       box.className = 'sim-alert';
       if (type === 'personal') {
-        box.innerHTML = '建議直接下載：<strong>JBA256G3 Trial v1.0 ＋「指定照片／檔案憑證」</strong>。不到 1 MB 秒開，隨手挑一張自己的照片當 256-bit 隱形憑證，不用上傳雲端，解密永久免費。';
+        box.innerHTML = '建議直接下載：<strong>JBA256G3 Trial v1.0 ＋「自訂數位憑證」</strong>。不到 1 MB 秒開，隨手挑一張自己的照片或家庭影片當 256-bit 數位憑證，不用上傳雲端，解密永久免費。';
       } else if (type === 'laptop') {
-        box.innerHTML = '建議直接用：<strong>JBA256G3 ＋「綁定本機 ＋ 獨立檔案密碼」</strong>。換電腦直接打不開；記得更換筆電硬體前先解密解除綁定喔！';
+        box.innerHTML = '建議直接用：<strong>JBA256G3 ＋「一鍵鎖定本機」</strong>。像 iPhone 一樣只認這台電腦，換電腦即無法解密；記得更換筆電硬體前先解密解除綁定喔！';
       } else if (type === 'web3') {
-        box.innerHTML = '推薦關注我們的獨立產品：<strong>Avalon ColdKey</strong>（Web3 冷錢包助記詞離線備份），目前可先用 <strong>JBA256G3 Trial v1.0</strong> 體驗同一套純斷網底層。';
+        box.innerHTML = '推薦關注我們的獨立產品：<strong>Avalon ColdKey</strong>（Web3 冷錢包助記詞與私鑰離線備份，支援加密後安全交接轉移）。';
       } else {
-        box.innerHTML = '建議直接到企業頁面洽談：<strong>JBA256G3 v1.0 原生 SDK（&lt; 135 KB）</strong>。可簽署 NDA 審閱完整紅隊報告，並客製公司專屬私有金鑰域。';
+        box.innerHTML = '建議直接到企業合作頁洽談：<strong>JBA256G3 v1.0 原生 SDK（&lt; 135 KB）</strong>。可簽署 NDA 審閱完整內部安全測試報告，並打造企業專有加密與防偽數位憑證。';
       }
     }
   </script>

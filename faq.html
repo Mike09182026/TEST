@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>常見問答（FAQ）｜CB Tec</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">CB</div>
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" class="active" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">FREQUENTLY ASKED QUESTIONS</span>
+        <h1><span>常見問答</span>：大家最關心的問題，直接照實回答</h1>
+        <p class="lead">不講官腔，把一般使用者最常遇到的疑惑——從忘記金鑰、資料夾會不會誤刪、數位憑證怎麼運作，到斷網驗證與問題回報——一次整理給你。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2" style="margin-bottom: 32px;">
+          <div class="card">
+            <span class="card-num">Q1 ｜ 金鑰與本機綁定</span>
+            <h3>密碼、數位憑證遺失，或換電腦了，原廠能幫忙解開嗎？</h3>
+            <p><strong>絕對不行。</strong> CB Tec 嚴守零後門與零雲端金鑰代管原則，我們原廠手上沒有任何萬能鑰匙。請務必離線妥善備份你的金鑰與數位憑證檔；如果有勾選「綁定本機」，請記得在<strong>更換電腦硬體前先解密解除綁定</strong>。</p>
+          </div>
+
+          <div class="card">
+            <span class="card-num">Q2 ｜ 防呆與零覆蓋</span>
+            <h3>資料夾加密／解密會誤刪原本的檔案，或把已存在的資料夾覆蓋掉嗎？</h3>
+            <p><strong>絕不會自動誤刪或覆蓋。</strong> 資料夾加密預設保留原目錄完整不動，等加密驗證完成後，再讓你視需要點選確認是否刪除原資料夾；資料夾解密完成後也一樣（預設保留原 <code>.JBS</code> 備份檔，可確認刪除）。若同目錄下已存在同名項目，解密時會<strong>自動加序號另存（如 <code>專案資料夾 (1)</code>）</strong>，絕不覆蓋既有檔案；同時會自動略過隱藏檔、隱藏目錄、符號連結與系統風險檔，加密前也會明確列出掃描統計。</p>
+          </div>
+
+          <div class="card card-accent">
+            <span class="card-num">Q3 ｜ 數位憑證設計</span>
+            <h3>什麼是「數位憑證」？挑照片、影片或文字檔，加密強度會有差嗎？</h3>
+            <p>傳統加密常逼著你記住一堆大小寫加怪符號的複雜密碼。CB Tec 的「數位憑證」讓你隨手挑一張只有你知道的照片、一段家庭回憶影片或任何文件來當鑰匙——<strong>不論你選哪一種檔案，都會轉換成同等級的 256-bit 滿熵金鑰材料，加密強度完全一樣、絕不打折</strong>，而且密文檔頭不留任何提示線索。</p>
+          </div>
+
+          <div class="card">
+            <span class="card-num">Q4 ｜ 純離線驗證</span>
+            <h3>怎麼證明 CB Tec 不會偷偷連網回傳我的檔案？</h3>
+            <p>純原生執行檔體積不到 1 MB，而且裡面根本沒有任何網路通訊模組與遙測追蹤機制。最直接的驗證方法就是<strong>把網路線拔掉、關掉 Wi-Fi</strong>，在實體斷網（Air-Gapped）的電腦上完成全部加解密跟 <code>JBA256G3-Verify</code> 正版驗真。</p>
+          </div>
+
+          <div class="card">
+            <span class="card-num">Q5 ｜ 雙軌驗真分工</span>
+            <h3>為什麼公開驗真用標準 SHA-256，程式內部自檢卻用純 JBA-256？</h3>
+            <p>因為兩者各司其職：<strong>對外驗包</strong>採用國際通用的 SHA-256，讓任何人直接用系統內建指令或 <code>JBA256G3-Verify</code> 就能獨立核對下載檔真偽；<strong>程式內部加解密與啟動自檢</strong>則堅持 100% 純自研 JBA 架構，既杜絕外部密碼庫依賴，也能避免專有演算法對外暴露。</p>
+          </div>
+
+          <div class="card">
+            <span class="card-num">Q6 ｜ 回饋與漏洞回報</span>
+            <h3>如果使用上遇到問題、有新想法，或覺得找到安全漏洞怎麼辦？</h3>
+            <p>我們非常歡迎真實的回饋與測試回報！無論是使用上的 Bug、功能建議、企業客製詢問，或是你在安全測試中發現任何異常，都可以直接前往 <a href="contact.html" style="color:var(--accent); font-weight:700;">聯絡我們</a> 頁面，選擇對應類別馬上跟我們團隊聯繫。</p>
+          </div>
+        </div>
+
+        <div class="card card-accent">
+          <h3>沒有看到你想問的問題，或想直接跟團隊聊聊？</h3>
+          <p style="margin-bottom: 16px;">不管是產品操作問題、功能許願、企業合作洽談，還是資安漏洞與攻破回報，我們都準備好分類窗口等你的來信。</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="contact.html" class="btn btn-primary">前往聯絡我們 →</a>
+            <a href="contact.html?topic=security" class="btn btn-outline">🛡️ 回報 Bug 或安全漏洞</a>
+            <a href="enterprise.html" class="btn btn-outline">查看企業合作方案</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">首頁</a>
+        <a href="enterprise.html">企業合作</a>
+        <a href="contact.html">聯絡我們</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
