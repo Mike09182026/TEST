@@ -13,12 +13,13 @@ function showToast(msg) {
 }
 
 function copyText(text, successMsg) {
+  const defaultMsg = window.currentLang === 'en' ? 'Copied to clipboard' : '已複製到剪貼簿';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
-      showToast(successMsg || '已複製到剪貼簿');
-    }).catch(() => fallbackCopy(text, successMsg));
+      showToast(successMsg || defaultMsg);
+    }).catch(() => fallbackCopy(text, successMsg || defaultMsg));
   } else {
-    fallbackCopy(text, successMsg);
+    fallbackCopy(text, successMsg || defaultMsg);
   }
 }
 
@@ -31,32 +32,123 @@ function fallbackCopy(text, successMsg) {
   ta.select();
   try {
     document.execCommand('copy');
-    showToast(successMsg || '已複製到剪貼簿');
+    showToast(successMsg);
   } catch (e) {
-    showToast('請手動複製：' + text);
+    showToast((window.currentLang === 'en' ? 'Please copy manually: ' : '請手動複製：') + text);
   }
   document.body.removeChild(ta);
 }
 
-let currentLang = localStorage.getItem('cbtec_lang') || 'zh';
+window.currentLang = localStorage.getItem('cbtec_lang') || 'zh';
+let __zhMainHtml = null;
+let __zhTitle = null;
+let __pageKey = null;
+
+const FOOTER_LABELS = {
+  'index.html': { zh: '首頁', en: 'Home' },
+  'g3.html': { zh: 'JBA256G3', en: 'JBA256G3' },
+  'avalon.html': { zh: 'Avalon ColdKey', en: 'Avalon ColdKey' },
+  'technology.html': { zh: '技術與實測', en: 'Tech & Tests' },
+  'demo.html': { zh: '互動試玩', en: 'Try Demo' },
+  'download.html': { zh: '下載驗真', en: 'Download' },
+  'api.html': { zh: 'API', en: 'API' },
+  'advisories.html': { zh: '安全通報', en: 'Advisories' },
+  'roadmap.html': { zh: '開發進度', en: 'Roadmap' },
+  'enterprise.html': { zh: '企業合作', en: 'Enterprise' },
+  'faq.html': { zh: '常見問答', en: 'FAQ' },
+  'contact.html': { zh: '聯絡我們', en: 'Contact' },
+  'donate.html': { zh: '研發贊助', en: 'Support R&D' }
+};
+
+function renderTicker(lang) {
+  const ticker = document.getElementById('advisory-ticker');
+  if (!ticker) return;
+  const label = lang === 'en' ? 'ADVISORIES' : '安全通報';
+  const itemsHtml = lang === 'en'
+    ? `
+      <a href="advisories.html" class="ticker-item"><strong>[CISA Alert]</strong> Attackers are actively harvesting unencrypted or weak-password backups for Harvest Now, Decrypt Later (HNDL)</a>
+      <a href="advisories.html" class="ticker-item"><strong>[NIST Update]</strong> Organizations are urged to accelerate migration away from legacy ciphers for long-term sensitive data</a>
+      <a href="advisories.html" class="ticker-item"><strong>[Brute Force]</strong> Modern GPU clusters crack single weak human-memorized passwords at alarming speed</a>
+      <a href="advisories.html" class="ticker-item"><strong>[Supply Chain]</strong> Relying on one shared open-source crypto library exposes products to recurring high-severity CVEs</a>
+    `
+    : `
+      <a href="advisories.html" class="ticker-item"><strong>[CISA 通報]</strong> 駭客正大量盯上沒加密或密碼太弱的本機備份，先偷走等日後破解（HNDL）</a>
+      <a href="advisories.html" class="ticker-item"><strong>[NIST 提醒]</strong> 美國標準局已催促公私部門加速汰換舊加密法，長期保存的機密別再拖</a>
+      <a href="advisories.html" class="ticker-item"><strong>[暴力破解]</strong> 現在的 GPU 算力越來越誇張，只靠一組簡單密碼很快就會被猜出來</a>
+      <a href="advisories.html" class="ticker-item"><strong>[套件漏洞]</strong> 開源加密套件三不五時就爆出高風險漏洞，全部押在同一個套件其實很危險</a>
+    `;
+  ticker.innerHTML = `
+    <div class="ticker-label">${label}</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track">${itemsHtml}${itemsHtml}</div>
+    </div>
+  `;
+}
+
+function detectPageKey() {
+  const attr = document.body && document.body.getAttribute('data-page');
+  if (attr) return attr;
+  const file = (window.location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '');
+  return file || 'index';
+}
 
 function applyLang(lang) {
-  currentLang = lang;
+  window.currentLang = lang;
   localStorage.setItem('cbtec_lang', lang);
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
+
+  // Swap main body content & page title if English page bundle is loaded
+  const mainEl = document.querySelector('main');
+  if (mainEl && __zhMainHtml !== null) {
+    if (lang === 'en' && window.EN_PAGES && window.EN_PAGES[__pageKey]) {
+      mainEl.innerHTML = window.EN_PAGES[__pageKey].main;
+      if (window.EN_PAGES[__pageKey].title) {
+        document.title = window.EN_PAGES[__pageKey].title;
+      }
+    } else {
+      mainEl.innerHTML = __zhMainHtml;
+      if (__zhTitle) document.title = __zhTitle;
+    }
+  }
+
+  // Update all data-zh / data-en elements (navbar, mobile drawer, CTA)
   document.querySelectorAll('[data-zh]').forEach(el => {
     const val = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh');
     if (val) el.innerHTML = val;
   });
+
+  // Update footer links cleanly by href
+  document.querySelectorAll('footer .footer-links a').forEach(a => {
+    const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
+    if (FOOTER_LABELS[href]) {
+      a.textContent = FOOTER_LABELS[href][lang] || a.textContent;
+    }
+  });
+
+  // Update language button & menu aria-label
   const btn = document.getElementById('lang-toggle');
   if (btn) btn.textContent = lang === 'en' ? '繁體中文' : 'EN';
+  const menuBtn = document.querySelector('.menu-toggle');
+  if (menuBtn) menuBtn.setAttribute('aria-label', lang === 'en' ? 'Toggle menu' : '開啟選單');
+
+  // Update advisory ticker
+  renderTicker(lang);
+
+  // Notify interactive pages (demo.html, contact.html)
+  if (typeof window.onLangChanged === 'function') {
+    window.onLangChanged(lang);
+  }
 }
 
 function toggleLang() {
-  applyLang(currentLang === 'zh' ? 'en' : 'zh');
+  applyLang(window.currentLang === 'zh' ? 'en' : 'zh');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  applyLang(currentLang);
+  __pageKey = detectPageKey();
+  const mainEl = document.querySelector('main');
+  if (mainEl) __zhMainHtml = mainEl.innerHTML;
+  __zhTitle = document.title;
 
   const header = document.querySelector('header.navbar');
   if (header) {
@@ -84,34 +176,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const isOpen = drawer.classList.toggle('open');
         toggleBtn.textContent = isOpen ? '✕' : '☰';
       });
-      applyLang(currentLang);
     }
 
     // 2. Security Advisory Ticker right below navbar
     const ticker = document.createElement('div');
+    ticker.id = 'advisory-ticker';
     ticker.className = 'advisory-ticker';
-    const itemsHtml = `
-      <a href="advisories.html" class="ticker-item"><strong>[CISA 通報]</strong> 駭客正大量盯上沒加密或密碼太弱的本機備份，先偷走等日後破解（HNDL）</a>
-      <a href="advisories.html" class="ticker-item"><strong>[NIST 提醒]</strong> 美國標準局已催促公私部門加速汰換舊加密法，長期保存的機密別再拖</a>
-      <a href="advisories.html" class="ticker-item"><strong>[暴力破解]</strong> 現在的 GPU 算力越來越誇張，只靠一組簡單密碼很快就會被猜出來</a>
-      <a href="advisories.html" class="ticker-item"><strong>[套件漏洞]</strong> 開源加密套件三不五時就爆出高風險漏洞，全部押在同一個套件其實很危險</a>
-    `;
-    ticker.innerHTML = `
-      <div class="ticker-label">安全通報</div>
-      <div class="ticker-viewport">
-        <div class="ticker-track">${itemsHtml}${itemsHtml}</div>
-      </div>
-    `;
     header.insertAdjacentElement('afterend', ticker);
   }
 
   // 3. Persistent floating Cerberus donate button (icon-only, fixed mid-right)
-  if (!window.location.pathname.endsWith('donate.html')) {
+  if (__pageKey !== 'donate') {
     const widget = document.createElement('a');
     widget.href = 'donate.html';
     widget.className = 'floating-donate';
-    widget.title = '支持我們繼續研發 / Support R&D';
+    widget.title = 'Support R&D / 支持我們繼續研發';
     widget.innerHTML = `<img src="logo.png" alt="Support R&D">`;
     document.body.appendChild(widget);
   }
+
+  // Apply initial language (zh or saved en)
+  applyLang(window.currentLang);
 });

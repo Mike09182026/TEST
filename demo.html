@@ -30,7 +30,7 @@
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
   </style>
 </head>
-<body>
+<body data-page="demo">
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
@@ -159,10 +159,23 @@
     </div>
   </footer>
 
+  <script src="en_pages.js"></script>
   <script src="app.js"></script>
   <script>
     let simTarget = '機密合約.pdf';
     let simMode = '自訂數位憑證（照片／影音／文件）';
+
+    window.onLangChanged = function(lang) {
+      if (lang === 'en') {
+        simTarget = 'Confidential_Contract.pdf';
+        simMode = 'Custom Digital Credential (Photo / Video / File)';
+      } else {
+        simTarget = '機密合約.pdf';
+        simMode = '自訂數位憑證（照片／影音／文件）';
+      }
+      const slider = document.getElementById('size-slider');
+      if (slider) updateScaleSim(slider.value);
+    };
 
     function setTarget(btn, val) {
       simTarget = val;
@@ -175,54 +188,97 @@
       btn.classList.add('active');
     }
     function runEncryptSim() {
+      const en = window.currentLang === 'en';
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert';
-      st.textContent = '✅ 鎖好了！32 MiB 雙階段 KDF 完成，檔名與結構全部藏起來了';
-      const origNote = simTarget.endsWith('/')
-        ? '預設完整保留原本的專案資料夾（驗證後再由你確認是否刪除）'
-        : '單檔驗證封裝完好後安全粉碎原檔';
-      document.getElementById('sim-log').innerHTML =
-        `鎖住目標：${simTarget}<br>保護方式：${simMode}（檔頭完全不留保護策略線索）<br>產出容器：vault_archive.jbs（固定極低開銷 &lt; 150 Bytes）<br>原檔保護：${origNote}`;
+      if (en) {
+        st.textContent = 'Sealed! 32 MiB dual-phase KDF complete—all filenames & structure hidden';
+        const origNote = simTarget.endsWith('/')
+          ? 'Original project folder kept intact by default (optional confirmed cleanup after verify)'
+          : 'Single file securely shreds original plaintext only after verification passes';
+        document.getElementById('sim-log').innerHTML =
+          `Target: ${simTarget}<br>Protection: ${simMode} (zero strategy clues in header)<br>Container: vault_archive.jbs (fixed overhead &lt; 150 Bytes)<br>Original handling: ${origNote}`;
+      } else {
+        st.textContent = '✅ 鎖好了！32 MiB 雙階段 KDF 完成，檔名與結構全部藏起來了';
+        const origNote = simTarget.endsWith('/')
+          ? '預設完整保留原本的專案資料夾（驗證後再由你確認是否刪除）'
+          : '單檔驗證封裝完好後安全粉碎原檔';
+        document.getElementById('sim-log').innerHTML =
+          `鎖住目標：${simTarget}<br>保護方式：${simMode}（檔頭完全不留保護策略線索）<br>產出容器：vault_archive.jbs（固定極低開銷 &lt; 150 Bytes）<br>原檔保護：${origNote}`;
+      }
     }
     function runTamperSim() {
+      const en = window.currentLang === 'en';
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert danger';
-      st.textContent = '🛡️ 抓到了！檔案被偷改 1 bit，直接攔截停擺！';
-      document.getElementById('sim-log').innerHTML =
-        `Pass 1 雙通道驗封條未通過（256-bit 全檔認證不符）<br>處理結果：立刻中止解密，<strong>0 字節明文寫入硬碟</strong>，絕不吐出半毀或遭調包的壞檔。`;
+      if (en) {
+        st.textContent = 'Blocked! 1-bit tampering detected—decryption halted immediately!';
+        document.getElementById('sim-log').innerHTML =
+          `Pass 1 two-pass seal verification failed (256-bit full-file seal mismatch)<br>Action: Aborted immediately with <strong>0 bytes of plaintext written to disk</strong>.`;
+      } else {
+        st.textContent = '🛡️ 抓到了！檔案被偷改 1 bit，直接攔截停擺！';
+        document.getElementById('sim-log').innerHTML =
+          `Pass 1 雙通道驗封條未通過（256-bit 全檔認證不符）<br>處理結果：立刻中止解密，<strong>0 字節明文寫入硬碟</strong>，絕不吐出半毀或遭調包的壞檔。`;
+      }
     }
     function runDecryptSim() {
+      const en = window.currentLang === 'en';
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert';
-      st.textContent = '✅ 雙擊 .JBS 驗真通過！偵測到同目錄已有同名項目，已自動安全另存';
-      const outName = simTarget.endsWith('/') ? '專案資料夾 (1)/' : '機密合約 (1).pdf';
-      document.getElementById('sim-log').innerHTML =
-        `驗證流程：Pass 1 全檔封條確認無誤 → 還原寫入<br>防覆蓋機制：自動改存為 <strong>${outName}</strong>，絕不覆蓋既有檔案<br>原備份檔：預設保留原 .JBS 檔，還原完成後可自行確認是否刪除。`;
+      if (en) {
+        st.textContent = 'Double-click .JBS verified! Existing name detected—auto-saved safely without overwriting';
+        const outName = simTarget.endsWith('/') ? 'Project_Folder (1)/' : 'Confidential_Contract (1).pdf';
+        document.getElementById('sim-log').innerHTML =
+          `Verification: Pass 1 full-file seal verified &rarr; restoring safely<br>Zero-overwrite guard: Automatically saved as <strong>${outName}</strong><br>Backup archive: Original .JBS preserved by default with optional confirmed cleanup.`;
+      } else {
+        st.textContent = '✅ 雙擊 .JBS 驗真通過！偵測到同目錄已有同名項目，已自動安全另存';
+        const outName = simTarget.endsWith('/') ? '專案資料夾 (1)/' : '機密合約 (1).pdf';
+        document.getElementById('sim-log').innerHTML =
+          `驗證流程：Pass 1 全檔封條確認無誤 → 還原寫入<br>防覆蓋機制：自動改存為 <strong>${outName}</strong>，絕不覆蓋既有檔案<br>原備份檔：預設保留原 .JBS 檔，還原完成後可自行確認是否刪除。`;
+      }
     }
     function updateScaleSim(mb) {
+      const en = window.currentLang === 'en';
       mb = Number(mb);
       const label = mb >= 1024 ? (mb / 1024).toFixed(1) + ' GB' : mb + ' MB';
       document.getElementById('size-label').textContent = label;
       const secs = Math.max(0.2, mb / 48).toFixed(1);
-      document.getElementById('cb-time').textContent = `約 ${secs} 秒`;
+      document.getElementById('cb-time').textContent = en ? `~${secs} sec` : `約 ${secs} 秒`;
       const tradMb = Math.round(mb * 1.4);
-      document.getElementById('trad-mem').textContent = tradMb >= 1024 ? `約 ${(tradMb/1024).toFixed(1)} GiB` : `約 ${tradMb} MiB`;
+      document.getElementById('trad-mem').textContent = tradMb >= 1024
+        ? (en ? `~${(tradMb/1024).toFixed(1)} GiB` : `約 ${(tradMb/1024).toFixed(1)} GiB`)
+        : (en ? `~${tradMb} MiB` : `約 ${tradMb} MiB`);
       const pct = Math.min(100, Math.max(10, (mb / 4096) * 100));
       document.getElementById('trad-bar').style.width = pct + '%';
-      document.getElementById('trad-risk').textContent = mb > 2048 ? '很高（很容易吃爆 RAM 閃退）' : (mb > 500 ? '偏高' : '低');
+      document.getElementById('trad-risk').textContent = en
+        ? (mb > 2048 ? 'Very High (likely OOM crash)' : (mb > 500 ? 'Elevated' : 'Low'))
+        : (mb > 2048 ? '很高（很容易吃爆 RAM 閃退）' : (mb > 500 ? '偏高' : '低'));
     }
     function showRec(type) {
+      const en = window.currentLang === 'en';
       const box = document.getElementById('rec-box');
       box.style.display = 'block';
       box.className = 'sim-alert';
-      if (type === 'personal') {
-        box.innerHTML = '建議直接下載：<strong>JBA256G3 Trial v1.0 ＋「自訂數位憑證」</strong>。不到 1 MB 秒開，隨手挑一張自己的照片或家庭影片當 256-bit 數位憑證，不用上傳雲端，解密永久免費。';
-      } else if (type === 'laptop') {
-        box.innerHTML = '建議直接用：<strong>JBA256G3 ＋「一鍵鎖定本機」</strong>。像 iPhone 一樣只認這台電腦，換電腦即無法解密；記得更換筆電硬體前先解密解除綁定喔！';
-      } else if (type === 'web3') {
-        box.innerHTML = '推薦關注我們的獨立產品：<strong>Avalon ColdKey</strong>（Web3 冷錢包助記詞與私鑰離線備份，支援加密後安全交接轉移）。';
+      if (en) {
+        if (type === 'personal') {
+          box.innerHTML = 'Recommended: <strong>JBA256G3 Trial v1.0 + Custom Digital Credential</strong>. Sub-1 MB instant launch—use any personal photo or video clip as a 256-bit credential, 100% offline with permanent free decryption.';
+        } else if (type === 'laptop') {
+          box.innerHTML = 'Recommended: <strong>JBA256G3 + One-Click Local Device Lock</strong>. Ties files strictly to that laptop so stolen drives cannot be decrypted elsewhere (remember to decrypt before replacing hardware).';
+        } else if (type === 'web3') {
+          box.innerHTML = 'Recommended: <strong>Avalon ColdKey</strong>—standalone air-gapped seed phrase &amp; private key vault built for cold backup and trusted recipient handover.';
+        } else {
+          box.innerHTML = 'Recommended: <strong>JBA256G3 v1.0 Native SDK (&lt; 135 KB)</strong>. Contact us for an NDA Internal Security Testing Report, private company domain builds, and anti-forgery credentials.';
+        }
       } else {
-        box.innerHTML = '建議直接到企業合作頁洽談：<strong>JBA256G3 v1.0 原生 SDK（&lt; 135 KB）</strong>。可簽署 NDA 審閱完整內部安全測試報告，並打造企業專有加密與防偽數位憑證。';
+        if (type === 'personal') {
+          box.innerHTML = '建議直接下載：<strong>JBA256G3 Trial v1.0 ＋「自訂數位憑證」</strong>。不到 1 MB 秒開，隨手挑一張自己的照片或家庭影片當 256-bit 數位憑證，不用上傳雲端，解密永久免費。';
+        } else if (type === 'laptop') {
+          box.innerHTML = '建議直接用：<strong>JBA256G3 ＋「一鍵鎖定本機」</strong>。像 iPhone 一樣只認這台電腦，換電腦即無法解密；記得更換筆電硬體前先解密解除綁定喔！';
+        } else if (type === 'web3') {
+          box.innerHTML = '推薦關注我們的獨立產品：<strong>Avalon ColdKey</strong>（Web3 冷錢包助記詞與私鑰離線備份，支援加密後安全交接轉移）。';
+        } else {
+          box.innerHTML = '建議直接到企業合作頁洽談：<strong>JBA256G3 v1.0 原生 SDK（&lt; 135 KB）</strong>。可簽署 NDA 審閱完整內部安全測試報告，並打造企業專有加密與防偽數位憑證。';
+        }
       }
     }
   </script>

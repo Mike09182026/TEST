@@ -7,7 +7,7 @@
   <title>聯絡我們｜CB Tec</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="contact">
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
@@ -116,9 +116,10 @@
     </div>
   </footer>
 
+  <script src="en_pages.js"></script>
   <script src="app.js"></script>
   <script>
-    const TOPICS = {
+    const TOPICS_ZH = {
       enterprise: {
         tag: '已選擇：企業合作與專屬客製',
         title: '企業導入、原生 SDK 與專屬防偽憑證洽談',
@@ -170,16 +171,75 @@
       }
     };
 
+    const TOPICS_EN = {
+      enterprise: {
+        tag: 'Selected: Enterprise & Custom Solutions',
+        title: 'Enterprise Rollout, Native SDK & Anti-Forgery Credentials',
+        desc: 'Evaluating offline encryption, Native SDK integration, or enterprise private-domain anti-forgery verification? Reach out to request our NDA Internal Security Testing Report and PoC bundle.',
+        checklist: [
+          'Company name and primary contact (plus preferred reply method)',
+          'Target platforms (Windows / macOS / Linux / Android / iOS / NAS)',
+          'Use case (file protection, Native SDK embedding, or enterprise anti-forgery credentials)',
+          'Whether you would like an NDA to review the full Internal Security Testing Report & PoC'
+        ],
+        subject: '[Enterprise Inquiry] CB Tec / JBA256G3 Evaluation & Custom Solutions',
+        body: 'Hello CB Tec team, we are evaluating CB Tec / JBA256G3:\n\n1. Company / Team:\n2. Contact Name & Role:\n3. Target Platforms (Win / macOS / Linux / Mobile):\n4. Requirements (Full License / Native SDK / Private Anti-Forgery Credentials / NDA Security Report):\n'
+      },
+      support: {
+        tag: 'Selected: Product Questions & Feedback',
+        title: 'Usage Help, Feature Requests & Feedback',
+        desc: 'Have questions about JBA256G3 Trial, JBA256G3-Verify, Avalon ColdKey, or ideas for upcoming features? Write to us anytime.',
+        checklist: [
+          'Product name and OS version (e.g., Windows 11 / macOS / Linux)',
+          'Description of your question or feature suggestion',
+          'Any relevant steps so we can help you faster'
+        ],
+        subject: '[Product Feedback] CB Tec Question / Suggestion',
+        body: 'Hello CB Tec team, I have a question / suggestion:\n\n1. Product & OS (e.g., Windows 11 / macOS):\n2. Details:\n'
+      },
+      security: {
+        tag: 'Selected: Bug & Security Disclosure',
+        title: 'Bug Report, Security Anomaly, or Cryptanalysis Finding',
+        desc: 'We welcome real-world testing. If you discovered a software bug, anomaly, or believe you found a way to break our encryption or verification checks, please report directly to our engineering team.',
+        checklist: [
+          'Report type (Software Bug / Logic Issue / Security or Tamper Finding)',
+          'Test environment (OS, app version, and configuration)',
+          'Reproducible steps or PoC summary (please omit real personal secrets)'
+        ],
+        subject: '[Security / Bug Report] CB Tec Disclosure',
+        body: 'Hello CB Tec security team, I would like to report a bug / security finding:\n\n1. Category (Bug / Vulnerability / Verification Test):\n2. App Version & OS Environment:\n3. Reproduction Steps & Observations:\n'
+      },
+      other: {
+        tag: 'Selected: Partnerships & General Inquiries',
+        title: 'Media, Partnerships & General Contact',
+        desc: 'For press inquiries, channel partnerships, technical exchange, or any other topic, drop us a note below.',
+        checklist: [
+          'Your name and organization (optional for personal inquiries)',
+          'Brief summary of your topic',
+          'Preferred contact channel and timezone'
+        ],
+        subject: '[General Inquiry] Connecting With CB Tec',
+        body: 'Hello CB Tec team,\n\n1. Name / Organization:\n2. Message:\n'
+      }
+    };
+
     let currentTopic = 'enterprise';
 
+    function getTopicMap() {
+      return window.currentLang === 'en' ? TOPICS_EN : TOPICS_ZH;
+    }
+
     function selectTopic(key) {
-      if (!TOPICS[key]) key = 'enterprise';
+      const map = getTopicMap();
+      if (!map[key]) key = 'enterprise';
       currentTopic = key;
-      const t = TOPICS[key];
+      const t = map[key];
       document.querySelectorAll('#topic-grid .topic-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-topic') === key);
       });
-      document.getElementById('panel-tag').textContent = t.tag;
+      const tagEl = document.getElementById('panel-tag');
+      if (!tagEl) return;
+      tagEl.textContent = t.tag;
       document.getElementById('panel-title').textContent = t.title;
       document.getElementById('panel-desc').textContent = t.desc;
       document.getElementById('panel-checklist').innerHTML = t.checklist.map(item => `<li>${item}</li>`).join('');
@@ -188,15 +248,23 @@
     }
 
     function copyCurrentTemplate() {
-      const t = TOPICS[currentTopic];
-      const full = `收件人：contact@cerbertec.com\n主旨：${t.subject}\n\n${t.body}`;
-      copyText(full, '已複製來信範本，可直接貼到信箱寄出！');
+      const en = window.currentLang === 'en';
+      const t = getTopicMap()[currentTopic];
+      const full = en
+        ? `To: contact@cerbertec.com\nSubject: ${t.subject}\n\n${t.body}`
+        : `收件人：contact@cerbertec.com\n主旨：${t.subject}\n\n${t.body}`;
+      copyText(full, en ? 'Message template copied—ready to paste into your email!' : '已複製來信範本，可直接貼到信箱寄出！');
     }
+
+    window.onLangChanged = function() {
+      selectTopic(currentTopic);
+    };
 
     document.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const q = params.get('topic');
-      selectTopic(TOPICS[q] ? q : 'enterprise');
+      if (q && TOPICS_ZH[q]) currentTopic = q;
+      selectTopic(currentTopic);
     });
   </script>
 </body>
