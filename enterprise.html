@@ -11,7 +11,6 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <div class="brand-mark">CB</div>
         <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
       </a>
       <nav class="nav-links">
@@ -41,7 +40,7 @@
       <div class="container">
         <span class="badge">企業導入、B2B 原生 SDK ＆ 專屬防偽數位憑證</span>
         <h1>寫給老闆、採購與主管看的<span>企業導入評估</span></h1>
-        <p class="lead">這頁不用你先懂密碼學公式：直接站在公司營運與風控角度，說明 CB Tec 怎麼幫企業防外洩、省維護成本、建立專有加密與防偽來源驗證憑證。</p>
+        <p class="lead">面對 2026–2027 全球加密升級潮（<strong>NIST FIPS 203/204/205</strong>、<strong>NSA CNSA 2.0 2027/01/01 採購門檻</strong>、<strong>歐盟 DORA / NIS2</strong> 與 <strong>CIRG 加密多樣性趨勢</strong>），CB Tec 不必推翻貴公司既有的防火牆、全碟加密或雲端投資，而是用不到 1 MB 的純原生架構直接補齊「離線靜態大檔、登入後檔案隔離與防偽來源憑證」最後一哩。</p>
       </div>
     </div>
 
@@ -49,99 +48,163 @@
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <h2 class="section-title">站在公司營運的角度，導入 CB Tec 直接解決哪 4 件事？</h2>
-        <p class="section-desc">多數企業不是沒有防毒或防火牆，而是「檔案一旦被複製到隨身碟、外包筆電或離線備份，就徹底失控」——甚至無法證明一份檔案究竟是不是自己公司主機發出的。</p>
+        <p class="section-desc">很多企業以為「筆電已經開了 BitLocker / FileVault 全碟加密就夠了」，但全碟加密只在關機硬碟失竊時有效——<strong>只要員工開機登入，一旦中了竊資木馬（Infostealer）、誤傳檔案或拷貝到隨身碟，全碟加密便完全透明</strong>。</p>
         <div class="grid-4" style="margin-bottom: 36px;">
           <div class="card">
-            <span class="card-num">效益 01 ｜ 離職與外包防帶走</span>
-            <h3>核心資產離開公司即無法解密</h3>
-            <p>研發圖檔、報價底價或 AI 模型權重，可以直接鎖成數位憑證或本機綁定，即使檔案被偷偷拷貝出去，換台電腦或少了憑證一樣無法解密。</p>
+            <span class="card-num">效益 01 ｜ 補齊全碟加密盲點</span>
+            <h3>檔案級獨立隔離，帶走即無法解密</h3>
+            <p>研發圖檔、報價底價或 AI 模型權重在登入狀態下仍受檔案級獨立上鎖保護；搭配數位憑證與本機綁定，即使檔案被複製離廠或外包交付，換台電腦或少了憑證一樣無法解密。</p>
           </div>
           <div class="card">
             <span class="card-num">效益 02 ｜ 省下 CVE 救火人事費</span>
             <h3>告別開源加密套件連環修補</h3>
-            <p>原生核心零 OpenSSL、零 BoringSSL、零 Electron 依賴，不會每次開源界爆出高風險漏洞，工程師就得全體緊急加班更新重發版。</p>
+            <p>原生核心零 OpenSSL、零 BoringSSL、零 liboqs、零 Electron 依賴，不會每次開源界爆出高風險漏洞，工程師就得全體緊急加班更新重發版。</p>
           </div>
           <div class="card">
-            <span class="card-num">效益 03 ｜ 零雲端月費與外洩風險</span>
-            <h3>廠區內網拔掉網路線也能跑</h3>
-            <p>不用把公司機密上傳第三方雲端，也沒有按人頭計算的雲端金鑰月租費，特別適合對機密不離廠要求嚴格的環境。</p>
+            <span class="card-num">效益 03 ｜ 零雲端月費・斷網即跑</span>
+            <h3>Air-Gapped 廠區與跨境傳檔皆適用</h3>
+            <p>不用把公司機密上傳第三方雲端 VDR，也沒有按人頭計算的雲端金鑰月租費；內建 7 大語系（英／繁中／日／西／法／德／俄）自動偵測，拔掉網路線照常運作。</p>
           </div>
           <div class="card card-accent">
             <span class="card-num">效益 04 ｜ 企業專有加密與防偽憑證</span>
-            <h3>專屬隔離環境 × 來源防偽驗證</h3>
-            <p>公開雜湊只能驗檔案是否被改，無法防範外人偽造。我們可為貴公司打造專有加密環境與<strong>專屬防偽數位憑證</strong>，100% 確認檔案出自貴公司專屬主機簽發，外人完全無法假造，核心不到 135 KB。</p>
+            <h3>一企一私有域 × 主機來源防偽驗證</h3>
+            <p>核心不到 135 KB，可為貴公司打造獨立專屬的私有加密環境與<strong>專屬防偽數位憑證</strong>，100% 確認檔案出自貴公司專屬主機簽發，外人完全無法假造。</p>
           </div>
         </div>
 
-        <!-- 4 Industry Playbooks -->
-        <h2 class="section-title">四大行業實際怎麼用？</h2>
-        <p class="section-desc">不管是軟體研發、專業顧問、傳統製造還是金融與數位資產託管，都能直接套用現成做法。</p>
+        <!-- 6 Industry Playbooks (Balanced 3x2 Grid) -->
+        <h2 class="section-title">六大產業實戰場景：各行業怎麼落地？</h2>
+        <p class="section-desc">從研發 IP、跨境併購、醫療基因大檔到金融雙層互補、實體斷網環境與 Web3 冷託管，直接對應實際痛點。</p>
         <div class="grid-2" style="margin-bottom: 36px;">
           <div class="card">
-            <span class="card-num">場景 01 ｜ AI 研發與遊戲工作室</span>
-            <h3>保護模型權重、訓練集與遊戲美術資產</h3>
-            <p>數 GB 的 AI 模型與未公開美術包，用 <code>JBA256G3 v1.0</code> 串流封裝，記憶體穩在 ~33.3 MiB 不卡機，外包交付或測試包發放都能加上專屬憑證防抽離。</p>
-          </div>
-          <div class="card">
-            <span class="card-num">場景 02 ｜ 法務、會計與跨國顧問</span>
-            <h3>整包盡職調查與機密合約安全交付</h3>
-            <p>把整個專案資料夾直接打包成單一 <code>.JBS</code>，連裡面的子目錄跟檔案名稱全都藏乾淨，客戶端免裝肥大軟體（不到 1 MB 秒開）就能驗封條還原。</p>
-          </div>
-          <div class="card">
-            <span class="card-num">場景 03 ｜ 製造業、IC 設計與內網 NAS</span>
-            <h3>斷網廠區歸檔與跨部門機密留存</h3>
-            <p>完全不連網、零遙測的特性，讓 Air-Gapped 斷網產線電腦與公司私有 NAS 備份可以直接上線，資料夾預設保留原檔且同名自動另存 <code>(1)</code>，不怕員工誤覆蓋。</p>
+            <span class="card-num">場景 01 ｜ 高科技製造、半導體、AI 研發與遊戲 IP</span>
+            <h3>保護模型權重、設計圖與遊戲素材不外流</h3>
+            <p>針對 AI 模型權重（<code>.safetensors</code>／<code>.gguf</code>）、晶片設計圖與未公開美術包，解決 BitLocker 登入後防不了竊資木馬、7z 暴露檔案清單的痛點。直接整包隱藏子目錄與檔名，搭配本機綁定或導入 <code>&lt; 135 KB</code> 企業私有域原生 SDK，徹底隔絕跨界抽離。</p>
           </div>
           <div class="card card-accent">
-            <span class="card-num">場景 04 ｜ 金融機構與 Web3 資產託管</span>
-            <h3>主機來源防偽憑證 ＆ 冷錢包離線備份</h3>
-            <p>對外簽發重要檔案時，可透過企業專屬防偽數位憑證確保 100% 出自官方主機；Web3 私鑰與助記詞則可採用獨立產品 <a href="avalon.html" style="color:var(--accent); font-weight:700;">Avalon ColdKey</a> 進行純斷網冷備份與安全交接。</p>
+            <span class="card-num">場景 02 ｜ 法務、會計、M&amp;A 併購與跨境顧問</span>
+            <h3>取代上雲 VDR，收件客戶「零門檻免費解密」</h3>
+            <p>高敏感併購合約、稅務底稿與訴訟證據往往禁止上傳國外雲端 VDR。顧問端用 <code>JBA256G3 v1.0</code> 加密整包交割資料夾後，<strong>外部收件客戶完全不用花錢買軟體、免安裝</strong>，只需下載僅 <span class="mono">343 KB</span>、內建 7 語系的 <code>JBA256G3 Trial v1.0</code> 即可<strong>永久免費無限次解密</strong>，雙擊 <code>.JBS</code> 還原且同名自動另存 <code>(1)</code> 不覆蓋舊檔。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">場景 03 ｜ 醫療、生技、基因定序與臨床試驗</span>
+            <h3>數十至數百 GB 長期保密大檔離線交付</h3>
+            <p>基因定序（FASTQ）、醫學影像（DICOM）與臨床試驗資料動輒 10–500 GB，且保密壽命長達 <strong>30–50 年</strong>（最怕先竊取後解密），跨院區離線硬碟寄送無法受雲端 KMS 控管。<code>JBA256G3 v1.0</code> 跨 Windows／macOS／Linux／Android 原生互通，常數記憶體（<span class="mono">~33.3 MiB</span>）不爆 RAM，支援分段進度與斷點續傳。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">場景 04 ｜ 金融、銀行、證券與保險業</span>
+            <h3>既有合規架構外的「雙層異質鎖（Crypto-Diversity）」</h3>
+            <p>與既有的 FIPS 140-3 HSM、混合式 PKI（ECDSA + ML-DSA）與 Cloud KMS 完美互補：針對銀行核心模型、高管與法務機密檔案、離線稽核冷備份與主機來源防偽憑證，在標準架構外疊加獨立 JBA-256 第二層封裝，符合法規同時<strong>大幅分散單一數學標準集中風險</strong>。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">場景 05 ｜ 政府、關鍵基礎設施與實體斷網環境</span>
+            <h3>Air-Gapped 攜行媒體與外包交付二線保護</h3>
+            <p>在嚴格遵循國家標準與實體隔離網（Air-Gapped）規範的前提下，針對外勤攜行媒體、斷網工作站歸檔與供應商檔案交付，CB Tec 具備零網路模組、不到 1 MB、7 語系、啟動 1-bit 自檢鎖死與離線 SHA-256 驗真等輕量優勢，可專案搭配標準架構雙層並行。</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">場景 06 ｜ Web3 資產託管與高淨值持幣人</span>
+            <h3>Avalon ColdKey：告別紙本與鋼板明文助記詞死穴</h3>
+            <p>傳統冷錢包紙本或鋼板助記詞只要「被拍到一眼＝資產歸零」。獨立產品 <a href="avalon.html" style="color:var(--accent); font-weight:700;">Avalon ColdKey</a> 提供純離線 BIP-39 助記詞防窺隨機虛擬鍵盤與離線加密膠囊，支援指定對象安全交接，並可先透過 <code>Avalon ColdKey Trial</code> 以內建公開測試助記詞免費完整演練。</p>
           </div>
         </div>
 
-        <!-- Business Cost Comparison Table -->
-        <h2 class="section-title">採購評估表：為什麼不直接用「免費開源加密套件」？</h2>
-        <p class="section-desc">「免費的」往往最貴在後續維護、外殼體積跟出事成本，這張表幫採購跟技術主管一起核對。</p>
+        <!-- Comprehensive 5-Category Horizontal Comparison Table -->
+        <h2 class="section-title">採購決策對照表：CB Tec vs. 五大類主流企業加密方案</h2>
+        <p class="section-desc">一次橫向對比企業最常評估的 5 類工具，清楚看出 CB Tec 不必取代既有基礎設施，而是用極低門檻補齊靜態檔案與離線交付缺口。</p>
         <div class="table-wrap" style="margin-bottom: 36px;">
           <table>
             <thead>
               <tr>
-                <th>公司最在意的評估點</th>
-                <th class="center">自包免費開源套件<br>（如 OpenSSL＋Electron）</th>
-                <th class="center">商用雲端加密服務<br>（SaaS 訂閱制）</th>
-                <th class="center col-highlight">CB Tec / JBA256G3 v1.0 企業版</th>
+                <th>企業評估維度</th>
+                <th class="center">企業 HSM / Cloud KMS<br>（Thales / AWS / Azure）</th>
+                <th class="center">網路 PQC 標準<br>（NIST ML-KEM / ML-DSA）</th>
+                <th class="center">OS 全碟加密<br>（BitLocker / FileVault）</th>
+                <th class="center">開源容器／壓縮<br>（VeraCrypt / 7-Zip）</th>
+                <th class="center">商用雲端 DRM / VDR<br>（Purview / Box / VDR）</th>
+                <th class="center col-highlight">CB Tec / JBA256G3 v1.0</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>開源套件 CVE 漏洞修補負擔</td>
-                <td class="center">❌ 每次爆洞都要緊急重編重測</td>
-                <td class="center">⚠️ 依賴廠商雲端端點更新</td>
-                <td class="center col-highlight">✅ 零外部密碼庫依賴，免追開源補丁</td>
+                <td>主要保護範圍</td>
+                <td class="center">伺服器金鑰代管、API 簽章</td>
+                <td class="center">網路連線交握、數位憑證</td>
+                <td class="center">整顆硬碟防關機實體失竊</td>
+                <td class="center">單機磁碟映像／壓縮檔</td>
+                <td class="center">雲端文件權限控管</td>
+                <td class="center col-highlight">跨平台靜態單檔／資料夾／冷備份主權保護</td>
               </tr>
               <tr>
-                <td>軟體體積與員工電腦部署門檻</td>
-                <td class="center">⚠️ 常超過 100 MB、吃 RAM</td>
-                <td class="center">⚠️ 需綁定帳號與網路權限</td>
-                <td class="center col-highlight">✅ 桌面不到 1 MB／SDK &lt; 135 KB，免裝即跑</td>
+                <td>實體斷網（Air-Gapped）可用性</td>
+                <td class="center">❌ 高度仰賴網路／機房</td>
+                <td class="center">⚠️ 僅適用傳輸／簽章協定</td>
+                <td class="center">✅ 本機可用</td>
+                <td class="center">✅ 本機可用</td>
+                <td class="center">❌ 必須聯網驗證授權</td>
+                <td class="center col-highlight">✅ 100% 純離線、零網路模組、零遙測</td>
               </tr>
               <tr>
-                <td>完全斷網（Air-Gapped）廠區可用？</td>
-                <td class="center">✅ 可自行魔改</td>
-                <td class="center">❌ 斷網常無法驗證授權</td>
-                <td class="center col-highlight">✅ 100% 純離線運作，拔網路線照跑</td>
+                <td>部署成本與體積</td>
+                <td class="center">高（硬體建置／月費）</td>
+                <td class="center">需改版 PKI / TLS / 韌體</td>
+                <td class="center">內建於 OS</td>
+                <td class="center">中（數十 MB、部分需驅動）</td>
+                <td class="center">高（每人每月訂閱費）</td>
+                <td class="center col-highlight">極低（339 KB 免安裝秒開／SDK &lt; 135 KB）</td>
               </tr>
               <tr>
-                <td>企業專屬隔離與來源防偽憑證</td>
-                <td class="center">❌ 大家都用同一套公開格式</td>
-                <td class="center">⚠️ 金鑰多半托管在雲端</td>
-                <td class="center col-highlight">✅ 可客製企業專有加密與防偽來源憑證</td>
+                <td>防「登入後被竊資木馬／誤傳偷走」</td>
+                <td class="center">⚠️ 取決於端點權限</td>
+                <td class="center">❌ 不保護靜態本機檔</td>
+                <td class="center">❌ 登入 OS 後全盤透明</td>
+                <td class="center">✅ 未掛載時受保護</td>
+                <td class="center">⚠️ 仰賴帳號與雲端控管</td>
+                <td class="center col-highlight">✅ 檔案級隔離＋數位憑證＋可綁定本機</td>
               </tr>
               <tr>
-                <td>內部安全測試報告與專屬窗口</td>
-                <td class="center">❌ 無原廠擔保，出事自己扛</td>
-                <td class="center">⚠️ 高階方案通常價格昂貴</td>
-                <td class="center col-highlight">✅ 簽 NDA 即可審閱完整內部安全測試報告與 PoC 協助</td>
+                <td>抗單一開源密碼庫 CVE 風險</td>
+                <td class="center">⚠️ 仰賴廠商韌體修補</td>
+                <td class="center">⚠️ 多數依賴 OpenSSL / liboqs</td>
+                <td class="center">⚠️ 綁定 OS 單一實作</td>
+                <td class="center">⚠️ 依賴公開標準實作</td>
+                <td class="center">⚠️ 仰賴雲端廠商底層</td>
+                <td class="center col-highlight">✅ 零第三方密碼庫（自研純原生核心）</td>
+              </tr>
+              <tr>
+                <td>抗單一公開數學假設（加密多樣性）</td>
+                <td class="center">❌ 同質化標準</td>
+                <td class="center">⚠️ 結構化格仍需防理論進展</td>
+                <td class="center">❌ 單一 AES 標準</td>
+                <td class="center">❌ 單一公開標準</td>
+                <td class="center">❌ 單一公開標準</td>
+                <td class="center col-highlight">✅ 256-bit 純對稱非格架構＋一企一私有域</td>
+              </tr>
+              <tr>
+                <td>實體檔案數位憑證 ＆ 防偽來源驗證</td>
+                <td class="center">❌ 無檔案憑證</td>
+                <td class="center">❌ 無檔案憑證</td>
+                <td class="center">❌ 無（TPM / PIN）</td>
+                <td class="center">⚠️ VeraCrypt 介面複雜</td>
+                <td class="center">❌ 無檔案憑證</td>
+                <td class="center col-highlight">✅ 任意檔案即 256-bit 憑證＋企業專屬防偽驗證</td>
+              </tr>
+              <tr>
+                <td>防竄改「先驗全檔後寫入」</td>
+                <td class="center">✅ 有（視實作）</td>
+                <td class="center">✅ 有</td>
+                <td class="center">⚠️ 磁區級保護</td>
+                <td class="center">❌ 7-Zip 可能吐出損毀檔</td>
+                <td class="center">✅ 有</td>
+                <td class="center col-highlight">✅ 雙通道 EtM 先驗封條，遭改 0 字節落地</td>
+              </tr>
+              <tr>
+                <td>與既有企業資安架構定位</td>
+                <td class="center">機房金鑰與交易主幹</td>
+                <td class="center">網路傳輸合規主幹</td>
+                <td class="center">端點硬碟基礎防護</td>
+                <td class="center">單機打包輔助工具</td>
+                <td class="center">線上協作權限控管</td>
+                <td class="center col-highlight"><strong>不推翻既有投資，雙層異質補齊離線最後一哩</strong></td>
               </tr>
             </tbody>
           </table>
@@ -149,12 +212,12 @@
 
         <!-- 3-Step Onboarding Process -->
         <h2 class="section-title">透明 3 步驟企業導入流程</h2>
-        <p class="section-desc">不強迫一開始就簽大合約，先讓你們內部實際摸得到、測得過再談正式授權。</p>
+        <p class="section-desc">不強迫一開始就簽大合約，先讓你們內部實際摸得到、測得過，再談正式授權與專屬客製。</p>
         <div class="grid-3" style="margin-bottom: 26px;">
           <div class="card">
             <span class="card-num">步驟 01 ｜ 免費先試用</span>
-            <h3>先拿試用版跑實際檔案</h3>
-            <p>直接去下載 <a href="download.html" style="color:var(--accent); font-weight:700;">JBA256G3 Trial v1.0</a>，丟你們自己的測試資料夾跟大檔進去跑看看速度、介面跟斷網驗真，完全不用先付費。</p>
+            <h3>3 分鐘內在實體斷網電腦親手實測</h3>
+            <p>直接下載 <a href="download.html" style="color:var(--accent); font-weight:700;">JBA256G3 Trial v1.0</a> 與原廠驗真工具，拔掉網路線實測你們自己的測試資料夾、大檔速度與同名零覆蓋，完全不用先付費。</p>
           </div>
           <div class="card">
             <span class="card-num">步驟 02 ｜ 簽 NDA 深度驗測</span>
@@ -164,7 +227,7 @@
           <div class="card card-accent">
             <span class="card-num">步驟 03 ｜ 專屬客製交付</span>
             <h3>編譯公司專有加密與防偽憑證上線</h3>
-            <p>依照貴公司平台（Win／macOS／Linux／Android NDK／iOS）編譯獨立專屬版本與防偽憑證驗證器，快速上線無後顧之憂。</p>
+            <p>依照貴公司平台（Win／macOS／Linux／Android NDK／iOS）編譯獨立專屬私有域版本與防偽來源驗證器，快速上線無後顧之憂。</p>
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px;">

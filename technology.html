@@ -11,7 +11,6 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <div class="brand-mark">CB</div>
         <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
       </a>
       <nav class="nav-links">
@@ -41,20 +40,20 @@
       <div class="container">
         <span class="badge">給工程師、技術主管與 CISO 看的去敏實測報告</span>
         <h1>技術怎麼設計？<span>跑出來的數字給你驗</span></h1>
-        <p class="lead">這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把六大防線講明白；下方數據皆來自 <code>JBA256G3 v1.0</code> 與 <code>JBA256G3 Trial v1.0</code> 正式純原生編譯、Clang ASan + UBSan 與內部安全測試實測紀錄。</p>
+        <p class="lead">這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；下方數據皆來自 <code>JBA256G3 v1.0</code> 與 <code>JBA256G3 Trial v1.0</code> 正式純原生編譯、Clang ASan + UBSan 與大規模內部安全測試紀錄。</p>
       </div>
     </div>
 
-    <!-- Section 4: 6 Pillars -->
+    <!-- Section 1: 6 Pillars -->
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <h2 class="section-title">CB Tec 六大核心防線（純原生自研，不靠外部密碼庫）</h2>
-        <p class="section-desc">非 RSA 類、非 AES 類，也完全捨棄傳統查表型 S-Box；不含 Electron、Chromium、BoringSSL、OpenSSL、AES、SHA 或 Argon2，全部濃縮進不到 1 MB 的單一純原生執行檔。</p>
+        <p class="section-desc">非 RSA 類、非 AES 類，也完全捨棄傳統查表型 S-Box；不含 Electron、Chromium、BoringSSL、OpenSSL、AES、SHA 或 Argon2，支援 7 大語系自動偵測，全部濃縮進不到 1 MB 的單一純原生執行檔。</p>
         <div class="grid-2">
           <div class="card">
             <span class="card-num">支柱 01 ｜ 域分離多原語正交設計</span>
             <h3>加密、雜湊、生鑰匙徹底分家</h3>
-            <p>依循 Bellare &amp; Rogaway 的域分離原則與無後門常數（NUMS）原則，把高通量對稱串流、256-bit 雜湊／訊息認證（MAC）與記憶體硬化 KDF 分配到數學上互無交集的正交常數域，阻斷跨原語相關性，隨機初值則直接取自作業系統原生 CSPRNG。</p>
+            <p>依循 Bellare &amp; Rogaway 的域分離原則與無後門常數（NUMS）原則，把高通量對稱串流、256-bit 雜湊／訊息認證（MAC）與記憶體硬化 KDF 分配到數學上彼此獨立正交的常數域，阻斷跨原語相關性，隨機初值則直接取自作業系統原生 CSPRNG。</p>
           </div>
           <div class="card">
             <span class="card-num">支柱 02 ｜ ARX 非線性擴散 × 高維混沌混淆</span>
@@ -85,7 +84,103 @@
       </div>
     </section>
 
-    <!-- Section 5: Benchmarks -->
+    <!-- Section 2: Structural Deep-Dive (From 2026 Industry Comparison) -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">深度結構解析：為何傳統對稱與雜湊層仍存在兩大隱憂？</h2>
+        <p class="section-desc">在 2026 年底之後的 AI 密碼分析與後量子演進時代，除了公鑰與結構化格的理論進展外，對稱與雜湊層本身還有兩個常被忽略的關鍵結構差異。</p>
+        <div class="grid-2" style="margin-bottom: 36px;">
+          <div class="card card-accent">
+            <span class="card-num">結構差異 01 ｜ 抗全局預計算的「移動標靶」</span>
+            <h3>全球單一固定常數表 vs. CB Tec 專屬私有常數域</h3>
+            <p style="margin-bottom: 10px;"><strong>傳統標準的同質化風險：</strong>全地球數十億裝置所使用的公開雜湊與對稱標準，其初始常數與輪常數數十年來完全固定且全網共用，形成單一靜態分析標靶；未來若針對該固定結構出現預計算或分析捷徑，全球部署將同時承受集中風險。</p>
+            <p><strong>CB Tec 的移動標靶優勢：</strong>核心各原語切入數學上<strong>彼此獨立正交</strong>的常數域，企業版 SDK 更能為不同組織獨立配置<strong>專屬私有常數域</strong>，並為每個加密檔配發獨立 128-bit 隨機初值，達成「<strong>一企一私有域、一檔一獨立密鑰流</strong>」，讓預計算攻擊無法跨企業、跨檔案複製。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">結構差異 02 ｜ 破解「人類弱密碼木桶效應」</span>
+            <h3>滿熵飽和 2²⁵⁶ 核心空間 ＋ 未來 512-bit 演進彈性</h3>
+            <p style="margin-bottom: 10px;"><strong>木桶效應的現實：</strong>任何對稱系統的實際防線皆取決於 <code>min(輸入總熵, 核心金鑰空間)</code>。傳統單密碼工具受限於人腦記憶極限，實際輸入熵常僅落在 <strong>2³⁰ ～ 2⁵⁰</strong>，遠遠撐不起 256-bit 核心。</p>
+            <p><strong>CB Tec 滿熵飽和與演進彈性：</strong>透過實體檔案數位憑證直接注入 <strong>256-bit 滿熵雜湊</strong>（疊加 32 MiB 雙階段 KDF 成本），完整飽和整個 <strong>2²⁵⁶</strong> 核心理論上限（面對經典 2²⁵⁶／量子 Grover 2¹²⁸ 門檻）；且因核心 100% 自主掌握，未來若極端情境需要，亦可自主擴展至 <strong>512-bit 狀態與雜湊輸出</strong>，具備完整加密敏捷性（Crypto-Agility）。</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">五大主流架構技術特性橫向對照</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>技術維度</th>
+                <th class="center">企業 HSM / Cloud KMS</th>
+                <th class="center">網路 PQC 標準<br>（ML-KEM / ML-DSA）</th>
+                <th class="center">OS 全碟加密<br>（BitLocker / FileVault）</th>
+                <th class="center">開源壓縮／容器<br>（7-Zip / VeraCrypt）</th>
+                <th class="center col-highlight">CB Tec / JBA256G3 v1.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>實體斷網（Air-Gapped）獨立運作</td>
+                <td class="center">❌ 仰賴機房／連線</td>
+                <td class="center">⚠️ 專責傳輸／簽章</td>
+                <td class="center">✅ 本機可用</td>
+                <td class="center">✅ 本機可用</td>
+                <td class="center col-highlight">✅ 100% 純離線、零網路模組</td>
+              </tr>
+              <tr>
+                <td>登入狀態下防竊資木馬／誤傳</td>
+                <td class="center">⚠️ 取決於端點權限</td>
+                <td class="center">❌ 不保護靜態本機檔</td>
+                <td class="center">❌ 登入後全碟明文透明</td>
+                <td class="center">⚠️ 視掛載與實作而定</td>
+                <td class="center col-highlight">✅ 檔案級獨立隔離＋數位憑證＋本機綁定</td>
+              </tr>
+              <tr>
+                <td>抗單一開源密碼庫 CVE 風險</td>
+                <td class="center">⚠️ 仰賴廠商韌體修補</td>
+                <td class="center">⚠️ 多依賴 OpenSSL / liboqs</td>
+                <td class="center">⚠️ 綁定 OS 單一實作</td>
+                <td class="center">⚠️ 依賴公開標準套件</td>
+                <td class="center col-highlight">✅ 零第三方密碼庫（自研純原生核心）</td>
+              </tr>
+              <tr>
+                <td>抗單一公開數學假設（加密多樣性）</td>
+                <td class="center">❌ 同質化公開標準</td>
+                <td class="center">⚠️ 結構化格需防理論演進</td>
+                <td class="center">❌ 單一 AES 標準</td>
+                <td class="center">❌ 單一公開標準</td>
+                <td class="center col-highlight">✅ 256-bit 純對稱非格架構，提供多樣性</td>
+              </tr>
+              <tr>
+                <td>實體檔案數位憑證（檔頭零線索）</td>
+                <td class="center">❌ 無</td>
+                <td class="center">❌ 無</td>
+                <td class="center">❌ 無（TPM / PIN）</td>
+                <td class="center">⚠️ 部分支援但門檻高</td>
+                <td class="center col-highlight">✅ 任意檔案即 256-bit 憑證、檔頭零線索</td>
+              </tr>
+              <tr>
+                <td>防竄改先驗全檔後寫入（EtM）</td>
+                <td class="center">✅ 有（視實作）</td>
+                <td class="center">✅ 有</td>
+                <td class="center">⚠️ 磁區級保護</td>
+                <td class="center">❌ 7-Zip 可能吐出損毀檔</td>
+                <td class="center col-highlight">✅ 雙通道 EtM 先驗封條，遭改 0 字節落地</td>
+              </tr>
+              <tr>
+                <td>與國際傳輸／合規架構關係</td>
+                <td class="center">核心金鑰與交易合規</td>
+                <td class="center">網路連線與憑證標準</td>
+                <td class="center">整機硬碟基礎防護</td>
+                <td class="center">日常單機打包工具</td>
+                <td class="center col-highlight"><strong>靜態檔案與冷備份異質雙層互補</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Benchmarks -->
     <section class="section">
       <div class="container">
         <h2 class="section-title">公開實測數據與內部安全測試紀錄</h2>
@@ -98,13 +193,13 @@
               <tr><th>測試項目</th><th class="center">實測數值</th><th>工程意義</th></tr>
             </thead>
             <tbody>
-              <tr><td>純原生正式版體積（Win / Linux / macOS）</td><td class="center mono">291 KB / 101 KB / 866 KB</td><td>徹底脫離 Electron 與 Chromium，零外部 DLL／依賴，毫秒秒開</td></tr>
+              <tr><td>純原生正式版體積（Win / Linux .deb / macOS，內建 7 語系）</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>內建英／繁中／日／西／法／德／俄 7 語系自動偵測，均不到 1 MB、零外部 DLL 秒開（Trial Win 版 343 KB）</td></tr>
               <tr><td>純串流核心吞吐量</td><td class="center mono">~208 MiB/s</td><td>單核心純軟體執行，不依賴特定 CPU 硬體加速指令集</td></tr>
               <tr><td>100 MiB 資料夾容器加密（20 檔×5 MiB，原夾不粉碎）</td><td class="center mono">1.284 s（77.9 MiB/s）</td><td>零明文暫存檔落地 SSD，即時串流封裝＋全檔封條</td></tr>
               <tr><td>100 MiB 資料夾容器解密（雙通道驗封條＋還原）</td><td class="center mono">1.982 s（50.5 MiB/s）</td><td>Pass 1 驗完完整封條後，才建立還原目錄樹</td></tr>
               <tr><td>100 MiB 單檔端對端加密（含 KDF＋封條＋3-Pass 粉碎）</td><td class="center mono">2.041 s（49.0 MiB/s）</td><td>包含把原本明文檔安全覆寫 3 次粉碎的完整耗時</td></tr>
               <tr><td>100 MiB 單檔端對端解密（雙通道防 TOCTOU＋清封包）</td><td class="center mono">2.012 s（49.7 MiB/s）</td><td>包含雙通道重驗雜湊防競態調包的完整耗時</td></tr>
-              <tr><td>1 GiB 大檔端對端處理</td><td class="center mono">21.79 s（~47 MiB/s）</td><td>支援加密斷點續傳，大型影音與備份檔順暢不卡頓</td></tr>
+              <tr><td>1 GiB 大檔端對端處理</td><td class="center mono">21.79 s（~47 MiB/s）</td><td>具備大檔分段進度（檔案分析 → 加密 → 清理）與斷點續傳，大型影音與生技檔順暢不卡頓</td></tr>
               <tr><td>1 MiB ～ 1 GiB 峰值記憶體（RSS）</td><td class="center mono">~33.3 MiB（串流常數）</td><td>常數記憶體消耗（KDF 階段峰值），絕不因檔案大小成長而 OOM</td></tr>
               <tr><td>單檔密文封裝膨脹</td><td class="center mono">固定極低開銷（&lt; 150 Bytes）</td><td>固定大小認證檔頭與全檔封條，1 KB 到 10 GB 都不額外膨脹</td></tr>
               <tr><td>32 MiB 雙階段 Anti-TMTO KDF 單次延遲</td><td class="center mono">~146.3 ms（Apple Silicon 單核中位數）</td><td>較舊代 16 MiB 拉高 2.3× 離線暴力門檻，體感依然順暢</td></tr>
