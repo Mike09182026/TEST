@@ -810,8 +810,8 @@ window.EN_PAGES.advisories = {
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">Recent Official U.S. Government Advisories (CISA / NIST)</h2>
-        <p class="section-desc">Don't just take our word for it—verify the original public advisories directly from official sources below.</p>
+        <h2 class="section-title">Recent Official U.S. Government Advisories (NIST / NSA / CISA)</h2>
+        <p class="section-desc">Don't just take our word for it—verify the original public advisories below, sorted newest to oldest.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -824,28 +824,52 @@ window.EN_PAGES.advisories = {
             </thead>
             <tbody>
               <tr>
+                <td><strong>NIST</strong><br><span class="mono">Transition Update</span></td>
+                <td>2026-12-30</td>
+                <td><strong>Accelerated Cryptographic Algorithm Transition Timeline</strong><br>NIST significantly accelerated legacy public-key deprecation deadlines: elliptic curves smaller than 384 bits (including widely used P-256 and Ed25519) are deprecated immediately and disallowed for new protection after Dec 31, 2027, while RSA and P-384/P-521 move up to deprecation after Dec 31, 2028.</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View NIST &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>ODNI / ONCD / NSA / CISA / NIST</strong><br><span class="mono">USG Joint Statement</span></td>
+                <td>2026-12-30</td>
+                <td><strong>USG Follow-Up Joint Statement on Post-Quantum Cryptography</strong><br>Five U.S. intelligence and cybersecurity agencies issued a coordinated follow-up flagging DSA, deprecated Diffie-Hellman groups, and pairing-based cryptography for immediate mitigation, while prioritizing P-256/Ed25519 migration and crypto-agility.</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View NSA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">CISA Alert</span></td>
+                <td>2026-12-15<br><span class="mono" style="font-size:11px; color:var(--text-muted);">First: 11/30</span></td>
+                <td><strong>Defending Against Malicious Use of Agentic Offensive Frameworks</strong><br>CISA warns that adversaries are using AI-driven Agentic Offensive Frameworks (AOFs) to compress the window from vulnerability disclosure to automated intrusion and data theft into minutes—making pre-encrypted local files a critical last line of defense.</td>
+                <td class="center"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View CISA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>ONCD / NSA / CISA</strong><br><span class="mono">Joint Statement</span></td>
+                <td>2026-12-02</td>
+                <td><strong>Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</strong><br>Following rapid frontier AI research advances in cryptanalysis and security, ONCD, NSA, and CISA urged organizations to treat cryptographic modernization as an immediate priority rather than a distant multi-year plan.</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View NSA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA KEV</strong><br><span class="mono">CVE-2026-123158</span></td>
+                <td>2026-11-09<br><span class="mono" style="font-size:11px; color:var(--text-muted);">Dec KEV Surge</span></td>
+                <td><strong>OpenSSH Authentication Bypass ("SSHole") &amp; Late-2026 KEV Surge</strong><br>CISA added an actively exploited OpenSSH authentication bypass to the KEV catalog, followed by a heavy December wave of actively exploited flaws across Cisco, F5, VMware, and Microsoft components—highlighting single-stack supply-chain exposure.</td>
+                <td class="center"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View KEV &#8599;</a></td>
+              </tr>
+              <tr>
                 <td><strong>CISA</strong><br><span class="mono">AA26-293A</span></td>
                 <td>2026-10-20</td>
-                <td><strong>#StopRansomware: SafePay Ransomware</strong><br>Joint international advisory warning that SafePay has impacted ~600 victims globally—abusing exposed VPN credentials, deleting backups, and running double extortion.</td>
+                <td><strong>#StopRansomware: SafePay Ransomware</strong><br>Joint international advisory warning that SafePay has impacted 600+ organizations globally—abusing exposed VPN credentials, halting shadow copies, resetting NAS backups, and executing double extortion.</td>
                 <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View CISA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">NISTIR 8547</span></td>
+                <td>2026-10</td>
+                <td><strong>Transition to Post-Quantum Cryptography Standards</strong><br>Foundational NIST roadmap outlining phased deprecation for legacy RSA, ECDSA, and related public-key algorithms (subsequently accelerated further on Dec 30, 2026).</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View NIST &#8599;</a></td>
               </tr>
               <tr>
                 <td><strong>CISA</strong><br><span class="mono">AA26-222A</span></td>
                 <td>2026-08-10</td>
                 <td><strong>#StopRansomware: Gunra Ransomware</strong><br>Double-extortion advisory targeting critical infrastructure; CISA explicitly emphasizes maintaining offline, immutable independent backups.</td>
                 <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View CISA &#8599;</a></td>
-              </tr>
-              <tr>
-                <td><strong>NIST</strong><br><span class="mono">NISTIR 8547</span></td>
-                <td>2026-10</td>
-                <td><strong>Transition to Post-Quantum Cryptography Standards</strong><br>Official NIST roadmap outlining phased deprecation timelines for legacy RSA, ECDSA, and related public-key algorithms.</td>
-                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View NIST &#8599;</a></td>
-              </tr>
-              <tr>
-                <td><strong>NIST / NSA</strong><br><span class="mono">PQC Statement</span></td>
-                <td>2026-12</td>
-                <td><strong>Urgent Post-Quantum Migration Guidance</strong><br>Joint guidance urging public and private organizations to accelerate migration of high-value, long-retention data toward quantum-resilient architectures.</td>
-                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View NIST &#8599;</a></td>
               </tr>
             </tbody>
           </table>

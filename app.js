@@ -90,16 +90,16 @@ function renderTicker(lang) {
   const label = lang === 'en' ? 'ADVISORIES' : '安全通報';
   const itemsHtml = lang === 'en'
     ? `
-      <a href="advisories.html" class="ticker-item"><strong>[CISA Alert]</strong> Attackers are actively harvesting unencrypted or weak-password backups for Harvest Now, Decrypt Later (HNDL)</a>
-      <a href="advisories.html" class="ticker-item"><strong>[NIST Update]</strong> Organizations are urged to accelerate migration away from legacy ciphers for long-term sensitive data</a>
-      <a href="advisories.html" class="ticker-item"><strong>[Brute Force]</strong> Modern GPU clusters crack single weak human-memorized passwords at alarming speed</a>
-      <a href="advisories.html" class="ticker-item"><strong>[Supply Chain]</strong> Relying on one shared open-source crypto library exposes products to recurring high-severity CVEs</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-12-30 NIST]</strong> P-256 &amp; Ed25519 deprecated now (disallowed after 2027); RSA deprecation accelerated to end of 2028</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-12-15 CISA]</strong> Urgent alert on AI-driven Agentic Offensive Frameworks compressing intrusions &amp; file theft into minutes</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-11-09 CISA KEV]</strong> OpenSSH auth-bypass ("SSHole") actively exploited amid a late-2026 surge in edge &amp; open-source CVEs</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-10-20 CISA]</strong> SafePay ransomware hits 600+ organizations—actively halting shadow copies &amp; resetting NAS backups</a>
     `
     : `
-      <a href="advisories.html" class="ticker-item"><strong>[CISA 通報]</strong> 駭客正大量盯上沒加密或密碼太弱的本機備份，先偷走等日後破解（HNDL）</a>
-      <a href="advisories.html" class="ticker-item"><strong>[NIST 提醒]</strong> 美國標準局已催促公私部門加速汰換舊加密法，長期保存的機密別再拖</a>
-      <a href="advisories.html" class="ticker-item"><strong>[暴力破解]</strong> 現在的 GPU 算力越來越誇張，只靠一組簡單密碼很快就會被猜出來</a>
-      <a href="advisories.html" class="ticker-item"><strong>[套件漏洞]</strong> 開源加密套件三不五時就爆出高風險漏洞，全部押在同一個套件其實很危險</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-12-30 NIST]</strong> 即日起淘汰 P-256／Ed25519 曲線（2027 年底禁用），RSA 亦提前至 2028 年底退場</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-12-15 CISA]</strong> 警告駭客正大量利用 AI 自動化代理框架（AOFs），幾分鐘內即可突破邊界並竊取檔案</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-11-09 CISA KEV]</strong> OpenSSH 驗證繞過漏洞（SSHole）遭在野利用，年底多款開源與邊界元件連爆高危漏洞</a>
+      <a href="advisories.html" class="ticker-item"><strong>[2026-10-20 CISA]</strong> SafePay 勒索集團已波及全球逾 600 個組織，入侵後刻意清除陰影複製與 NAS 備份</a>
     `;
   ticker.innerHTML = `
     <div class="ticker-label">${label}</div>
