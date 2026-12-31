@@ -461,7 +461,7 @@ window.EN_PAGES.technology = {
               <tr><th>Test Metric</th><th class="center">Measured Value</th><th>Engineering Significance</th></tr>
             </thead>
             <tbody>
-              <tr><td>Pure-Native Full Edition Size (Win / Linux .deb / macOS, 7 Languages)</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>Built-in 7-language auto-detection (EN/ZH/JA/ES/FR/DE/RU), sub-1 MB instant launch, zero external DLLs (Trial Win: 343 KB)</td></tr>
+              <tr><td>Pure-Native Full Edition Size (Win / Linux .deb / macOS, 7 Languages)</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>Built-in 7-language auto-detection (EN/ZH/JA/ES/FR/DE/RU), sub-1 MB instant launch, zero external DLLs (Trial Win: 356.5 KB)</td></tr>
               <tr><td>Pure Stream Core Throughput</td><td class="center mono">~208 MiB/s</td><td>Single-core pure software execution without hardware-specific crypto instructions</td></tr>
               <tr><td>100 MiB Folder Container Encryption (20 files &times; 5 MiB)</td><td class="center mono">1.284 s (77.9 MiB/s)</td><td>Zero plaintext temp files written to SSD; live streaming + full-file seal</td></tr>
               <tr><td>100 MiB Folder Container Decryption (Two-Pass Verify)</td><td class="center mono">1.982 s (50.5 MiB/s)</td><td>Pass 1 verifies entire seal before creating any output directory tree</td></tr>
@@ -685,6 +685,77 @@ window.EN_PAGES.download = {
               <button class="btn btn-outline" onclick="showToast('Official SHA-256 manifest will publish alongside official releases')">
                 SHA256SUMS_JBA256G3_Trial_v1.0.txt / JBA256G3_v1.0.txt
               </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verify-vt" style="padding-top: 0;">
+      <div class="container">
+        <div class="card card-accent">
+          <span class="card-num">INDEPENDENT VERIFICATION | VIRUSTOTAL &amp; OFFICIAL SHA-256</span>
+          <h3>Verify Fingerprint &amp; Independent Code Analysis Before Running (Windows Trial)</h3>
+          <p style="margin-bottom: 14px;">Don't just take our word for it—below is the official SHA-256 fingerprint and public VirusTotal report for our packaged <code>JBA256G3_Trial_v1.0.exe</code> build (hashes and reports for <code>JBA256G3-Verify</code>, macOS, and Linux will be added as each build publishes):</p>
+          <div class="vt-meta-pills">
+            <span class="vt-pill">JBA256G3_Trial_v1.0.exe</span>
+            <span class="vt-pill">Windows x64 Pure-Native Single File</span>
+            <span class="vt-pill">356.50 KB</span>
+            <span class="vt-pill ok">&#x2713; VirusTotal Code Insights: Zero Network &middot; Non-Malicious</span>
+          </div>
+          <div class="vt-hash-box">
+            <div>
+              <span class="vt-hash-label">Official SHA-256 Fingerprint</span>
+              <span class="vt-hash-code">99ec1972de2af79215e4768cbe7a882b678d577a4a301051689674b3c1a836c5</span>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="copyText('99ec1972de2af79215e4768cbe7a882b678d577a4a301051689674b3c1a836c5', 'Copied official SHA-256 fingerprint for JBA256G3_Trial_v1.0.exe')">Copy SHA-256</button>
+          </div>
+          <div class="vt-insights-box">
+            <strong style="font-size: 13.5px; color: var(--accent);">VirusTotal Code Insights — Independent Binary Analysis Verdict:</strong>
+            <p class="vt-insights-quote">&ldquo;The analyzed executable is a legitimate offline desktop file and folder encryption utility ('JBA256G3 Pure Native Storage Shield' by CBTec)... without exhibiting malicious behavior, network communication, or unauthorized background encryption.&rdquo;</p>
+            <p style="font-size: 13px; margin: 0;">Third-party static binary analysis independently confirms a <strong>legitimate offline file/folder encryption utility</strong> with <strong>zero malicious behavior, zero network communication, and zero unauthorized background encryption</strong>.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+            <a href="https://www.virustotal.com/gui/file/99ec1972de2af79215e4768cbe7a882b678d577a4a301051689674b3c1a836c5" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live VirusTotal Report &#8599;</a>
+            <span style="font-size: 12.5px; color: var(--text-muted);">Note: Unsigned pure-native encryption and secure-wipe binaries can occasionally trigger isolated heuristic false positives; verify the SHA-256 above and review Code Insights while we continue submitting vendor allowlist reviews.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="smartscreen-guide" style="padding-top: 0;">
+      <div class="container">
+        <div class="card">
+          <span class="card-num">FIRST-LAUNCH GUIDE | UNSIGNED BINARY SYSTEM NOTICE</span>
+          <h3>Why Does Windows Show a Blue Screen on First Launch—and How to Proceed Safely?</h3>
+          <p style="margin-bottom: 18px;">As an independent R&amp;D team, we have not yet purchased an expensive commercial code-signing certificate (listed as an active milestone on our <a href="donate.html" style="color:var(--accent); font-weight:700;">Support R&amp;D</a> page). Windows SmartScreen shows a blue prompt by default for newly released unsigned executables—<strong>this indicates an unsigned independent build, not a virus alert</strong>.</p>
+          <div class="ss-grid">
+            <div class="ss-window" aria-label="Windows SmartScreen blue prompt step diagram">
+              <div class="ss-title">Windows protected your PC</div>
+              <div class="ss-body">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</div>
+              <div class="ss-step-wrap">
+                <span class="ss-badge">1</span>
+                <span class="ss-more-link">More info</span>
+              </div>
+              <div class="ss-meta">
+                <div><strong>App:</strong> JBA256G3_Trial_v1.0.exe</div>
+                <div><strong>Publisher:</strong> Unknown publisher (unsigned indie build)</div>
+              </div>
+              <div class="ss-actions">
+                <span class="ss-step-wrap">
+                  <span class="ss-badge">2</span>
+                  <span class="ss-btn-run">Run anyway</span>
+                </span>
+                <span class="ss-btn-cancel">Don't run</span>
+              </div>
+            </div>
+            <div>
+              <ul class="guide-legend" style="margin-bottom: 14px;">
+                <li><span class="guide-num">0</span><div><strong>Verify first, never trust blindly:</strong> Match the official <code>SHA-256</code> above and inspect the VirusTotal <code>Code Insights</code> report to confirm the binary is intact.</div></li>
+                <li><span class="guide-num">1</span><div><strong>Click "More info" on the left:</strong> Reveals the file name, publisher line, and the launch button below.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Click "Run anyway" to launch:</strong> Required only once—subsequent launches open immediately without showing the prompt again.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>macOS Note (for upcoming <code>.dmg</code> builds):</strong> If macOS reports an "unidentified developer," right-click the app and choose <strong>Open</strong>, or allow it under <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>.</div>
             </div>
           </div>
         </div>
@@ -968,7 +1039,7 @@ window.EN_PAGES.enterprise = {
           <div class="card card-accent">
             <span class="card-num">PLAYBOOK 02 | LEGAL, ACCOUNTING, M&amp;A &amp; ADVISORY</span>
             <h3>Replace Cloud VDRs With Zero-Cost Recipient Decryption</h3>
-            <p>High-sensitivity M&amp;A deals and litigation packages often prohibit third-party cloud VDR uploads. Advisors seal entire folders with <code>JBA256G3 v1.0</code>, while <strong>external clients pay nothing and install nothing</strong>—downloading the <span class="mono">343 KB</span> 7-language <code>JBA256G3 Trial v1.0</code> for <strong>permanently free, unlimited decryption</strong> with double-click restore and automatic <code>(1)</code> non-overwrite.</p>
+            <p>High-sensitivity M&amp;A deals and litigation packages often prohibit third-party cloud VDR uploads. Advisors seal entire folders with <code>JBA256G3 v1.0</code>, while <strong>external clients pay nothing and install nothing</strong>—downloading the <span class="mono">356.5 KB</span> 7-language <code>JBA256G3 Trial v1.0</code> for <strong>permanently free, unlimited decryption</strong> with double-click restore and automatic <code>(1)</code> non-overwrite.</p>
           </div>
           <div class="card">
             <span class="card-num">PLAYBOOK 03 | HEALTHCARE, BIOTECH &amp; GENOMICS</span>
@@ -1171,6 +1242,18 @@ window.EN_PAGES.faq = {
             <h3>What if I have feature ideas, run into a bug, or want to report a security finding?</h3>
             <p>We welcome honest feedback and real testing! Whether it's a usability bug, a product suggestion, an enterprise inquiry, or a security test finding, head straight to our <a href="contact.html" style="color:var(--accent); font-weight:700;">Contact Us</a> page and pick the matching category.</p>
           </div>
+
+          <div class="card card-accent">
+            <span class="card-num">Q7 | UNSIGNED BLUE PROMPT</span>
+            <h3>Why does Windows show a blue "Windows protected your PC" screen on first run? Is it malware?</h3>
+            <p><strong>No—it is not malware.</strong> Because we are an independent R&amp;D team that has not yet purchased a commercial Microsoft code-signing certificate (an active Support R&amp;D milestone), Windows SmartScreen shows this default notice for newly released unsigned binaries. First verify the <a href="download.html#verify-vt" style="color:var(--accent); font-weight:700;">official SHA-256 fingerprint</a>, then click <strong>More info &rarr; Run anyway</strong> once to launch.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-num">Q8 | VIRUSTOTAL &amp; FALSE POSITIVES</span>
+            <h3>Why can unsigned encryption binaries trigger occasional heuristic flags, and how can I verify safety?</h3>
+            <p>Compact pure-native unsigned binaries that combine encryption routines with secure file wiping occasionally trigger isolated AI/heuristic false positives. On our <a href="download.html#verify-vt" style="color:var(--accent); font-weight:700;">Download &amp; Verify</a> page, we publish the exact <code>SHA-256</code> and live VirusTotal link—where VirusTotal's own <strong>Code Insights</strong> static analyzer confirms a legitimate offline encryption tool with <strong>zero network communication and zero malicious behavior</strong>—while we also submit vendor allowlist reviews.</p>
+          </div>
         </div>
 
         <div class="card card-accent">
@@ -1194,7 +1277,7 @@ window.EN_PAGES.contact = {
       <div class="container">
         <span class="badge">CONTACT US | DEDICATED INQUIRY CHANNELS</span>
         <h1><span>Contact Us</span>: Enterprise, Feedback &amp; Security Reports</h1>
-        <p class="lead">Select the topic that best fits your inquiry below—we'll prepare the matching subject line, checklist, and ready-to-copy message template for our team (<code>contact@cerbertec.com</code>).</p>
+        <p class="lead">Select the topic that best fits your inquiry below—we'll prepare the matching subject line, checklist, and ready-to-copy message template for our team (<code>support@cerbertec.com</code>).</p>
       </div>
     </div>
 
@@ -1229,8 +1312,8 @@ window.EN_PAGES.contact = {
           <ul class="clean-list" id="panel-checklist"></ul>
 
           <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top: 22px;">
-            <a id="mailto-btn" href="mailto:contact@cerbertec.com" class="btn btn-primary">Open Email Client</a>
-            <button class="btn btn-outline" onclick="copyText('contact@cerbertec.com', 'Copied email: contact@cerbertec.com')">Copy Email (contact@cerbertec.com)</button>
+            <a id="mailto-btn" href="mailto:support@cerbertec.com" class="btn btn-primary">Open Email Client</a>
+            <button class="btn btn-outline" onclick="copyText('support@cerbertec.com', 'Copied email: support@cerbertec.com')">Copy Email (support@cerbertec.com)</button>
             <button class="btn btn-outline" onclick="copyCurrentTemplate()">Copy Message Template</button>
           </div>
         </div>
@@ -1398,6 +1481,7 @@ window.EN_PAGES.guide = {
                 <h2>Launch, Accept License &amp; Sign In</h2>
               </div>
               <p style="margin-bottom: 12px;">Double-click to launch (first run displays the license &amp; disclaimer—click Accept to reach the sign-in screen).</p>
+              <div class="guide-callout tip" style="margin-bottom: 14px;"><strong>Seeing the blue "Windows protected your PC" prompt?</strong> Because independent builds do not yet carry a commercial code-signing certificate, Windows displays this default SmartScreen notice (not a virus). After matching the official <code>SHA-256</code>, click <strong>More info &rarr; Run anyway</strong> once to launch; see our <a href="download.html#smartscreen-guide" style="color:#065f46; font-weight:700; text-decoration:underline;">Download &amp; Verify visual guide &rarr;</a></div>
               <figure class="guide-shot">
                 <img src="guide_imgs/step_02.webp" alt="JBA256G3 sign-in dialog" loading="lazy">
               </figure>

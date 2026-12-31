@@ -39,7 +39,7 @@
       <div class="container">
         <span class="badge">CONTACT US ｜ 分類聯繫窗口</span>
         <h1><span>聯絡我們</span>：有想法、企業需求或安全回報，直接找我們</h1>
-        <p class="lead">先選一個最符合你需求的主題，我們已經幫你整理好對應的聯繫主旨與來信重點，點一下就能開啟信件或複製範本寄給團隊（<code>contact@cerbertec.com</code>）。</p>
+        <p class="lead">先選一個最符合你需求的主題，我們已經幫你整理好對應的聯繫主旨與來信重點，點一下就能開啟信件或複製範本寄給團隊（<code>support@cerbertec.com</code>）。</p>
       </div>
     </div>
 
@@ -74,8 +74,8 @@
           <ul class="clean-list" id="panel-checklist"></ul>
 
           <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top: 22px;">
-            <a id="mailto-btn" href="mailto:contact@cerbertec.com" class="btn btn-primary">📩 開啟郵件軟體直接寄信</a>
-            <button class="btn btn-outline" onclick="copyText('contact@cerbertec.com', '已複製官方信箱：contact@cerbertec.com')">📋 複製信箱（contact@cerbertec.com）</button>
+            <a id="mailto-btn" href="mailto:support@cerbertec.com" class="btn btn-primary">📩 開啟郵件軟體直接寄信</a>
+            <button class="btn btn-outline" onclick="copyText('support@cerbertec.com', '已複製官方信箱：support@cerbertec.com')">📋 複製信箱（support@cerbertec.com）</button>
             <button class="btn btn-outline" onclick="copyCurrentTemplate()">📝 複製本類別來信範本</button>
           </div>
         </div>
@@ -225,12 +225,28 @@
 
     let currentTopic = 'enterprise';
 
-    function getTopicMap() {
-      return window.currentLang === 'en' ? TOPICS_EN : TOPICS_ZH;
+    function getContactBundle() {
+      const lang = window.currentLang || 'zh';
+      if (window.LANG_CONTACT && window.LANG_CONTACT[lang]) return window.LANG_CONTACT[lang];
+      if (lang === 'zh') {
+        return {
+          toLabel: '收件人：support@cerbertec.com',
+          subjectLabel: '主旨：',
+          copiedMsg: '已複製來信範本，可直接貼到信箱寄出！',
+          topics: TOPICS_ZH
+        };
+      }
+      return {
+        toLabel: 'To: support@cerbertec.com',
+        subjectLabel: 'Subject: ',
+        copiedMsg: 'Message template copied—ready to paste into your email!',
+        topics: TOPICS_EN
+      };
     }
 
     function selectTopic(key) {
-      const map = getTopicMap();
+      const bundle = getContactBundle();
+      const map = bundle.topics || TOPICS_EN;
       if (!map[key]) key = 'enterprise';
       currentTopic = key;
       const t = map[key];
@@ -243,17 +259,15 @@
       document.getElementById('panel-title').textContent = t.title;
       document.getElementById('panel-desc').textContent = t.desc;
       document.getElementById('panel-checklist').innerHTML = t.checklist.map(item => `<li>${item}</li>`).join('');
-      const mailto = `mailto:contact@cerbertec.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+      const mailto = `mailto:support@cerbertec.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
       document.getElementById('mailto-btn').setAttribute('href', mailto);
     }
 
     function copyCurrentTemplate() {
-      const en = window.currentLang === 'en';
-      const t = getTopicMap()[currentTopic];
-      const full = en
-        ? `To: contact@cerbertec.com\nSubject: ${t.subject}\n\n${t.body}`
-        : `收件人：contact@cerbertec.com\n主旨：${t.subject}\n\n${t.body}`;
-      copyText(full, en ? 'Message template copied—ready to paste into your email!' : '已複製來信範本，可直接貼到信箱寄出！');
+      const bundle = getContactBundle();
+      const t = (bundle.topics || TOPICS_EN)[currentTopic];
+      const full = `${bundle.toLabel}\n${bundle.subjectLabel}${t.subject}\n\n${t.body}`;
+      copyText(full, bundle.copiedMsg);
     }
 
     window.onLangChanged = function() {

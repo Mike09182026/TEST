@@ -81,6 +81,18 @@
             <h3>如果使用上遇到問題、有新想法，或覺得找到安全漏洞怎麼辦？</h3>
             <p>我們非常歡迎真實的回饋與測試回報！無論是使用上的 Bug、功能建議、企業客製詢問，或是你在安全測試中發現任何異常，都可以直接前往 <a href="contact.html" style="color:var(--accent); font-weight:700;">聯絡我們</a> 頁面，選擇對應類別馬上跟我們團隊聯繫。</p>
           </div>
+
+          <div class="card card-accent">
+            <span class="card-num">Q7 ｜ 未簽章藍色提示畫面</span>
+            <h3>為什麼第一次執行會跳出「Windows 已保護您的電腦」藍色畫面？代表有毒嗎？</h3>
+            <p><strong>不代表有毒。</strong> 我們目前處於獨立研發階段，尚未採購昂貴的微軟商業數位簽章憑證（已列入研發贊助目標），Windows SmartScreen 會對所有未簽章的新發行軟體預設彈出此提示。建議你先核對 <a href="download.html#verify-vt" style="color:var(--accent); font-weight:700;">下載頁官方 SHA-256 指紋</a>，再依序點擊藍色視窗中的<strong>「其他資訊」→「仍要執行」</strong>即可啟動（僅需一次）。</p>
+          </div>
+
+          <div class="card">
+            <span class="card-num">Q8 ｜ VIRUSTOTAL 獨立檢驗</span>
+            <h3>為什麼未簽章加密工具偶爾會有防毒啟發式誤報？怎麼確認檔案安全？</h3>
+            <p>純原生自研小體積執行檔只要同時具備「加密演算法」與「安全覆寫原檔」功能、又未附帶商業簽章，偶爾會觸發極少數引擎的 AI 啟發式誤報。我們在 <a href="download.html#verify-vt" style="color:var(--accent); font-weight:700;">下載與原廠驗真頁</a> 直接公開官方 <code>SHA-256</code> 與 VirusTotal 即時報告連結，其中 VirusTotal 官方 <strong>Code Insights</strong> 深度程式碼剖析亦明確判定本程式為合法離線加密工具、<strong>零網路通訊且無惡意行為</strong>；同時我們也持續向防毒廠商申請白名單。</p>
+          </div>
         </div>
 
         <div class="card card-accent">
