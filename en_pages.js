@@ -36,7 +36,7 @@ window.EN_PAGES.index = {
           <div class="card">
             <span class="card-num">03 / Ultra-Light &amp; Never Holds Files Hostage</span>
             <h3>Under 1 MB Instant Launch &amp; Independently Verifiable</h3>
-            <p>No Electron, no Chromium, no OpenSSL. Our sub-1 MB native executable runs strictly offline with zero telemetry and zero backdoors. Even after 90 days or 5 trial encryptions, <strong>decryption stays free forever</strong>—paired with millisecond startup self-checks and standalone <code>JBA256G3-Verify</code>.</p>
+            <p>No Electron, no Chromium, no OpenSSL. Our sub-1 MB native executable runs strictly offline with zero telemetry and zero backdoors. Even after 30 days or 10 trial encryptions, <strong>decryption stays free forever</strong>—paired with millisecond startup self-checks and standalone <code>JBA256G3-Verify</code>.</p>
           </div>
           <div class="card card-accent">
             <span class="card-num">04 / Human-Friendly Digital Credentials</span>
@@ -255,6 +255,7 @@ window.EN_PAGES.g3 = {
 
         <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top: 24px;">
           <a href="download.html" class="btn btn-primary">Try JBA256G3 Trial v1.0 Free &rarr;</a>
+          <a href="guide.html" class="btn btn-outline">Read Illustrated User Guide</a>
           <a href="technology.html" class="btn btn-outline">Inspect Technical Architecture &amp; Benchmarks</a>
           <a href="contact.html?topic=enterprise" class="btn btn-outline">Inquire About Full Edition &amp; Enterprise SDK</a>
         </div>
@@ -509,7 +510,7 @@ window.EN_PAGES.technology = {
               </tr>
               <tr>
                 <td>Folder Container &amp; Trial Functionality Suite</td>
-                <td>Nested Unicode folders, skipping hidden/risk files, preserve-or-confirm delete, automatic <code>(1)</code> non-overwrite on duplicate restore, 500 MB limit, 5-run &amp; 90-day switch to decrypt-only (verified in Linux container)</td>
+                <td>Nested Unicode folders, skipping hidden/risk files, preserve-or-confirm delete, automatic <code>(1)</code> non-overwrite on duplicate restore, 500 MB limit, 10-run &amp; 30-day switch to decrypt-only (verified in Linux container)</td>
                 <td class="center"><span class="pill-pass">PASS</span></td>
               </tr>
               <tr>
@@ -532,7 +533,7 @@ window.EN_PAGES.technology = {
           <div class="grid-2" style="margin-top: 14px;">
             <button class="btn btn-outline" onclick="showToast('Public summary is being finalized—reach out via Contact Us for early access')">Architectural Comparison: CB Tec vs. Legacy Symmetric Ciphers (Summary)</button>
             <button class="btn btn-outline" onclick="showToast('Public summary is being finalized—reach out via Contact Us for early access')">Complementary Positioning: CB Tec &amp; Post-Quantum Lattices (Summary)</button>
-            <button class="btn btn-outline" onclick="showToast('User manual will be published alongside official download links')">JBA256G3 v1.0 / Trial v1.0 User Manual</button>
+            <a href="guide.html" class="btn btn-outline">JBA256G3 v1.0 / Trial v1.0 Illustrated User Guide &rarr;</a>
             <a href="contact.html?topic=enterprise" class="btn btn-primary">Request Full Internal Security Testing Report (Enterprise NDA) &rarr;</a>
           </div>
         </div>
@@ -648,9 +649,9 @@ window.EN_PAGES.download = {
             <h3>JBA256G3 Trial v1.0 (Win / macOS / Linux)</h3>
             <p>All protection modes (dedicated file key / digital credential / local device lock) and full folder container encryption unlocked. Keeps original folders by default with optional confirmed cleanup, supports double-click <code>.JBS</code> restore, and auto-saves duplicate names as <code>(1)</code>. Clear trial rules:</p>
             <ul class="clean-list">
-              <li>Total encryptions: <strong>5 runs</strong></li>
+              <li>Total encryptions: <strong>10 runs</strong></li>
               <li>Single file / folder cap: <strong>500 MB</strong></li>
-              <li>Trial window: <strong>3 months (90 days)</strong></li>
+              <li>Trial window: <strong>30 days</strong></li>
               <li><strong>Decryption is permanently free &amp; unlimited</strong>—we never hold your data hostage</li>
             </ul>
             <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
@@ -663,6 +664,7 @@ window.EN_PAGES.download = {
               <button class="btn btn-outline" onclick="showToast('Linux trial coming online shortly: JBA256G3_Trial_v1.0_amd64.deb / x86_64')">
                 &darr; JBA256G3_Trial_v1.0_amd64.deb / Linux x86_64 Binary
               </button>
+              <a href="guide.html" class="btn btn-outline">Read Step-by-Step Illustrated User Guide &rarr;</a>
             </div>
           </div>
 
@@ -1151,9 +1153,9 @@ window.EN_PAGES.faq = {
           <h3>Still Have Questions or Want to Talk Directly With Our Team?</h3>
           <p style="margin-bottom: 16px;">Whether you need product guidance, enterprise customization, or want to report a bug or security test finding, we have dedicated channels ready for you.</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="contact.html" class="btn btn-primary">Go to Contact Us &rarr;</a>
+            <a href="guide.html" class="btn btn-primary">Read Illustrated User Guide &rarr;</a>
+            <a href="contact.html" class="btn btn-outline">Go to Contact Us</a>
             <a href="contact.html?topic=security" class="btn btn-outline">Report a Bug or Security Finding</a>
-            <a href="enterprise.html" class="btn btn-outline">Explore Enterprise Solutions</a>
           </div>
         </div>
       </div>
@@ -1276,6 +1278,266 @@ window.EN_PAGES.donate = {
             <h3>Custom Contribution</h3>
             <p>Any amount helps—if you value pure-offline, zero-backdoor privacy software, we truly appreciate your support.</p>
             <a href="https://ko-fi.com/cerbertec" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%; margin-top:16px;">Custom Amount on Ko-fi &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  `
+};
+
+window.EN_PAGES.guide = {
+  title: 'JBA256G3 Illustrated User Guide | CB Tec',
+  main: `
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">JBA256G3 v1.0 OFFICIAL ILLUSTRATED GUIDE | UPDATED 2026-12-31</span>
+        <h1><span>JBA256G3</span> Step-by-Step Illustrated User Guide</h1>
+        <p class="lead">Walk through genuine package verification, sign-in, fluid window scaling, file &amp; folder encryption, digital credentials, local device lock warnings, and tamper-proof decryption restore.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="Guide Table of Contents">
+            <h3>Table of Contents</h3>
+            <a href="#overview">Edition Overview &amp; Trial Rules</a>
+            <a href="#step01">Step 1 | Verify Genuine Package</a>
+            <a href="#step02">Step 2 | Launch &amp; Sign In</a>
+            <a href="#step03">Step 3 | Main Window &amp; Scaling</a>
+            <a href="#step04">Step 4 | Select Files or Folder</a>
+            <a href="#step05">Step 5 | Key, Credential or Lock</a>
+            <a href="#step06">Step 6 | Device Lock Warning</a>
+            <a href="#step07">Step 7 | Progress &amp; Completion</a>
+            <a href="#step08">Step 8 | Keep or Delete Folder</a>
+            <a href="#step09">Step 9 | Decrypt &amp; Tamper Guard</a>
+            <a href="#guide-faq">Troubleshooting FAQ</a>
+            <button class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;" onclick="window.print()">Print / Save as PDF</button>
+          </nav>
+
+          <div class="guide-main">
+            <section id="overview" class="card">
+              <h2>Edition Overview &amp; Trial Rules</h2>
+              <p style="margin-bottom: 14px;">JBA256G3 is a 100% pure-native offline file protection tool (instant portable launch, zero internet access, zero telemetry, zero backdoors). Confirm your edition below before getting started:</p>
+              <div class="table-wrap" style="margin-bottom: 16px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Edition</th>
+                      <th>Audience</th>
+                      <th>Encryption Quota &amp; Size Cap</th>
+                      <th>Evaluation Window</th>
+                      <th>Decryption Restore</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>JBA256G3 v1.0 (Full Edition)</strong></td>
+                      <td>Everyday personal &amp; enterprise use</td>
+                      <td>Unlimited</td>
+                      <td>Perpetual license</td>
+                      <td>Unlimited forever</td>
+                    </tr>
+                    <tr>
+                      <td><strong>JBA256G3 Trial v1.0</strong></td>
+                      <td>Evaluation &amp; recipient decryption</td>
+                      <td>Up to <strong>10 encryptions</strong> | <strong>500 MB</strong> per file / folder</td>
+                      <td><strong>30-day</strong> evaluation</td>
+                      <td><strong>Free &amp; unlimited forever even after expiry</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="guide-callout tip"><strong>Tip:</strong> Available natively for Windows (portable <code>.exe</code>), macOS (Universal <code>.dmg</code>), and Linux (<code>.deb</code> / standalone binary). Note: UI screenshots below show numbered red markers matching each English step.</div>
+            </section>
+
+            <section id="step01" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 1</span>
+                <h2>Verify Your Genuine Download (JBA256G3-Verify)</h2>
+              </div>
+              <p style="margin-bottom: 12px;">After downloading, run the standalone offline verifier (<code>JBA256G3-Verify</code>) to confirm your package arrived intact and unaltered.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_01.webp" alt="JBA256G3-Verify genuine package verification screen" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Select downloaded binary:</strong> Verify auto-detects binaries in the same folder, or click the right button to pick any <code>.exe</code>, <code>.dmg</code>, or <code>.deb</code> file manually.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Confirm green "Genuine Verified" card:</strong> A green checkmark confirms full integrity. If a red warning appears, delete the file immediately and re-download from official sources.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Optional manual SHA256SUMS check:</strong> Cross-check the displayed SHA-256 fingerprint against the official <code>SHA256SUMS_*.txt</code> manifest.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Tip:</strong> <code>JBA256G3-Verify</code> runs natively using your OS's standard SHA-256—portable and completely offline.</div>
+            </section>
+
+            <section id="step02" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 2</span>
+                <h2>Launch, Accept License &amp; Sign In</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Double-click to launch (first run displays the license &amp; disclaimer—click Accept to reach the sign-in screen).</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_02.webp" alt="JBA256G3 sign-in dialog" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Account Name (4–64 chars, case-sensitive):</strong> Choose your own identifier. Nothing is ever written to a cloud server or local account database.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Password (8–128 chars, case-sensitive):</strong> Use at least 8 characters mixing uppercase, lowercase, digits, and symbols.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Show Password toggle:</strong> Temporarily reveal characters to catch typos or Caps Lock.</div></li>
+                <li><span class="guide-num">4</span><div><strong>Critical reminder:</strong> Both fields are case-sensitive and must never be forgotten; credentials stay strictly in RAM and zeroize automatically on exit.</div></li>
+                <li><span class="guide-num">5</span><div><strong>Confirm Sign-In:</strong> Once inside the main window, click the top-right account badge anytime to switch profiles.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Security Reminder:</strong> There is no "Forgot Password" reset or cloud recovery. Keep safe offline backups of your sign-in info and any digital credential files.</div>
+            </section>
+
+            <section id="step03" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 3</span>
+                <h2>Main Window Overview &amp; Fluid Scaling</h2>
+              </div>
+              <p style="margin-bottom: 12px;">After sign-in, you enter a clean single-view interface. Drag window borders or maximize on Windows, macOS, or Linux—fonts and buttons rescale proportionally.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_03.webp" alt="JBA256G3 main window overview and scaling guide" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Switch Account:</strong> Shows your active session (e.g., <code>demo_user</code>); click to switch.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Trial Quota Bar (Trial edition only):</strong> Displays remaining encryptions, days left, and size cap (<strong>10/10 runs &middot; 30 days &middot; 500 MB</strong>).</div></li>
+                <li><span class="guide-num">3</span><div><strong>Encrypt / Decrypt Mode Toggle:</strong> Switches automatically when dropping files, or click manually.</div></li>
+                <li><span class="guide-num">4</span><div><strong>Drop Zone &amp; File Pickers:</strong> Drag files or folders straight in, or use the browse buttons.</div></li>
+                <li><span class="guide-num">5</span><div><strong>Primary Action Button:</strong> Highlights once valid target files are queued.</div></li>
+                <li><span class="guide-num">6</span><div><strong>About &amp; Technical Info:</strong> View version metadata and license terms.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>HiDPI Tip:</strong> Need bigger text? Drag the window larger or hit Maximize—both main and pop-up dialogs scale cleanly, even across mixed-DPI dual monitors.</div>
+            </section>
+
+            <section id="step04" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 4</span>
+                <h2>Select Files or a Folder to Encrypt</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Supports up to 5 individual files per batch or 1 entire folder packed into a single <code>.JBS</code> archive container. Do not mix plain files, folders, and <code>.JBS</code> files in one run.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_04.webp" alt="Selected files and folder mode preview" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Pick Files / Folder (or Drag &amp; Drop):</strong> Files list as <code>[FILE]</code>; folders list as <code>[DIR]</code> with a pre-run scan summary (e.g., 28 files | 18.6 MB) while automatically skipping hidden files, symlinks, and system risk files.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Clear Queue:</strong> Reset your selection anytime if you picked the wrong item.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Start Encryption:</strong> Click the primary button to configure your file protection settings.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Pro Tip:</strong> Single-file encryption performs 3-pass secure shredding of source files after verification; folder encryption preserves your original folder by default until you confirm cleanup.</div>
+            </section>
+
+            <section id="step05" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 5</span>
+                <h2>Configure File Key, Digital Credential, or Device Lock</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Choose at least one option from Dedicated File Key, Digital Credential File, or Local Device Lock—or combine them as desired.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_05.webp" alt="File password, digital credential, and device lock dialog" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Dedicated File Password (8–128 chars):</strong> Enter twice to confirm. Typing here automatically disables the credential file picker below to prevent accidental mix-ups.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Or Select a Digital Credential File:</strong> Leave the password blank and pick any personal photo, video, or document as your 256-bit digital credential. Select the exact same unmodified file later to decrypt.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Optional Local Device Lock:</strong> Restricts decryption strictly to this computer (see Step 6 warning).</div></li>
+                <li><span class="guide-num">4</span><div><strong>Confirm &amp; Run:</strong> Starts encryption immediately.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Important:</strong> Keep a separate offline backup of your digital credential file and never modify a single byte (e.g., avoid re-saving a JPEG or editing a document), or decryption will fail.</div>
+            </section>
+
+            <section id="step06" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 6</span>
+                <h2>Local Device Lock Confirmation Warning (Optional)</h2>
+              </div>
+              <p style="margin-bottom: 12px;">This safeguard dialog appears only when you check Local Device Lock.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_06.webp" alt="Local device lock confirmation warning dialog" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Defaults to "No (N)":</strong> To prevent accidental clicks, "No" is pre-selected. Click "Yes (Y)" only when you intend to lock access strictly to this hardware.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Must Read:</strong> Before replacing your computer, swapping motherboards, or reinstalling your OS, always decrypt all device-locked <code>.JBS</code> files on the original machine first—otherwise hardware changes will permanently prevent decryption.</div>
+            </section>
+
+            <section id="step07" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 7</span>
+                <h2>Monitor Progress &amp; Completion</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Controls lock temporarily while running to avoid duplicate triggers. For large files (hundreds of MB+), an initial "Analyzing file..." phase runs first—this is normal pre-check behavior, not a freeze.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_07.webp" alt="Encryption in-progress and completion view" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Staged Status &amp; Progress Bar:</strong> Advances through Analyzing &rarr; Encrypting &rarr; Secure Cleanup. Do not force-close the window before completion.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Green 100.0% Seal Confirmed:</strong> Indicates encryption and the JBA-256 tamper-proof seal succeeded, outputting your <code>.JBS</code> file.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Open File Location:</strong> Jumps straight to File Explorer / Finder with your new <code>.JBS</code> highlighted.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>SSD Shredding Note:</strong> Single-file mode overwrites sources 3 times before deletion. Because SSD wear-leveling can temporarily retain raw flash blocks, pairing with full-disk encryption (BitLocker / FileVault) is recommended for top-secret environments.</div>
+            </section>
+
+            <section id="step08" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 8</span>
+                <h2>Keep or Delete Original Folder After Packing</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Folder encryption packs all valid files into one <code>.JBS</code> archive without automatically deleting your original folder—prompting you only after sealing completes.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_08.webp" alt="Prompt to keep or delete original folder" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Defaults to "Keep Original Folder":</strong> For first runs or critical archives, keep the original folder until you test-decrypt the <code>.JBS</code> container and verify everything looks right.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Same Safety on Decrypt:</strong> After restoring a folder, the app likewise asks whether to keep or remove the original <code>.JBS</code> archive.</div>
+            </section>
+
+            <section id="step09" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 9</span>
+                <h2>Decryption Restore &amp; Verification Failure Guard</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Double-click any <code>.JBS</code> file directly—or drag it into the main window—and supply the exact matching credentials to restore.</p>
+              <figure class="guide-shot">
+                <img src="guide_imgs/step_09.webp" alt="Decryption success vs verification failure protection" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Decryption Succeeded (Green 100.0%):</strong> Output writes only after the full-file seal verifies. Existing duplicate names automatically save with a suffix such as <code>(1)</code> so nothing is silently overwritten.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Open File Location:</strong> Reveals your restored file or folder immediately.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Failure Protection (Red Alert):</strong> Any mismatched credential, hardware mismatch, or file tampering halts immediately with zero plaintext temp files written to disk. Reaching 1,000 consecutive failures triggers high-alert confirmation lockout.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Note:</strong> Moving a device-locked file from Computer A to Computer B will trigger verification failure with zero plaintext output—this is expected protective behavior.</div>
+            </section>
+
+            <section id="guide-faq" class="card">
+              <h2>Operational Troubleshooting (FAQ)</h2>
+              <div class="guide-faq-item">
+                <h3>Q1: macOS says "Developer cannot be verified" on first launch—what should I do?</h3>
+                <p>First verify authenticity with <code>JBA256G3-Verify</code>, then open System Settings &rarr; Privacy &amp; Security, scroll down, and click "Open Anyway" (one-time step).</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q2: Windows displays the blue SmartScreen "Windows protected your PC" prompt?</h3>
+                <p>While commercial code-signing issuance is in progress, verify the SHA-256 fingerprint using <code>JBA256G3-Verify</code> first, then click "More info &rarr; Run anyway."</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q3: What if a minor antivirus engine flags a false positive?</h3>
+                <p>Major enterprise security engines (CrowdStrike, BitDefender, TrendMicro, Avast, AVG, Avira, Trellix, Trapmine, etc.) report clean. Unsigned pure-native encryption tools can occasionally trigger minor heuristic engines—always rely on official downloads verified via <code>JBA256G3-Verify</code>.</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q4: After 30 days or 10 encryptions on JBA256G3 Trial, can I still unlock my files?</h3>
+                <p>Absolutely! The trial simply disables new encryptions and switches to permanent decrypt-only mode—every <code>.JBS</code> archive you created remains free to decrypt forever.</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q5: Can support reset a forgotten password or account?</h3>
+                <p>No. Because the software is 100% offline with zero servers, zero account databases, and zero backdoors, every configured credential is essential—always back them up offline.</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q6: How should I handle device-locked files before upgrading or reinstalling my PC?</h3>
+                <p>Always decrypt all device-locked <code>.JBS</code> files on the original computer <em>before</em> changing hardware or reinstalling your OS, then re-encrypt once the new setup is ready.</p>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
+                <a href="download.html" class="btn btn-primary">Download JBA256G3 Trial &amp; Verify &rarr;</a>
+                <a href="contact.html?topic=support" class="btn btn-outline">Need Help? Contact Us</a>
+              </div>
+            </section>
           </div>
         </div>
       </div>

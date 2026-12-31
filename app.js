@@ -39,7 +39,30 @@ function fallbackCopy(text, successMsg) {
   document.body.removeChild(ta);
 }
 
-window.currentLang = localStorage.getItem('cbtec_lang') || 'zh';
+function detectAutoLang() {
+  // Hidden preview override via URL query (?lang=en, ?lang=zh, ?lang=auto) for QA testing
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = (params.get('lang') || '').toLowerCase();
+    if (urlLang === 'auto') {
+      sessionStorage.removeItem('cbtec_preview_lang');
+    } else if (urlLang === 'en' || urlLang === 'zh') {
+      sessionStorage.setItem('cbtec_preview_lang', urlLang);
+      return urlLang;
+    }
+    const preview = sessionStorage.getItem('cbtec_preview_lang');
+    if (preview === 'en' || preview === 'zh') return preview;
+  } catch (e) {}
+
+  // Pure automatic OS / browser language detection (Chinese -> zh, all other locales -> en)
+  const langs = (navigator.languages && navigator.languages.length)
+    ? navigator.languages
+    : [navigator.language || navigator.userLanguage || 'en'];
+  const primary = String(langs[0] || 'en').toLowerCase();
+  return primary.startsWith('zh') ? 'zh' : 'en';
+}
+
+window.currentLang = detectAutoLang();
 let __zhMainHtml = null;
 let __zhTitle = null;
 let __pageKey = null;
@@ -51,6 +74,7 @@ const FOOTER_LABELS = {
   'technology.html': { zh: '技術與實測', en: 'Tech & Tests' },
   'demo.html': { zh: '互動試玩', en: 'Try Demo' },
   'download.html': { zh: '下載驗真', en: 'Download' },
+  'guide.html': { zh: '使用教學', en: 'User Guide' },
   'api.html': { zh: 'API', en: 'API' },
   'advisories.html': { zh: '安全通報', en: 'Advisories' },
   'roadmap.html': { zh: '開發進度', en: 'Roadmap' },
@@ -94,10 +118,8 @@ function detectPageKey() {
 
 function applyLang(lang) {
   window.currentLang = lang;
-  localStorage.setItem('cbtec_lang', lang);
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
 
-  // Swap main body content & page title if English page bundle is loaded
   const mainEl = document.querySelector('main');
   if (mainEl && __zhMainHtml !== null) {
     if (lang === 'en' && window.EN_PAGES && window.EN_PAGES[__pageKey]) {
@@ -111,13 +133,11 @@ function applyLang(lang) {
     }
   }
 
-  // Update all data-zh / data-en elements (navbar, mobile drawer, CTA)
   document.querySelectorAll('[data-zh]').forEach(el => {
     const val = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh');
     if (val) el.innerHTML = val;
   });
 
-  // Update footer links cleanly by href
   document.querySelectorAll('footer .footer-links a').forEach(a => {
     const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
     if (FOOTER_LABELS[href]) {
@@ -125,23 +145,14 @@ function applyLang(lang) {
     }
   });
 
-  // Update language button & menu aria-label
-  const btn = document.getElementById('lang-toggle');
-  if (btn) btn.textContent = lang === 'en' ? '繁體中文' : 'EN';
   const menuBtn = document.querySelector('.menu-toggle');
   if (menuBtn) menuBtn.setAttribute('aria-label', lang === 'en' ? 'Toggle menu' : '開啟選單');
 
-  // Update advisory ticker
   renderTicker(lang);
 
-  // Notify interactive pages (demo.html, contact.html)
   if (typeof window.onLangChanged === 'function') {
     window.onLangChanged(lang);
   }
-}
-
-function toggleLang() {
-  applyLang(window.currentLang === 'zh' ? 'en' : 'zh');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -190,11 +201,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const widget = document.createElement('a');
     widget.href = 'donate.html';
     widget.className = 'floating-donate';
-    widget.title = 'Support R&D / 支持我們繼續研發';
+    widget.title = window.currentLang === 'en' ? 'Support R&D' : '支持我們繼續研發';
     widget.innerHTML = `<img src="logo.png" alt="Support R&D">`;
     document.body.appendChild(widget);
   }
 
-  // Apply initial language (zh or saved en)
   applyLang(window.currentLang);
 });
