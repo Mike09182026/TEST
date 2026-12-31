@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>下載與原廠驗真｜JBA256G3 Trial v1.0 &amp; JBA256G3-Verify</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="download">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
+        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
+        <a href="technology.html" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
+        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
+        <a href="download.html" class="active" data-zh="下載驗真" data-en="Download">下載驗真</a>
+        <a href="api.html" data-zh="API" data-en="API">API</a>
+        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
+        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
+        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
+        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
+        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
+        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">不到 1 MB 純原生免肥殼 ＆ 親手驗正版</span>
+        <h1>下載 <span>JBA256G3 Trial v1.0</span>，順手親手驗真偽</h1>
+        <p class="lead">左邊下載 100% 純原生試用版就能馬上體驗全部防護模式；右邊附上獨立的 <code>JBA256G3-Verify</code> 正版檢查工具跟官方 SHA-256 指紋清單，就算整台電腦拔掉網路線也能自己確認 100% 是原廠出品。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2">
+          <!-- Left: JBA256G3 Trial v1.0 -->
+          <div class="card card-accent">
+            <span class="card-num">左欄 ｜ 免費體驗主程式（100% 純原生秒開）</span>
+            <h3>JBA256G3 Trial v1.0（Win / macOS / Linux）</h3>
+            <p>全部防護模式（獨立金鑰／數位憑證／綁定本機）與資料夾整包加密全部開放，預設保留原夾並提供確認刪除選項、雙擊 <code>.JBS</code> 可直接解密、同名自動另存 <code>(1)</code> 絕不覆蓋。試用規則完全透明：</p>
+            <ul class="clean-list">
+              <li>總加密次數：<strong>10 次</strong></li>
+              <li>單檔或單一資料夾上限：<strong>500 MB</strong></li>
+              <li>試用期間：<strong>30 天評估期</strong></li>
+              <li><strong>解密還原永久免費、無限次</strong>，絕不以授權綁架你的既有檔案</li>
+            </ul>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
+              <button class="btn btn-primary" onclick="showToast('Windows 單檔試用版準備上架中：JBA256G3_Trial_v1.0.exe')">
+                ⬇ JBA256G3_Trial_v1.0.exe（Windows 10/11 免安裝單檔）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('macOS 通用試用版準備上架中：JBA256G3_Trial_v1.0.dmg')">
+                ⬇ JBA256G3_Trial_v1.0.dmg（macOS Intel / Apple Silicon）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('Linux 試用版準備上架中：JBA256G3_Trial_v1.0_amd64.deb / x86_64')">
+                ⬇ JBA256G3_Trial_v1.0_amd64.deb ／ Linux x86_64 單檔
+              </button>
+              <a href="guide.html" class="btn btn-outline">📖 新手必看：JBA256G3 圖文使用教學手冊 →</a>
+            </div>
+          </div>
+
+          <!-- Right: JBA256G3-Verify -->
+          <div class="card">
+            <span class="card-num">右欄 ｜ 原廠正版檢驗工具（標準 SHA-256）</span>
+            <h3>獨立驗真工具：JBA256G3-Verify</h3>
+            <p><code>JBA256G3</code> 啟動時會先以純 JBA-256 自我檢查是否遭修改；而獨立下載的 <strong>JBA256G3-Verify</strong> 則是純用作業系統原生標準 <strong>SHA-256</strong>（完全不含任何 JBA 專有程式碼），一鍵幫你比對下載檔或已安裝版本，確認 100% 原廠正版。</p>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
+              <button class="btn btn-outline" onclick="showToast('Windows 驗真工具準備上架中：JBA256G3-Verify.exe')">
+                🛡️ JBA256G3-Verify.exe（Windows x64 免安裝單檔）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('macOS 驗真工具準備上架中：JBA256G3-Verify_macOS.dmg')">
+                🛡️ JBA256G3-Verify_macOS.dmg（macOS 通用版）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('Linux 驗真工具準備上架中：JBA256G3-Verify_linux_x86_64')">
+                🛡️ JBA256G3-Verify_linux_x86_64（Linux x64 單檔）
+              </button>
+              <button class="btn btn-outline" onclick="showToast('官方 SHA-256 指紋清單將隨正式載點同步公告')">
+                📄 SHA256SUMS_JBA256G3_Trial_v1.0.txt ／ JBA256G3_v1.0.txt
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VirusTotal & Official SHA-256 Verification -->
+    <section class="section" id="verify-vt" style="padding-top: 0;">
+      <div class="container">
+        <div class="card card-accent">
+          <span class="card-num">第三方獨立檢驗 ｜ VIRUSTOTAL ＆ 官方 SHA-256 指紋</span>
+          <h3>先核對指紋與獨立行為剖析，再安心執行（目前針對 Windows 試用版）</h3>
+          <p style="margin-bottom: 14px;">我們不要求你單方面相信我們——以下是目前已打包測試之 <code>JBA256G3_Trial_v1.0.exe</code> 的官方 SHA-256 數位指紋與 VirusTotal 公開查核入口（其餘平台與 <code>JBA256G3-Verify</code> 將於完成打包後同步補齊）：</p>
+          <div class="vt-meta-pills">
+            <span class="vt-pill">📄 JBA256G3_Trial_v1.0.exe</span>
+            <span class="vt-pill">💻 Windows x64 純原生單檔</span>
+            <span class="vt-pill">📦 356.50 KB</span>
+            <span class="vt-pill ok">✓ VirusTotal Code Insights 確認零網路連線、零惡意行為</span>
+          </div>
+          <div class="vt-hash-box">
+            <div>
+              <span class="vt-hash-label">Official SHA-256 Fingerprint（官方數位指紋）</span>
+              <span class="vt-hash-code">99ec1972de2af79215e4768cbe7a882b678d577a4a301051689674b3c1a836c5</span>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="copyText('99ec1972de2af79215e4768cbe7a882b678d577a4a301051689674b3c1a836c5', '已複製 JBA256G3_Trial_v1.0.exe 官方 SHA-256 指紋')">📋 複製 SHA-256</button>
+          </div>
+          <div class="vt-insights-box">
+            <strong style="font-size: 13.5px; color: var(--accent);">✨ VirusTotal Code Insights 官方程式碼深度剖析摘要：</strong>
+            <p class="vt-insights-quote">“The analyzed executable is a legitimate offline desktop file and folder encryption utility ('JBA256G3 Pure Native Storage Shield' by CBTec)... without exhibiting malicious behavior, network communication, or unauthorized background encryption.”</p>
+            <p style="font-size: 13px; margin: 0;">第三方二進位程式碼剖析直接確認：本檔為<strong>合法的純離線檔案／資料夾加密工具</strong>，<strong>完全沒有惡意行為、沒有任何網路通訊、也沒有未授權的背景加密</strong>。</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+            <a href="https://www.virustotal.com/gui/file/99ec1972de2af79215e4768cbe7a882b678d577a4a301051689674b3c1a836c5" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔍 查看 VirusTotal 即時公開報告 ↗</a>
+            <span style="font-size: 12.5px; color: var(--text-muted);">※ 註：未簽章的純原生加密與安全粉碎工具偶爾會觸發個別引擎的啟發式誤報，請先比對上方 SHA-256 並查閱 Code Insights 行為分析；我們亦持續向防毒廠商提交白名單審查。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows SmartScreen Blue Dialog Visual Guide -->
+    <section class="section" id="smartscreen-guide" style="padding-top: 0;">
+      <div class="container">
+        <div class="card">
+          <span class="card-num">首次啟動必看 ｜ 未簽章軟體之系統安全提示說明</span>
+          <h3>為什麼 Windows 第一次開啟會跳出「藍色畫面」？怎麼正確放行？</h3>
+          <p style="margin-bottom: 18px;">我們目前處於獨立研發階段，尚未採購年費高昂的商業數位簽章憑證（已列入 <a href="donate.html" style="color:var(--accent); font-weight:700;">研發贊助</a> 階段目標）。Windows SmartScreen 只要看到尚未購買商業簽章的新發行執行檔，都會預設跳出藍色視窗提醒——<strong>這代表「尚未購買微軟商業簽章」，並非病毒警告</strong>。</p>
+          <div class="ss-grid">
+            <div class="ss-window" aria-label="Windows SmartScreen 藍色提示畫面操作示意圖">
+              <div class="ss-title">Windows 已保護您的電腦</div>
+              <div class="ss-body">Microsoft Defender SmartScreen 已阻止無法辨識的應用程式啟動。執行此應用程式可能會讓您的電腦處於風險中。</div>
+              <div class="ss-step-wrap">
+                <span class="ss-badge">1</span>
+                <span class="ss-more-link">其他資訊</span>
+              </div>
+              <div class="ss-meta">
+                <div><strong>應用程式：</strong>JBA256G3_Trial_v1.0.exe</div>
+                <div><strong>發行者：</strong>未知的發行者（獨立研發未簽章）</div>
+              </div>
+              <div class="ss-actions">
+                <span class="ss-step-wrap">
+                  <span class="ss-badge">2</span>
+                  <span class="ss-btn-run">仍要執行</span>
+                </span>
+                <span class="ss-btn-cancel">不要執行</span>
+              </div>
+            </div>
+            <div>
+              <ul class="guide-legend" style="margin-bottom: 14px;">
+                <li><span class="guide-num">0</span><div><strong>先自己驗真再放行：</strong>核對上方官方 <code>SHA-256</code> 指紋並檢視 VirusTotal <code>Code Insights</code> 報告，確認檔案乾淨無竄改。</div></li>
+                <li><span class="guide-num">1</span><div><strong>點擊藍色視窗左側的「其他資訊」：</strong>展開檔案名稱與發行者欄位，下方隨即會出現放行按鈕。</div></li>
+                <li><span class="guide-num">2</span><div><strong>點擊「仍要執行」即可啟動：</strong>只需操作這一次，之後再次雙擊開啟程式就不會再跳出藍色畫面。</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>🍎 macOS 備註（未來 <code>.dmg</code> 版適用）：</strong>若出現「無法驗證開發者」提示，請對程式按右鍵點選「打開」，或前往「系統設定 → 隱私權與安全性」點選「強制打開（Open Anyway）」即可。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">使用教學</a>
+        <a href="index.html">首頁</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
+      </div>
+    </div>
+  </footer>
+  <script src="en_pages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
