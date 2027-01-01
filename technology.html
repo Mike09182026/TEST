@@ -1,209 +1,207 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>技術與實測｜CB Tec &amp; JBA256G3 v1.0</title>
-  <meta name="description" content="這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；">
+  <title>Architecture &amp; Benchmarks | CB Tec &amp; JBA256G3 v1.0</title>
+  <meta name="description" content="Written for technical reviewers. To protect proprietary IP, internal constant selection, scheduling parameters, and runtime anti-tamper internals are not…">
   <link rel="canonical" href="https://www.cerbertec.com/technology">
-  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/technology">
-  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/technology">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/technology">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/zh/technology">
   <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/technology">
   <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/technology">
   <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/technology">
   <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/technology">
   <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/technology">
-  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/technology">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/technology">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CB Tec | CerberTec">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="技術與實測｜CB Tec &amp; JBA256G3 v1.0">
-  <meta property="og:description" content="這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Architecture &amp; Benchmarks | CB Tec &amp; JBA256G3 v1.0">
+  <meta property="og:description" content="Written for technical reviewers. To protect proprietary IP, internal constant selection, scheduling parameters, and runtime anti-tamper internals are not…">
   <meta property="og:url" content="https://www.cerbertec.com/technology">
-  <meta property="og:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 純離線 256-bit 檔案加密防護">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Sovereign Offline 256-bit File Shield">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="技術與實測｜CB Tec &amp; JBA256G3 v1.0">
-  <meta name="twitter:description" content="這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；">
-  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta name="twitter:title" content="Architecture &amp; Benchmarks | CB Tec &amp; JBA256G3 v1.0">
+  <meta name="twitter:description" content="Written for technical reviewers. To protect proprietary IP, internal constant selection, scheduling parameters, and runtime anti-tamper internals are not…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-en.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="technology" data-static-lang="zh">
+<body data-page="technology" data-static-lang="en">
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
       </a>
       <nav class="nav-links">
-        <a href="index.html">首頁</a>
+        <a href="index.html">Home</a>
         <a href="g3.html">JBA256G3</a>
         <a href="avalon.html">Avalon ColdKey</a>
-        <a href="technology.html" class="active">技術與實測</a>
-        <a href="demo.html">互動試玩</a>
-        <a href="download.html">下載驗真</a>
+        <a href="technology.html" class="active">Tech &amp; Tests</a>
+        <a href="demo.html">Try Demo</a>
+        <a href="download.html">Download</a>
         <a href="api.html">API</a>
-        <a href="advisories.html">安全通報</a>
-        <a href="roadmap.html">開發進度</a>
-        <a href="enterprise.html">企業合作</a>
-        <a href="faq.html">常見問答</a>
-        <a href="contact.html">聯絡我們</a>
-        <a href="donate.html">研發贊助</a>
+        <a href="advisories.html">Advisories</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html">Support R&amp;D</a>
       </nav>
       <div class="nav-actions">
-        <select id="lang-select" class="lang-select" aria-label="選擇語言">
-          <option value="zh" selected>🌐 繁體中文</option>
-          <option value="en">🌐 English</option>
+        <select id="lang-select" class="lang-select" aria-label="Select language">
+          <option value="en" selected>🌐 English</option>
+          <option value="zh">🌐 繁體中文</option>
           <option value="ja">🌐 日本語</option>
           <option value="es">🌐 Español</option>
           <option value="fr">🌐 Français</option>
           <option value="de">🌐 Deutsch</option>
           <option value="ru">🌐 Русский</option>
         </select>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm">Free Trial</a>
       </div>
     </div>
   </header>
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">給工程師、技術主管與 CISO 看的去敏實測報告</span>
-        <h1>技術怎麼設計？<span>跑出來的數字給你驗</span></h1>
-        <p class="lead">這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；下方數據皆來自 <code>JBA256G3 v1.0</code> 與 <code>JBA256G3 Trial v1.0</code> 正式純原生編譯、Clang ASan + UBSan 與大規模內部安全測試紀錄。</p>
+        <span class="badge">OPSEC-SANITIZED ENGINEERING DOSSIER FOR ARCHITECTS &amp; CISOS</span>
+        <h1>How Is It Built? <span>Verify the Measured Numbers</span></h1>
+        <p class="lead">Written for technical reviewers. To protect proprietary IP, internal constant selection, scheduling parameters, and runtime anti-tamper internals are not disclosed publicly; instead, we explain our security architecture through established cryptographic principles alongside reproducible native benchmarks from <code>JBA256G3 v1.0</code>, Clang ASan + UBSan, and internal security testing.</p>
       </div>
     </div>
 
-    <!-- Section 1: 6 Pillars -->
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <h2 class="section-title">CB Tec 六大核心防線（純原生自研，不靠外部密碼庫）</h2>
-        <p class="section-desc">非 RSA 類、非 AES 類，也完全捨棄傳統查表型 S-Box；不含 Electron、Chromium、BoringSSL、OpenSSL、AES、SHA 或 Argon2，支援 7 大語系自動偵測，全部濃縮進不到 1 MB 的單一純原生執行檔。</p>
+        <h2 class="section-title">Six Core Security Pillars (100% Pure Native, Zero External Crypto)</h2>
+        <p class="section-desc">Non-RSA, non-AES, and completely free of lookup-table S-Boxes. Zero Electron, Chromium, BoringSSL, OpenSSL, AES, SHA, or Argon2—supporting 7 auto-detected languages inside a single sub-1 MB pure-native binary.</p>
         <div class="grid-2">
           <div class="card">
-            <span class="card-num">支柱 01 ｜ 域分離多原語正交設計</span>
-            <h3>加密、雜湊、生鑰匙徹底分家</h3>
-            <p>依循 Bellare &amp; Rogaway 的域分離原則與無後門常數（NUMS）原則，把高通量對稱串流、256-bit 雜湊／訊息認證（MAC）與記憶體硬化 KDF 分配到數學上彼此獨立正交的常數域，阻斷跨原語相關性，隨機初值則直接取自作業系統原生 CSPRNG。</p>
+            <span class="card-num">PILLAR 01 | DOMAIN-SEPARATED MULTI-PRIMITIVE DESIGN</span>
+            <h3>Strict Orthogonal Isolation Across Core Primitives</h3>
+            <p>Following Bellare &amp; Rogaway domain separation and NUMS principles, our symmetric stream core, 256-bit hash/MAC core, and memory-hard KDF operate in mathematically independent, orthogonal constant domains to prevent cross-primitive correlation. Nonces draw directly from the OS native CSPRNG.</p>
           </div>
           <div class="card">
-            <span class="card-num">支柱 02 ｜ ARX 非線性擴散 × 高維混沌混淆</span>
-            <h3>零查表 S-Box，全程恆定時間執行</h3>
-            <p>傳統查表型 S-Box 容易遭到快取計時側通道攻擊。我們改採寬位元整數乘法非線性折疊、動態大素數代數運算與 ARX 混沌混合網路；串流、雜湊吸收與模運算層全程無秘密相關分支、無秘密相關記憶體存取（實測不同輸入組耗時比接近 <span class="mono">1.00×</span>）。</p>
+            <span class="card-num">PILLAR 02 | ARX DIFFUSION &times; HIGH-DIMENSIONAL CHAOS</span>
+            <h3>Zero Lookup S-Boxes, Constant-Time Execution</h3>
+            <p>Eliminates cache-timing S-Box lookup tables in favor of wide-integer nonlinear folding, dynamic prime modular arithmetic, and ARX chaotic mixing—with no secret-dependent branches or memory accesses (measured timing ratios near <span class="mono">1.00&times;</span>).</p>
           </div>
           <div class="card">
-            <span class="card-num">支柱 03 ｜ 動態模數代數非線性層</span>
-            <h3>用位元遮罩切斷線性與差分分析</h3>
-            <p>在密鑰排程與雜湊吸收階段導入動態大素數模運算非線性層，並全程以位元遮罩恆定時間選擇取代條件分支，在不洩漏時序資訊的前提下，切斷傳統差分特徵傳播與代數線性逼近路徑。</p>
+            <span class="card-num">PILLAR 03 | DYNAMIC MODULAR NONLINEAR LAYER</span>
+            <h3>Bitmask Selection Against Linear &amp; Differential Paths</h3>
+            <p>Introduces a dynamic large-prime modular nonlinear layer during key scheduling and hash absorption, replacing conditional branches with constant-time bitmask selection to disrupt differential trails and linear approximations without leaking timing side channels.</p>
           </div>
           <div class="card">
-            <span class="card-num">支柱 04 ｜ 32 MiB 雙階段抗時空權衡 KDF</span>
-            <h3>故意卡死 GPU／ASIC 離線暴力的記憶體牆</h3>
-            <p>採用 100% 純 JBA 自研原語的雙階段抗側通道記憶體硬化結構（<span class="mono">32 MiB</span> 工作空間混合策略），並可搭配自訂數位憑證、獨立金鑰或本機鎖定強化離線防護。Apple Silicon 單核實測單次僅約 <span class="mono">~146.3 ms</span>（峰值記憶體約 <span class="mono">33.3 MiB</span>），比舊代 16 MiB 拉高 <strong>2.3 倍</strong>離線暴力門檻。</p>
+            <span class="card-num">PILLAR 04 | 32 MiB DUAL-PHASE ANTI-TMTO KDF</span>
+            <h3>Memory Wall Engineered to Stall GPU / ASIC Cracking</h3>
+            <p>100% pure JBA dual-phase side-channel-resistant memory-hard KDF (<span class="mono">32 MiB</span> working memory), pairable with custom digital credentials, dedicated keys, or local device locking. Single-core Apple Silicon median latency is <span class="mono">~146.3 ms</span> (<span class="mono">~33.3 MiB</span> peak RAM)—raising offline cracking thresholds <strong>2.3&times;</strong> over legacy 16 MiB designs.</p>
           </div>
           <div class="card">
-            <span class="card-num">支柱 05 ｜ 嚴格先加密後認證（EtM）</span>
-            <h3>先驗全檔封條才寫檔，遭改 0 字節落地</h3>
-            <p>採 Encrypt-then-MAC（EtM）結構，搭配 256-bit 主金鑰、128-bit 原生 CSPRNG 隨機初值與 256-bit 全檔封條。解密走雙通道（Two-Pass）先驗後解與檔鎖防 TOCTOU，遭改 1 bit 就是 <strong>0 字節明文落地</strong>。</p>
+            <span class="card-num">PILLAR 05 | STRICT ENCRYPT-THEN-MAC (EtM)</span>
+            <h3>Full-File Verification First—Zero Bytes Written on Tamper</h3>
+            <p>Encrypt-then-MAC architecture with 256-bit master key, 128-bit OS CSPRNG nonce, and 256-bit full-file seal. Two-pass verification with file locking defeats TOCTOU races—any 1-bit alteration halts decryption with <strong>0 bytes of plaintext written to disk</strong>.</p>
           </div>
           <div class="card card-accent">
-            <span class="card-num">支柱 06 ｜ 數位憑證放大與純原生防竄改</span>
-            <h3>隱形數位憑證、防路徑穿越與毫秒級啟動自檢</h3>
-            <p>任意實體檔案皆可轉為 256-bit 滿熵數位憑證，所有保護模式輸出完全一致的統一封裝外觀，檔頭零線索。資料夾串流封裝零明文中繼檔落地 SSD，防路徑穿越與符號連結逃逸，同名解密自動另存 <code>(1)</code> 防覆蓋；程式啟動更內建毫秒級純 JBA-256 自檢，偵測遭改立即鎖死。</p>
+            <span class="card-num">PILLAR 06 | DIGITAL CREDENTIALS &amp; RUNTIME SELF-CHECK</span>
+            <h3>Zero-Clue Framing, Path-Traversal Guards &amp; Startup Check</h3>
+            <p>Any physical file amplifies into a 256-bit full-entropy digital credential while emitting identical metadata-hiding framing across all modes. Streaming folder containers write zero plaintext temp files to SSD, block path traversal and symlink escapes, auto-rename duplicates as <code>(1)</code>, and verify binary integrity in milliseconds on launch.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Structural Deep-Dive (From 2026 Industry Comparison) -->
     <section class="section">
       <div class="container">
-        <h2 class="section-title">深度結構解析：為何傳統對稱與雜湊層仍存在兩大隱憂？</h2>
-        <p class="section-desc">在 2026 年底之後的 AI 密碼分析與後量子演進時代，除了公鑰與結構化格的理論進展外，對稱與雜湊層本身還有兩個常被忽略的關鍵結構差異。</p>
+        <h2 class="section-title">Structural Deep Dive: Two Overlooked Weaknesses in Legacy Symmetric Designs</h2>
+        <p class="section-desc">In the post-quantum and AI cryptanalysis era of late 2026+, symmetric and hash layers face two structural vulnerabilities beyond public-key and structured-lattice mathematics.</p>
         <div class="grid-2" style="margin-bottom: 36px;">
           <div class="card card-accent">
-            <span class="card-num">結構差異 01 ｜ 抗全局預計算的「移動標靶」</span>
-            <h3>全球單一固定常數表 vs. CB Tec 專屬私有常數域</h3>
-            <p style="margin-bottom: 10px;"><strong>傳統標準的同質化風險：</strong>全地球數十億裝置所使用的公開雜湊與對稱標準，其初始常數與輪常數數十年來完全固定且全網共用，形成單一靜態分析標靶；未來若針對該固定結構出現預計算或分析捷徑，全球部署將同時承受集中風險。</p>
-            <p><strong>CB Tec 的移動標靶優勢：</strong>核心各原語切入數學上<strong>彼此獨立正交</strong>的常數域，企業版 SDK 更能為不同組織獨立配置<strong>專屬私有常數域</strong>，並為每個加密檔配發獨立 128-bit 隨機初值，達成「<strong>一企一私有域、一檔一獨立密鑰流</strong>」，讓預計算攻擊無法跨企業、跨檔案複製。</p>
+            <span class="card-num">DIFFERENCE 01 | MOVING TARGET VS. GLOBAL STATIC TABLES</span>
+            <h3>Global Fixed Constant Tables vs. Private Enterprise Constant Domains</h3>
+            <p style="margin-bottom: 10px;"><strong>Homogeneity Risk in Legacy Standards:</strong> Billions of devices worldwide share identical, static round constants fixed decades ago—creating one global static target if future precomputation or analytical shortcuts emerge.</p>
+            <p><strong>CB Tec's Moving-Target Advantage:</strong> Core primitives occupy mathematically <strong>independent orthogonal</strong> constant domains, and our Enterprise SDK compiles <strong>dedicated private constant domains per organization</strong> alongside unique 128-bit per-file nonces—delivering <strong>one private domain per company, one independent keystream per file</strong>.</p>
           </div>
           <div class="card">
-            <span class="card-num">結構差異 02 ｜ 破解「人類弱密碼木桶效應」</span>
-            <h3>滿熵飽和 2²⁵⁶ 核心空間 ＋ 未來 512-bit 演進彈性</h3>
-            <p style="margin-bottom: 10px;"><strong>木桶效應的現實：</strong>任何對稱系統的實際防線皆取決於 <code>min(輸入總熵, 核心金鑰空間)</code>。傳統單密碼工具受限於人腦記憶極限，實際輸入熵常僅落在 <strong>2³⁰ ～ 2⁵⁰</strong>，遠遠撐不起 256-bit 核心。</p>
-            <p><strong>CB Tec 滿熵飽和與演進彈性：</strong>透過實體檔案數位憑證直接注入 <strong>256-bit 滿熵雜湊</strong>（疊加 32 MiB 雙階段 KDF 成本），完整飽和整個 <strong>2²⁵⁶</strong> 核心理論上限（面對經典 2²⁵⁶／量子 Grover 2¹²⁸ 門檻）；且因核心 100% 自主掌握，未來若極端情境需要，亦可自主擴展至 <strong>512-bit 狀態與雜湊輸出</strong>，具備完整加密敏捷性（Crypto-Agility）。</p>
+            <span class="card-num">DIFFERENCE 02 | SOLVING THE WEAK-PASSWORD BOTTLENECK</span>
+            <h3>Full 2<sup>256</sup> Entropy Saturation + Future 512-bit Agility</h3>
+            <p style="margin-bottom: 10px;"><strong>The Weakest-Link Reality:</strong> Real-world security is bounded by <code>min(total input entropy, core key space)</code>. Human-memorized single passwords typically yield only <strong>2<sup>30</sup>–2<sup>50</sup></strong> bits of entropy, leaving a 256-bit core underutilized.</p>
+            <p><strong>Full Saturation &amp; Crypto-Agility:</strong> Physical file digital credentials inject a <strong>full-entropy 256-bit digest</strong> (multiplied by 32 MiB dual-phase KDF cost), saturating the entire <strong>2<sup>256</sup></strong> classical (2<sup>128</sup> quantum Grover) key space. Because we own 100% of the core, extreme-requirement deployments can also extend cleanly to <strong>512-bit state and hash outputs</strong>.</p>
           </div>
         </div>
 
-        <h3 style="margin-bottom: 14px;">五大主流架構技術特性橫向對照</h3>
+        <h3 style="margin-bottom: 14px;">Technical Capability Comparison Across Five Mainstream Architectures</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>技術維度</th>
-                <th class="center">企業 HSM / Cloud KMS</th>
-                <th class="center">網路 PQC 標準<br>（ML-KEM / ML-DSA）</th>
-                <th class="center">OS 全碟加密<br>（BitLocker / FileVault）</th>
-                <th class="center">開源壓縮／容器<br>（7-Zip / VeraCrypt）</th>
+                <th>Technical Dimension</th>
+                <th class="center">Enterprise HSM / Cloud KMS</th>
+                <th class="center">Network PQC Standards<br>(ML-KEM / ML-DSA)</th>
+                <th class="center">OS Full-Disk Encryption<br>(BitLocker / FileVault)</th>
+                <th class="center">Open-Source Tools<br>(7-Zip / VeraCrypt)</th>
                 <th class="center col-highlight">CB Tec / JBA256G3 v1.0</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>實體斷網（Air-Gapped）獨立運作</td>
-                <td class="center">❌ 仰賴機房／連線</td>
-                <td class="center">⚠️ 專責傳輸／簽章</td>
-                <td class="center">✅ 本機可用</td>
-                <td class="center">✅ 本機可用</td>
-                <td class="center col-highlight">✅ 100% 純離線、零網路模組</td>
+                <td>Air-Gapped Offline Operation</td>
+                <td class="center">&#x274C; Relies on network / rack</td>
+                <td class="center">&#x26A0;&#xFE0F; Transit / signing protocols</td>
+                <td class="center">&#x2705; Local</td>
+                <td class="center">&#x2705; Local</td>
+                <td class="center col-highlight">&#x2705; 100% offline, zero network modules</td>
               </tr>
               <tr>
-                <td>登入狀態下防竊資木馬／誤傳</td>
-                <td class="center">⚠️ 取決於端點權限</td>
-                <td class="center">❌ 不保護靜態本機檔</td>
-                <td class="center">❌ 登入後全碟明文透明</td>
-                <td class="center">⚠️ 視掛載與實作而定</td>
-                <td class="center col-highlight">✅ 檔案級獨立隔離＋數位憑證＋本機綁定</td>
+                <td>Protects Files While Logged In (Anti-Infostealer)</td>
+                <td class="center">&#x26A0;&#xFE0F; Depends on endpoint ACLs</td>
+                <td class="center">&#x274C; Does not lock local files</td>
+                <td class="center">&#x274C; Plaintext once OS unlocks</td>
+                <td class="center">&#x26A0;&#xFE0F; Depends on mount state</td>
+                <td class="center col-highlight">&#x2705; Per-file isolation + digital credential + device lock</td>
               </tr>
               <tr>
-                <td>抗單一開源密碼庫 CVE 風險</td>
-                <td class="center">⚠️ 仰賴廠商韌體修補</td>
-                <td class="center">⚠️ 多依賴 OpenSSL / liboqs</td>
-                <td class="center">⚠️ 綁定 OS 單一實作</td>
-                <td class="center">⚠️ 依賴公開標準套件</td>
-                <td class="center col-highlight">✅ 零第三方密碼庫（自研純原生核心）</td>
+                <td>Resilience Against Open-Source Library CVEs</td>
+                <td class="center">&#x26A0;&#xFE0F; Vendor firmware patches</td>
+                <td class="center">&#x26A0;&#xFE0F; Often uses OpenSSL / liboqs</td>
+                <td class="center">&#x26A0;&#xFE0F; Single OS implementation</td>
+                <td class="center">&#x26A0;&#xFE0F; Public standard packages</td>
+                <td class="center col-highlight">&#x2705; Zero third-party crypto libraries</td>
               </tr>
               <tr>
-                <td>抗單一公開數學假設（加密多樣性）</td>
-                <td class="center">❌ 同質化公開標準</td>
-                <td class="center">⚠️ 結構化格需防理論演進</td>
-                <td class="center">❌ 單一 AES 標準</td>
-                <td class="center">❌ 單一公開標準</td>
-                <td class="center col-highlight">✅ 256-bit 純對稱非格架構，提供多樣性</td>
+                <td>Crypto-Diversity (Non-Lattice, Non-Public-Key)</td>
+                <td class="center">&#x274C; Homogeneous standards</td>
+                <td class="center">&#x26A0;&#xFE0F; Structured-lattice evolution</td>
+                <td class="center">&#x274C; Single AES standard</td>
+                <td class="center">&#x274C; Single public standard</td>
+                <td class="center col-highlight">&#x2705; 256-bit pure symmetric non-lattice diversity</td>
               </tr>
               <tr>
-                <td>實體檔案數位憑證（檔頭零線索）</td>
-                <td class="center">❌ 無</td>
-                <td class="center">❌ 無</td>
-                <td class="center">❌ 無（TPM / PIN）</td>
-                <td class="center">⚠️ 部分支援但門檻高</td>
-                <td class="center col-highlight">✅ 任意檔案即 256-bit 憑證、檔頭零線索</td>
+                <td>Physical File Digital Credentials (Zero Header Clues)</td>
+                <td class="center">&#x274C; None</td>
+                <td class="center">&#x274C; None</td>
+                <td class="center">&#x274C; TPM / PIN only</td>
+                <td class="center">&#x26A0;&#xFE0F; Complex UX</td>
+                <td class="center col-highlight">&#x2705; Any file becomes a 256-bit credential</td>
               </tr>
               <tr>
-                <td>防竄改先驗全檔後寫入（EtM）</td>
-                <td class="center">✅ 有（視實作）</td>
-                <td class="center">✅ 有</td>
-                <td class="center">⚠️ 磁區級保護</td>
-                <td class="center">❌ 7-Zip 可能吐出損毀檔</td>
-                <td class="center col-highlight">✅ 雙通道 EtM 先驗封條，遭改 0 字節落地</td>
+                <td>Verify-Before-Write Tamper Defense (EtM)</td>
+                <td class="center">&#x2705; Yes (impl-dependent)</td>
+                <td class="center">&#x2705; Yes</td>
+                <td class="center">&#x26A0;&#xFE0F; Sector-level</td>
+                <td class="center">&#x274C; 7-Zip may emit corrupt files</td>
+                <td class="center col-highlight">&#x2705; Two-pass EtM seal; 0 bytes on tamper</td>
               </tr>
               <tr>
-                <td>與國際傳輸／合規架構關係</td>
-                <td class="center">核心金鑰與交易合規</td>
-                <td class="center">網路連線與憑證標準</td>
-                <td class="center">整機硬碟基礎防護</td>
-                <td class="center">日常單機打包工具</td>
-                <td class="center col-highlight"><strong>靜態檔案與冷備份異質雙層互補</strong></td>
+                <td>Role Alongside International Standards</td>
+                <td class="center">Core key &amp; signing backbone</td>
+                <td class="center">Network transit &amp; PKI</td>
+                <td class="center">Baseline OS disk layer</td>
+                <td class="center">Basic local utility</td>
+                <td class="center col-highlight"><strong>Complementary Dual-Layer Static Vault</strong></td>
               </tr>
             </tbody>
           </table>
@@ -211,79 +209,78 @@
       </div>
     </section>
 
-    <!-- Section 3: Benchmarks -->
     <section class="section">
       <div class="container">
-        <h2 class="section-title">公開實測數據與內部安全測試紀錄</h2>
-        <p class="section-desc">以下為 <code>JBA256G3 v1.0</code> 與 <code>JBA256G3 Trial v1.0</code> 純原生編譯實測紀錄，企業技術團隊於 PoC 評估階段均可直接複現驗證。</p>
+        <h2 class="section-title">Measured Benchmarks &amp; Internal Security Testing</h2>
+        <p class="section-desc">Recorded on pure-native builds of <code>JBA256G3 v1.0</code> and <code>JBA256G3 Trial v1.0</code>. Enterprise engineering teams can reproduce every metric during PoC evaluation.</p>
 
-        <h3 style="margin-bottom: 14px;">實測 1｜全區間效能、程式體積與記憶體基準（0 B – 1 GiB）</h3>
+        <h3 style="margin-bottom: 14px;">Benchmark 1 | Speed, Binary Footprint &amp; Memory Profile (0 B – 1 GiB)</h3>
         <div class="table-wrap" style="margin-bottom: 36px;">
           <table>
             <thead>
-              <tr><th>測試項目</th><th class="center">實測數值</th><th>工程意義</th></tr>
+              <tr><th>Test Metric</th><th class="center">Measured Value</th><th>Engineering Significance</th></tr>
             </thead>
             <tbody>
-              <tr><td>純原生正式版體積（Win / Linux .deb / macOS，內建 7 語系）</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>內建英／繁中／日／西／法／德／俄 7 語系自動偵測，均不到 1 MB、零外部 DLL 秒開（Trial Win 版 356.5 KB）</td></tr>
-              <tr><td>純串流核心吞吐量</td><td class="center mono">~208 MiB/s</td><td>單核心純軟體執行，不依賴特定 CPU 硬體加速指令集</td></tr>
-              <tr><td>100 MiB 資料夾容器加密（20 檔×5 MiB，原夾不粉碎）</td><td class="center mono">1.284 s（77.9 MiB/s）</td><td>零明文暫存檔落地 SSD，即時串流封裝＋全檔封條</td></tr>
-              <tr><td>100 MiB 資料夾容器解密（雙通道驗封條＋還原）</td><td class="center mono">1.982 s（50.5 MiB/s）</td><td>Pass 1 驗完完整封條後，才建立還原目錄樹</td></tr>
-              <tr><td>100 MiB 單檔端對端加密（含 KDF＋封條＋3-Pass 粉碎）</td><td class="center mono">2.041 s（49.0 MiB/s）</td><td>包含把原本明文檔安全覆寫 3 次粉碎的完整耗時</td></tr>
-              <tr><td>100 MiB 單檔端對端解密（雙通道防 TOCTOU＋清封包）</td><td class="center mono">2.012 s（49.7 MiB/s）</td><td>包含雙通道重驗雜湊防競態調包的完整耗時</td></tr>
-              <tr><td>1 GiB 大檔端對端處理</td><td class="center mono">21.79 s（~47 MiB/s）</td><td>具備大檔分段進度（檔案分析 → 加密 → 清理）與斷點續傳，大型影音與生技檔順暢不卡頓</td></tr>
-              <tr><td>1 MiB ～ 1 GiB 峰值記憶體（RSS）</td><td class="center mono">~33.3 MiB（串流常數）</td><td>常數記憶體消耗（KDF 階段峰值），絕不因檔案大小成長而 OOM</td></tr>
-              <tr><td>單檔密文封裝膨脹</td><td class="center mono">固定極低開銷（&lt; 150 Bytes）</td><td>固定大小認證檔頭與全檔封條，1 KB 到 10 GB 都不額外膨脹</td></tr>
-              <tr><td>32 MiB 雙階段 Anti-TMTO KDF 單次延遲</td><td class="center mono">~146.3 ms（Apple Silicon 單核中位數）</td><td>較舊代 16 MiB 拉高 2.3× 離線暴力門檻，體感依然順暢</td></tr>
+              <tr><td>Pure-Native Full Edition Size (Win / Linux .deb / macOS, 7 Languages)</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>Built-in 7-language auto-detection (EN/ZH/JA/ES/FR/DE/RU), sub-1 MB instant launch, zero external DLLs (Trial Win: 356.5 KB)</td></tr>
+              <tr><td>Pure Stream Core Throughput</td><td class="center mono">~208 MiB/s</td><td>Single-core pure software execution without hardware-specific crypto instructions</td></tr>
+              <tr><td>100 MiB Folder Container Encryption (20 files &times; 5 MiB)</td><td class="center mono">1.284 s (77.9 MiB/s)</td><td>Zero plaintext temp files written to SSD; live streaming + full-file seal</td></tr>
+              <tr><td>100 MiB Folder Container Decryption (Two-Pass Verify)</td><td class="center mono">1.982 s (50.5 MiB/s)</td><td>Pass 1 verifies entire seal before creating any output directory tree</td></tr>
+              <tr><td>100 MiB Single-File E2E Encryption (KDF + Seal + 3-Pass Shred)</td><td class="center mono">2.041 s (49.0 MiB/s)</td><td>Includes 3-pass secure overwrite shredding of original plaintext file</td></tr>
+              <tr><td>100 MiB Single-File E2E Decryption (Two-Pass Anti-TOCTOU)</td><td class="center mono">2.012 s (49.7 MiB/s)</td><td>Includes full two-pass re-verification to block race-condition swaps</td></tr>
+              <tr><td>1 GiB Large-File End-to-End Processing</td><td class="center mono">21.79 s (~47 MiB/s)</td><td>Staged progress (Analyze &rarr; Encrypt &rarr; Cleanup) + resumable support for huge media/genomic archives</td></tr>
+              <tr><td>Peak Memory (RSS) From 1 MiB to 1 GiB</td><td class="center mono">~33.3 MiB (Constant)</td><td>Flat constant memory footprint (KDF peak)—never runs out of RAM on huge files</td></tr>
+              <tr><td>Per-File Ciphertext Framing Overhead</td><td class="center mono">Fixed Minimal (&lt; 150 Bytes)</td><td>Fixed authentication header &amp; seal regardless of whether file is 1 KB or 10 GB</td></tr>
+              <tr><td>32 MiB Dual-Phase Anti-TMTO KDF Latency</td><td class="center mono">~146.3 ms (Apple Silicon)</td><td>2.3&times; higher offline cracking barrier than legacy 16 MiB KDF while staying smooth</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3 style="margin-bottom: 14px;">實測 2｜密碼學統計、雪崩效應與側通道驗證</h3>
+        <h3 style="margin-bottom: 14px;">Benchmark 2 | Statistical Randomness, Avalanche &amp; Side-Channel Checks</h3>
         <div class="table-wrap" style="margin-bottom: 36px;">
           <table>
             <thead>
-              <tr><th>驗證項目</th><th>實測結果</th><th class="center">判定</th></tr>
+              <tr><th>Verification Test</th><th>Measured Result</th><th class="center">Verdict</th></tr>
             </thead>
             <tbody>
-              <tr><td>恆定時間密鑰排程（2,000 次平滑數 vs. 半質數計時比）</td><td class="mono">1.000× – 1.046×（理論完美值 1.00×）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
-              <tr><td>極端退化輸入壓測（全 0 / 全 1 帳密加密全 0 / 全 1 檔）</td><td>Shannon 熵 <span class="mono">7.9998+ bits/byte</span>（白噪音等級）、Chi-Square 均勻分布通過、0 內部參數外洩</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
-              <tr><td>雪崩效應與域分離距離（單一參數翻轉）</td><td>Hamming 距離 <span class="mono">126 – 139 / 256 bits</span>（理想值 128 bits）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
-              <tr><td>相關 IV 非重疊測試（<code>iv + delta</code> vs. <code>counter = delta</code>）</td><td><span class="mono">100 / 100 組</span> 密鑰流完全獨立無重疊</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
-              <tr><td>雜湊輸出位元活性驗證</td><td><span class="mono">256 / 256 bits</span> 全數活躍，零死位元、上下文用畢立即清零</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Constant-Time Key Schedule (2,000 smooth vs. semiprime runs)</td><td class="mono">1.000&times; – 1.046&times; (ideal: 1.00&times;)</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Extreme Degenerate Input Stress (All-0 / All-1 inputs)</td><td>Shannon entropy <span class="mono">7.9998+ bits/byte</span> (white-noise grade), Chi-Square pass, 0 leakage</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Avalanche Effect &amp; Domain Distance (single parameter flip)</td><td>Hamming distance <span class="mono">126 – 139 / 256 bits</span> (ideal: 128 bits)</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Related-IV Non-Overlap Test (<code>iv + delta</code> vs. <code>counter = delta</code>)</td><td><span class="mono">100 / 100 pairs</span> completely independent keystreams</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Hash Output Bit Activity</td><td><span class="mono">256 / 256 bits</span> active, zero dead bits, immediate context wipe</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3 style="margin-bottom: 14px;">實測 3｜記憶體安全、內部安全測試與原生防竄改</h3>
+        <h3 style="margin-bottom: 14px;">Benchmark 3 | Memory Safety, Internal Security Testing &amp; Native Anti-Tamper</h3>
         <div class="table-wrap" style="margin-bottom: 32px;">
           <table>
             <thead>
-              <tr><th>驗證套件</th><th>涵蓋驗證與測試項目</th><th class="center">實測結果</th></tr>
+              <tr><th>Test Suite</th><th>Scope of Verification</th><th class="center">Result</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td>Clang ASan + UBSan 數學與冷啟動回歸</td>
-                <td>恆定時間、KDF 雪崩、NULL vs. 零向量域分離、0B 邊界、冷啟動初始化順序與全記憶體清零</td>
-                <td class="center"><span class="pill-pass">全項 PASS（0 錯誤）</span></td>
+                <td>Clang ASan + UBSan Math &amp; Cold-Start Regression</td>
+                <td>Constant-time paths, KDF avalanche, NULL vs. zero-vector separation, 0-byte boundary, cold-start init order, full memory zeroization</td>
+                <td class="center"><span class="pill-pass">ALL PASS (0 errors)</span></td>
               </tr>
               <tr>
-                <td>內部安全測試與模糊測試（Fuzzing）</td>
-                <td>恆定時間代數非線性層與側通道檢定、32 MiB 雙階段 KDF 強度驗證、檔頭認證區位元翻轉、數萬次異常格式與斷點續傳變異測試（完整測試報告供企業簽署 NDA 後審閱）</td>
-                <td class="center"><span class="pill-pass">核心實作 PASS</span></td>
+                <td>Internal Security Testing &amp; Fuzzing</td>
+                <td>Constant-time modular layer &amp; timing verification, 32 MiB dual-phase KDF checks, header auth bit-flip tests, tens of thousands of malformed/resume fuzz cases (full report available to enterprises under NDA)</td>
+                <td class="center"><span class="pill-pass">CORE PASS</span></td>
               </tr>
               <tr>
-                <td>資料夾容器與試用版功能驗證</td>
-                <td>多層中文子目錄、自動略過隱藏檔與風險檔、加／解密後保留或確認刪除原項、同名解密自動另存 <code>(1)</code> 零覆蓋、500 MB 上限、10 次額度與 30 天到期切換僅限解密（Linux 實機容器實測）</td>
-                <td class="center"><span class="pill-pass">功能與記憶體 PASS</span></td>
+                <td>Folder Container &amp; Trial Functionality Suite</td>
+                <td>Nested Unicode folders, skipping hidden/risk files, preserve-or-confirm delete, automatic <code>(1)</code> non-overwrite on duplicate restore, 500 MB limit, 10-run &amp; 30-day switch to decrypt-only (verified in Linux container)</td>
+                <td class="center"><span class="pill-pass">PASS</span></td>
               </tr>
               <tr>
-                <td>三平台純原生 1-bit 竄改實戰</td>
-                <td>針對正式打包之 Windows / macOS / Linux 原生執行檔進行 1-bit 位元竄改測試</td>
-                <td class="center"><span class="pill-pass">啟動立即攔截鎖死</span></td>
+                <td>3-Platform Pure-Native 1-Bit Tamper Test</td>
+                <td>Intentional 1-bit binary modification on packaged Windows / macOS / Linux executables</td>
+                <td class="center"><span class="pill-pass">Instant Startup Lockout</span></td>
               </tr>
               <tr>
-                <td>跨平台二進位與純度健檢</td>
-                <td>全 C / Objective-C 零警告；零 Electron／Chromium／BoringSSL／OpenSSL／AES／SHA／Argon2；macOS Universal、Windows x64（零外部 DLL）、Linux x64（GTK3＋TUI）、Android（純 SAF、零危險權限）</td>
+                <td>Cross-Platform Binary Purity Audit</td>
+                <td>Zero compiler warnings; zero Electron / Chromium / BoringSSL / OpenSSL / AES / SHA / Argon2; macOS Universal, Windows x64 (zero external DLLs), Linux x64 (GTK3 + TUI), Android (pure SAF, zero dangerous permissions)</td>
                 <td class="center"><span class="pill-pass">ALL PASS</span></td>
               </tr>
             </tbody>
@@ -291,13 +288,13 @@
         </div>
 
         <div class="card">
-          <h3>想看更完整的書面技術文件？</h3>
-          <p>前三份公開摘要與操作手冊將隨正式發布同步開放下載；第四份內部安全測試完整報告涉及核心細節保護，企業客戶簽署 NDA 後即可完整審閱：</p>
+          <h3>Need the Full Technical Documentation?</h3>
+          <p>The first three public summaries and user guides will be released alongside official downloads; the full Internal Security Testing Report is available to enterprise teams under NDA:</p>
           <div class="grid-2" style="margin-top: 14px;">
-            <button class="btn btn-outline" onclick="showToast('《CB Tec 與傳統對稱加密架構差異分析報告（公開摘要版）》整理中，歡迎透過聯絡我們預約')">📄 CB Tec 與傳統對稱加密架構差異分析報告（公開摘要）</button>
-            <button class="btn btn-outline" onclick="showToast('《CB Tec 與後量子格密碼互補定位分析報告（公開摘要版）》整理中，歡迎透過聯絡我們預約')">📄 CB Tec 與後量子格密碼（FIPS 203/204/205）互補分析</button>
-            <a href="guide.html" class="btn btn-outline">📖 JBA256G3 v1.0 / Trial v1.0 圖文使用教學手冊 →</a>
-            <a href="contact.html?topic=enterprise" class="btn btn-primary">🔐 JBA256G3 v1.0 內部安全測試完整報告（企業 NDA 審閱）→</a>
+            <button class="btn btn-outline" onclick="showToast('Public summary is being finalized—reach out via Contact Us for early access')">Architectural Comparison: CB Tec vs. Legacy Symmetric Ciphers (Summary)</button>
+            <button class="btn btn-outline" onclick="showToast('Public summary is being finalized—reach out via Contact Us for early access')">Complementary Positioning: CB Tec &amp; Post-Quantum Lattices (Summary)</button>
+            <a href="guide.html" class="btn btn-outline">JBA256G3 v1.0 / Trial v1.0 Illustrated User Guide &rarr;</a>
+            <a href="contact.html?topic=enterprise" class="btn btn-primary">Request Full Internal Security Testing Report (Enterprise NDA) &rarr;</a>
           </div>
         </div>
       </div>
@@ -307,10 +304,10 @@
     <div class="container footer-inner">
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
-        <a href="guide.html">使用教學</a>
-        <a href="index.html">首頁</a>
-        <a href="faq.html">常見問答</a>
-        <a href="contact.html">聯絡我們</a>
+        <a href="guide.html">User Guide</a>
+        <a href="index.html">Home</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>

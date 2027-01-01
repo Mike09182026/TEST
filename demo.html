@@ -1,157 +1,152 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>互動試玩｜CB Tec &amp; JBA256G3</title>
-  <meta name="description" content="這頁純粹在你的瀏覽器裡模擬操作流程（不會上傳任何資料），讓你先體會數位憑證鎖檔、防竄改攔截、同名零覆蓋跟大檔記憶體的差別。">
+  <title>Interactive Demo | CB Tec &amp; JBA256G3</title>
+  <meta name="description" content="Everything on this page is simulated locally in your browser (nothing is uploaded). Explore digital-credential sealing, 1-bit tamper blocking, zero-overwrite…">
   <link rel="canonical" href="https://www.cerbertec.com/demo">
-  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/demo">
-  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/demo">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/demo">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/zh/demo">
   <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/demo">
   <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/demo">
   <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/demo">
   <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/demo">
   <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/demo">
-  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/demo">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/demo">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CB Tec | CerberTec">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="互動試玩｜CB Tec &amp; JBA256G3">
-  <meta property="og:description" content="這頁純粹在你的瀏覽器裡模擬操作流程（不會上傳任何資料），讓你先體會數位憑證鎖檔、防竄改攔截、同名零覆蓋跟大檔記憶體的差別。">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Interactive Demo | CB Tec &amp; JBA256G3">
+  <meta property="og:description" content="Everything on this page is simulated locally in your browser (nothing is uploaded). Explore digital-credential sealing, 1-bit tamper blocking, zero-overwrite…">
   <meta property="og:url" content="https://www.cerbertec.com/demo">
-  <meta property="og:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 純離線 256-bit 檔案加密防護">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Sovereign Offline 256-bit File Shield">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="互動試玩｜CB Tec &amp; JBA256G3">
-  <meta name="twitter:description" content="這頁純粹在你的瀏覽器裡模擬操作流程（不會上傳任何資料），讓你先體會數位憑證鎖檔、防竄改攔截、同名零覆蓋跟大檔記憶體的差別。">
-  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta name="twitter:title" content="Interactive Demo | CB Tec &amp; JBA256G3">
+  <meta name="twitter:description" content="Everything on this page is simulated locally in your browser (nothing is uploaded). Explore digital-credential sealing, 1-bit tamper blocking, zero-overwrite…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-en.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="demo" data-static-lang="zh">
+<body data-page="demo" data-static-lang="en">
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
       </a>
       <nav class="nav-links">
-        <a href="index.html">首頁</a>
+        <a href="index.html">Home</a>
         <a href="g3.html">JBA256G3</a>
         <a href="avalon.html">Avalon ColdKey</a>
-        <a href="technology.html">技術與實測</a>
-        <a href="demo.html" class="active">互動試玩</a>
-        <a href="download.html">下載驗真</a>
+        <a href="technology.html">Tech &amp; Tests</a>
+        <a href="demo.html" class="active">Try Demo</a>
+        <a href="download.html">Download</a>
         <a href="api.html">API</a>
-        <a href="advisories.html">安全通報</a>
-        <a href="roadmap.html">開發進度</a>
-        <a href="enterprise.html">企業合作</a>
-        <a href="faq.html">常見問答</a>
-        <a href="contact.html">聯絡我們</a>
-        <a href="donate.html">研發贊助</a>
+        <a href="advisories.html">Advisories</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html">Support R&amp;D</a>
       </nav>
       <div class="nav-actions">
-        <select id="lang-select" class="lang-select" aria-label="選擇語言">
-          <option value="zh" selected>🌐 繁體中文</option>
-          <option value="en">🌐 English</option>
+        <select id="lang-select" class="lang-select" aria-label="Select language">
+          <option value="en" selected>🌐 English</option>
+          <option value="zh">🌐 繁體中文</option>
           <option value="ja">🌐 日本語</option>
           <option value="es">🌐 Español</option>
           <option value="fr">🌐 Français</option>
           <option value="de">🌐 Deutsch</option>
           <option value="ru">🌐 Русский</option>
         </select>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm">Free Trial</a>
       </div>
     </div>
   </header>
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">不用下載，先點點看</span>
-        <h1>花 30 秒<span>自己點點看</span>，馬上懂 JBA256G3 在幹嘛</h1>
-        <p class="lead">這頁純粹在你的瀏覽器裡模擬操作流程（不會上傳任何資料），讓你先體會數位憑證鎖檔、防竄改攔截、同名零覆蓋跟大檔記憶體的差別。</p>
+        <span class="badge">NO DOWNLOAD REQUIRED &middot; RUNS 100% IN YOUR BROWSER</span>
+        <h1>Spend 30 Seconds <span>Trying It Live</span></h1>
+        <p class="lead">Everything on this page is simulated locally in your browser (nothing is uploaded). Explore digital-credential sealing, 1-bit tamper blocking, zero-overwrite restore, and constant memory scaling.</p>
       </div>
     </div>
 
     <section class="section" style="padding-top: 0;">
       <div class="container" style="display: flex; flex-direction: column; gap: 36px;">
-
-        <!-- 1. 加密 x 竄改防禦模擬器 -->
         <div class="card card-accent demo-box">
-          <span class="card-num">試玩 01 ｜ 打包加密 ＆ 抓竄改</span>
-          <h3>點一下看看檔案怎麼被鎖起來、被偷改又會怎樣</h3>
+          <span class="card-num">DEMO 01 | SEALING, TAMPER DETECTION &amp; SAFE RESTORE</span>
+          <h3>Click to See How Files Lock, Catch Tampering &amp; Avoid Overwrites</h3>
           <div class="grid-2">
             <div style="display:flex; flex-direction:column; gap:14px;">
               <div>
-                <strong style="font-size:13px;">1. 先選一個假想檔案或資料夾：</strong>
+                <strong style="font-size:13px;">1. Pick a sample target:</strong>
                 <div class="pill-group" id="target-group" style="margin-top:6px;">
-                  <button class="pill-opt active" onclick="setTarget(this, '機密合約.pdf')">📄 機密合約.pdf</button>
-                  <button class="pill-opt" onclick="setTarget(this, '專案資料夾/')">📁 專案資料夾/</button>
+                  <button class="pill-opt active" onclick="setTarget(this, 'Confidential_Contract.pdf')">Confidential_Contract.pdf</button>
+                  <button class="pill-opt" onclick="setTarget(this, 'Project_Folder/')">Project_Folder/</button>
                 </div>
               </div>
               <div>
-                <strong style="font-size:13px;">2. 挑一種你要搭配的保護方式：</strong>
+                <strong style="font-size:13px;">2. Choose your protection mode:</strong>
                 <div class="pill-group" id="mode-group" style="margin-top:6px;">
-                  <button class="pill-opt active" onclick="setMode(this, '自訂數位憑證（照片／影音／文件）')">🖼️ 拿照片／影片當數位憑證</button>
-                  <button class="pill-opt" onclick="setMode(this, '一鍵鎖定本機')">💻 只准這台電腦解密</button>
-                  <button class="pill-opt" onclick="setMode(this, '專屬獨立金鑰')">🔑 設定專屬獨立金鑰</button>
+                  <button class="pill-opt active" onclick="setMode(this, 'Custom Digital Credential (Photo / Video / File)')">Use a Photo / File Credential</button>
+                  <button class="pill-opt" onclick="setMode(this, 'One-Click Local Device Lock')">Lock to This Computer</button>
+                  <button class="pill-opt" onclick="setMode(this, 'Dedicated File Key')">Set a Dedicated File Key</button>
                 </div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
-                <button class="btn btn-primary btn-sm" onclick="runEncryptSim()">▶ 試著加密看看</button>
-                <button class="btn btn-outline btn-sm" onclick="runTamperSim()">⚠️ 假裝駭客偷改 1 bit</button>
-                <button class="btn btn-outline btn-sm" onclick="runDecryptSim()">🔓 模擬同名解密還原</button>
+                <button class="btn btn-primary btn-sm" onclick="runEncryptSim()">&#9654; Simulate Encrypt</button>
+                <button class="btn btn-outline btn-sm" onclick="runTamperSim()">&#9888;&#xFE0F; Tamper 1 Bit</button>
+                <button class="btn btn-outline btn-sm" onclick="runDecryptSim()">Simulate Duplicate-Name Restore</button>
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:10px;">
-              <div id="sim-status" class="sim-alert">還沒開始，先按左邊的「試著加密看看」</div>
-              <div id="sim-log" class="sim-output">等你的操作...<br>打包特性：固定極低開銷（&lt; 150 Bytes）＋統一無線索封裝外觀＋256-bit 全檔認證封條</div>
+              <div id="sim-status" class="sim-alert">Ready—click "Simulate Encrypt" on the left to start</div>
+              <div id="sim-log" class="sim-output">Waiting for action...<br>Container profile: Fixed minimal overhead (&lt; 150 Bytes) + uniform zero-clue framing + 256-bit full-file seal</div>
             </div>
           </div>
         </div>
 
-        <!-- 2. 檔案大小 x 記憶體對比滑桿 -->
         <div class="card demo-box">
-          <span class="card-num">試玩 02 ｜ 檔案變大，記憶體會不會爆？</span>
-          <h3>拉拉看滑桿，比較大檔加密時的記憶體變化</h3>
-          <p>現在測的檔案大小：<strong id="size-label" style="color:var(--accent);">100 MB</strong></p>
+          <span class="card-num">DEMO 02 | DOES RAM EXPLODE ON HUGE FILES?</span>
+          <h3>Drag the Slider to Compare Memory Usage at Scale</h3>
+          <p>Simulated file size: <strong id="size-label" style="color:var(--accent);">100 MB</strong></p>
           <input type="range" id="size-slider" min="10" max="20480" value="100" step="10" oninput="updateScaleSim(this.value)">
           <div class="grid-2" style="margin-top:8px;">
             <div>
               <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <span><strong>CB Tec / JBA256G3 峰值記憶體</strong>（32 MiB KDF，串流常數）</span>
+                <span><strong>CB Tec / JBA256G3 Peak RAM</strong> (32 MiB KDF, constant streaming)</span>
                 <span class="mono" id="cb-mem">~33.3 MiB</span>
               </div>
               <div class="bar-track"><div class="bar-fill" style="width:10%; background:var(--accent);"></div></div>
-              <p style="margin-top:6px; font-size:12px;">大概需要時間：<strong id="cb-time">約 2.0 秒</strong>（支援斷點續傳）</p>
+              <p style="margin-top:6px; font-size:12px;">Estimated time: <strong id="cb-time">~2.0 sec</strong> (resumable)</p>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <span><strong>傳統沒做串流的工具</strong>（檔案越大吃越兇）</span>
-                <span class="mono" id="trad-mem" style="color:var(--warn);">約 140 MiB</span>
+                <span><strong>Non-Streaming Legacy Tool</strong> (grows with file size)</span>
+                <span class="mono" id="trad-mem" style="color:var(--warn);">~140 MiB</span>
               </div>
               <div class="bar-track"><div class="bar-fill" id="trad-bar" style="width:20%; background:var(--warn);"></div></div>
-              <p style="margin-top:6px; font-size:12px;">閃退當機風險：<strong id="trad-risk">低</strong></p>
+              <p style="margin-top:6px; font-size:12px;">Out-of-memory crash risk: <strong id="trad-risk">Low</strong></p>
             </div>
           </div>
         </div>
 
-        <!-- 3. 20 秒安全防護推薦小測驗 -->
         <div class="card demo-box">
-          <span class="card-num">試玩 03 ｜ 不知道該選哪一個版本或模式？</span>
-          <h3>選一個最像你的情況，直接告訴你怎麼配</h3>
-          <p>點下面其中一個選項：</p>
+          <span class="card-num">DEMO 03 | WHICH SETUP FITS YOU BEST?</span>
+          <h3>Pick the Scenario Closest to Yours</h3>
+          <p>Click one of the options below:</p>
           <div class="pill-group">
-            <button class="pill-opt" onclick="showRec('personal')">👤 我想把私人照片、合約或整個專案資料夾離線鎖好</button>
-            <button class="pill-opt" onclick="showRec('laptop')">💻 筆電常常帶出門，怕弄丟被人拆硬碟看資料</button>
-            <button class="pill-opt" onclick="showRec('web3')">🪙 我要離線冷備份 Web3 錢包助記詞或私鑰</button>
-            <button class="pill-opt" onclick="showRec('b2b')">🏢 我們公司要做系統整合、專屬加密或防偽憑證</button>
+            <button class="pill-opt" onclick="showRec('personal')">Protect personal photos, contracts, or folders completely offline</button>
+            <button class="pill-opt" onclick="showRec('laptop')">Travel often with a laptop and worry about drive theft</button>
+            <button class="pill-opt" onclick="showRec('web3')">Create an offline cold backup for Web3 seed phrases or private keys</button>
+            <button class="pill-opt" onclick="showRec('b2b')">Integrate into company software, protect AI models, or deploy private credentials</button>
           </div>
           <div id="rec-box" class="sim-alert" style="display:none;"></div>
         </div>
-
       </div>
     </section>
   </main>
@@ -159,101 +154,18 @@
     <div class="container footer-inner">
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
-        <a href="guide.html">使用教學</a>
-        <a href="index.html">首頁</a>
-        <a href="faq.html">常見問答</a>
-        <a href="contact.html">聯絡我們</a>
+        <a href="guide.html">User Guide</a>
+        <a href="index.html">Home</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>
   <script src="app.js"></script>
   <script>
-    const DEMO_BASE = {
-      zh: {
-        defaultTarget: '機密合約.pdf',
-        defaultMode: '自訂數位憑證（照片／影音／文件）',
-        encStatus: '✅ 鎖好了！32 MiB 雙階段 KDF 完成，檔名與結構全部藏起來了',
-        encOrigFolder: '預設完整保留原本的專案資料夾（驗證後再由你確認是否刪除）',
-        encOrigFile: '單檔驗證封裝完好後安全粉碎原檔',
-        encLogTarget: '鎖住目標',
-        encLogMode: '保護方式',
-        encLogModeNote: '（檔頭完全不留保護策略線索）',
-        encLogContainer: '產出容器：vault_archive.jbs（固定極低開銷 &lt; 150 Bytes）',
-        encLogOrig: '原檔保護',
-        tamperStatus: '🛡️ 抓到了！檔案被偷改 1 bit，直接攔截停擺！',
-        tamperLog: 'Pass 1 雙通道驗封條未通過（256-bit 全檔認證不符）<br>處理結果：立刻中止解密，<strong>0 字節明文寫入硬碟</strong>，絕不吐出半毀或遭調包的壞檔。',
-        decStatus: '✅ 雙擊 .JBS 驗真通過！偵測到同目錄已有同名項目，已自動安全另存',
-        decOutFolder: '專案資料夾 (1)/',
-        decOutFile: '機密合約 (1).pdf',
-        decLogVerify: '驗證流程：Pass 1 全檔封條確認無誤 → 還原寫入',
-        decLogGuard: '防覆蓋機制：自動改存為',
-        decLogGuardTail: '，絕不覆蓋既有檔案',
-        decLogBackup: '原備份檔：預設保留原 .JBS 檔，還原完成後可自行確認是否刪除。',
-        secFmt: '約 {s} 秒',
-        gibFmt: '約 {v} GiB',
-        mibFmt: '約 {v} MiB',
-        riskHigh: '很高（很容易吃爆 RAM 閃退）',
-        riskMed: '偏高',
-        riskLow: '低',
-        rec: {
-          personal: '建議直接下載：<strong>JBA256G3 Trial v1.0 ＋「自訂數位憑證」</strong>。不到 1 MB 秒開，隨手挑一張自己的照片或家庭影片當 256-bit 數位憑證，不用上傳雲端，解密永久免費。',
-          laptop: '建議直接用：<strong>JBA256G3 ＋「一鍵鎖定本機」</strong>。像 iPhone 一樣只認這台電腦，換電腦即無法解密；記得更換筆電硬體前先解密解除綁定喔！',
-          web3: '推薦關注我們的獨立產品：<strong>Avalon ColdKey</strong>（Web3 冷錢包助記詞與私鑰離線備份，支援加密後安全交接轉移）。',
-          b2b: '建議直接到企業合作頁洽談：<strong>JBA256G3 v1.0 原生 SDK（&lt; 135 KB）</strong>。可簽署 NDA 審閱完整內部安全測試報告，並打造企業專有加密與防偽數位憑證。'
-        }
-      },
-      en: {
-        defaultTarget: 'Confidential_Contract.pdf',
-        defaultMode: 'Custom Digital Credential (Photo / Video / File)',
-        encStatus: 'Sealed! 32 MiB dual-phase KDF complete—all filenames & structure hidden',
-        encOrigFolder: 'Original project folder kept intact by default (optional confirmed cleanup after verify)',
-        encOrigFile: 'Single file securely shreds original plaintext only after verification passes',
-        encLogTarget: 'Target',
-        encLogMode: 'Protection',
-        encLogModeNote: ' (zero strategy clues in header)',
-        encLogContainer: 'Container: vault_archive.jbs (fixed overhead &lt; 150 Bytes)',
-        encLogOrig: 'Original handling',
-        tamperStatus: 'Blocked! 1-bit tampering detected—decryption halted immediately!',
-        tamperLog: 'Pass 1 two-pass seal verification failed (256-bit full-file seal mismatch)<br>Action: Aborted immediately with <strong>0 bytes of plaintext written to disk</strong>.',
-        decStatus: 'Double-click .JBS verified! Existing name detected—auto-saved safely without overwriting',
-        decOutFolder: 'Project_Folder (1)/',
-        decOutFile: 'Confidential_Contract (1).pdf',
-        decLogVerify: 'Verification: Pass 1 full-file seal verified &rarr; restoring safely',
-        decLogGuard: 'Zero-overwrite guard: Automatically saved as',
-        decLogGuardTail: '',
-        decLogBackup: 'Backup archive: Original .JBS preserved by default with optional confirmed cleanup.',
-        secFmt: '~{s} sec',
-        gibFmt: '~{v} GiB',
-        mibFmt: '~{v} MiB',
-        riskHigh: 'Very High (likely OOM crash)',
-        riskMed: 'Elevated',
-        riskLow: 'Low',
-        rec: {
-          personal: 'Recommended: <strong>JBA256G3 Trial v1.0 + Custom Digital Credential</strong>. Sub-1 MB instant launch—use any personal photo or video clip as a 256-bit credential, 100% offline with permanent free decryption.',
-          laptop: 'Recommended: <strong>JBA256G3 + One-Click Local Device Lock</strong>. Ties files strictly to that laptop so stolen drives cannot be decrypted elsewhere (remember to decrypt before replacing hardware).',
-          web3: 'Recommended: <strong>Avalon ColdKey</strong>—standalone air-gapped seed phrase &amp; private key vault built for cold backup and trusted recipient handover.',
-          b2b: 'Recommended: <strong>JBA256G3 v1.0 Native SDK (&lt; 135 KB)</strong>. Contact us for an NDA Internal Security Testing Report, private company domain builds, and anti-forgery credentials.'
-        }
-      }
-    };
-
-    function getDemoStrings() {
-      const lang = window.currentLang || 'zh';
-      if (window.LANG_DEMO && window.LANG_DEMO[lang]) return window.LANG_DEMO[lang];
-      return DEMO_BASE[lang] || DEMO_BASE.en;
-    }
-
-    let simTarget = DEMO_BASE.zh.defaultTarget;
-    let simMode = DEMO_BASE.zh.defaultMode;
-
-    window.onLangChanged = function() {
-      const d = getDemoStrings();
-      simTarget = d.defaultTarget;
-      simMode = d.defaultMode;
-      const slider = document.getElementById('size-slider');
-      if (slider) updateScaleSim(slider.value);
-    };
-
+    const D = {"defaultTarget": "Confidential_Contract.pdf", "defaultMode": "Custom Digital Credential (Photo / Video / File)", "encStatus": "Sealed! 32 MiB dual-phase KDF complete—all filenames & structure hidden", "encOrigFolder": "Original project folder kept intact by default (optional confirmed cleanup after verify)", "encOrigFile": "Single file securely shreds original plaintext only after verification passes", "encLogTarget": "Target", "encLogMode": "Protection", "encLogModeNote": " (zero strategy clues in header)", "encLogContainer": "Container: vault_archive.jbs (fixed overhead &lt; 150 Bytes)", "encLogOrig": "Original handling", "tamperStatus": "Blocked! 1-bit tampering detected—decryption halted immediately!", "tamperLog": "Pass 1 two-pass seal verification failed (256-bit full-file seal mismatch)<br>Action: Aborted immediately with <strong>0 bytes of plaintext written to disk<\/strong>.", "decStatus": "Double-click .JBS verified! Existing name detected—auto-saved safely without overwriting", "decOutFolder": "Project_Folder (1)/", "decOutFile": "Confidential_Contract (1).pdf", "decLogVerify": "Verification: Pass 1 full-file seal verified &rarr; restoring safely", "decLogGuard": "Zero-overwrite guard: Automatically saved as", "decLogGuardTail": "", "decLogBackup": "Backup archive: Original .JBS preserved by default with optional confirmed cleanup.", "secFmt": "~{s} sec", "gibFmt": "~{v} GiB", "mibFmt": "~{v} MiB", "riskHigh": "Very High (likely OOM crash)", "riskMed": "Elevated", "riskLow": "Low", "rec": {"personal": "Recommended: <strong>JBA256G3 Trial v1.0 + Custom Digital Credential<\/strong>. Sub-1 MB instant launch—use any personal photo or video clip as a 256-bit credential, 100% offline with permanent free decryption.", "laptop": "Recommended: <strong>JBA256G3 + One-Click Local Device Lock<\/strong>. Ties files strictly to that laptop so stolen drives cannot be decrypted elsewhere (remember to decrypt before replacing hardware).", "web3": "Recommended: <strong>Avalon ColdKey<\/strong>—standalone air-gapped seed phrase &amp; private key vault built for cold backup and trusted recipient handover.", "b2b": "Recommended: <strong>JBA256G3 v1.0 Native SDK (&lt; 135 KB)<\/strong>. Contact us for an NDA Internal Security Testing Report, private company domain builds, and anti-forgery credentials."}};
+    let simTarget = D.defaultTarget;
+    let simMode = D.defaultMode;
     function setTarget(btn, val) {
       simTarget = val;
       btn.parentElement.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('active'));
@@ -265,52 +177,51 @@
       btn.classList.add('active');
     }
     function runEncryptSim() {
-      const d = getDemoStrings();
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert';
-      st.textContent = d.encStatus;
-      const origNote = simTarget.endsWith('/') ? d.encOrigFolder : d.encOrigFile;
+      st.textContent = D.encStatus;
+      const origNote = simTarget.endsWith('/') ? D.encOrigFolder : D.encOrigFile;
       document.getElementById('sim-log').innerHTML =
-        `${d.encLogTarget}: ${simTarget}<br>${d.encLogMode}: ${simMode}${d.encLogModeNote}<br>${d.encLogContainer}<br>${d.encLogOrig}: ${origNote}`;
+        `${D.encLogTarget}: ${simTarget}<br>${D.encLogMode}: ${simMode}${D.encLogModeNote}<br>${D.encLogContainer}<br>${D.encLogOrig}: ${origNote}`;
     }
     function runTamperSim() {
-      const d = getDemoStrings();
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert danger';
-      st.textContent = d.tamperStatus;
-      document.getElementById('sim-log').innerHTML = d.tamperLog;
+      st.textContent = D.tamperStatus;
+      document.getElementById('sim-log').innerHTML = D.tamperLog;
     }
     function runDecryptSim() {
-      const d = getDemoStrings();
       const st = document.getElementById('sim-status');
       st.className = 'sim-alert';
-      st.textContent = d.decStatus;
-      const outName = simTarget.endsWith('/') ? d.decOutFolder : d.decOutFile;
+      st.textContent = D.decStatus;
+      const outName = simTarget.endsWith('/') ? D.decOutFolder : D.decOutFile;
       document.getElementById('sim-log').innerHTML =
-        `${d.decLogVerify}<br>${d.decLogGuard} <strong>${outName}</strong>${d.decLogGuardTail}<br>${d.decLogBackup}`;
+        `${D.decLogVerify}<br>${D.decLogGuard} <strong>${outName}</strong>${D.decLogGuardTail}<br>${D.decLogBackup}`;
     }
     function updateScaleSim(mb) {
-      const d = getDemoStrings();
       mb = Number(mb);
       const label = mb >= 1024 ? (mb / 1024).toFixed(1) + ' GB' : mb + ' MB';
       document.getElementById('size-label').textContent = label;
       const secs = Math.max(0.2, mb / 48).toFixed(1);
-      document.getElementById('cb-time').textContent = d.secFmt.replace('{s}', secs);
+      document.getElementById('cb-time').textContent = D.secFmt.replace('{s}', secs);
       const tradMb = Math.round(mb * 1.4);
       document.getElementById('trad-mem').textContent = tradMb >= 1024
-        ? d.gibFmt.replace('{v}', (tradMb / 1024).toFixed(1))
-        : d.mibFmt.replace('{v}', String(tradMb));
+        ? D.gibFmt.replace('{v}', (tradMb / 1024).toFixed(1))
+        : D.mibFmt.replace('{v}', String(tradMb));
       const pct = Math.min(100, Math.max(10, (mb / 4096) * 100));
       document.getElementById('trad-bar').style.width = pct + '%';
-      document.getElementById('trad-risk').textContent = mb > 2048 ? d.riskHigh : (mb > 500 ? d.riskMed : d.riskLow);
+      document.getElementById('trad-risk').textContent = mb > 2048 ? D.riskHigh : (mb > 500 ? D.riskMed : D.riskLow);
     }
     function showRec(type) {
-      const d = getDemoStrings();
       const box = document.getElementById('rec-box');
       box.style.display = 'block';
       box.className = 'sim-alert';
-      box.innerHTML = (d.rec && d.rec[type]) || DEMO_BASE.en.rec[type] || '';
+      box.innerHTML = (D.rec && D.rec[type]) || '';
     }
+    document.addEventListener('DOMContentLoaded', () => {
+      const slider = document.getElementById('size-slider');
+      if (slider) updateScaleSim(slider.value);
+    });
   </script>
 </body>
 </html>

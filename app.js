@@ -1,8 +1,8 @@
-const SUPPORTED_LANGS = ['zh', 'en', 'ja', 'es', 'fr', 'de', 'ru'];
+const SUPPORTED_LANGS = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'ru'];
 
 const HTML_LANG = {
-  zh: 'zh-TW',
   en: 'en',
+  zh: 'zh-TW',
   ja: 'ja',
   es: 'es',
   fr: 'fr',
@@ -11,15 +11,6 @@ const HTML_LANG = {
 };
 
 const UI_STRINGS = {
-  zh: {
-    copied: '已複製到剪貼簿',
-    manualCopy: '請手動複製：',
-    freeTrial: '免費試用',
-    menuLabel: '開啟選單',
-    donateTitle: '支持我們繼續研發',
-    tickerLabel: '安全通報',
-    langLabel: '選擇語言'
-  },
   en: {
     copied: 'Copied to clipboard',
     manualCopy: 'Please copy manually: ',
@@ -28,6 +19,15 @@ const UI_STRINGS = {
     donateTitle: 'Support R&D',
     tickerLabel: 'ADVISORIES',
     langLabel: 'Select language'
+  },
+  zh: {
+    copied: '已複製到剪貼簿',
+    manualCopy: '請手動複製：',
+    freeTrial: '免費試用',
+    menuLabel: '開啟選單',
+    donateTitle: '支持我們繼續研發',
+    tickerLabel: '安全通報',
+    langLabel: '選擇語言'
   },
   ja: {
     copied: 'クリップボードにコピーしました',
@@ -77,17 +77,17 @@ const UI_STRINGS = {
 };
 
 const TICKER_ITEMS = {
-  zh: `
-    <a href="advisories.html" class="ticker-item"><strong>[2026-12-30 NIST]</strong> 即日起淘汰 P-256／Ed25519 曲線（2027 年底禁用），RSA 亦提前至 2028 年底退場</a>
-    <a href="advisories.html" class="ticker-item"><strong>[2026-12-15 CISA]</strong> 警告駭客正大量利用 AI 自動化代理框架（AOFs），幾分鐘內即可突破邊界並竊取檔案</a>
-    <a href="advisories.html" class="ticker-item"><strong>[2026-11-09 CISA KEV]</strong> OpenSSH 驗證繞過漏洞（SSHole）遭在野利用，年底多款開源與邊界元件連爆高危漏洞</a>
-    <a href="advisories.html" class="ticker-item"><strong>[2026-10-20 CISA]</strong> SafePay 勒索集團已波及全球逾 600 個組織，入侵後刻意清除陰影複製與 NAS 備份</a>
-  `,
   en: `
     <a href="advisories.html" class="ticker-item"><strong>[2026-12-30 NIST]</strong> P-256 &amp; Ed25519 deprecated now (disallowed after 2027); RSA deprecation accelerated to end of 2028</a>
     <a href="advisories.html" class="ticker-item"><strong>[2026-12-15 CISA]</strong> Urgent alert on AI-driven Agentic Offensive Frameworks compressing intrusions &amp; file theft into minutes</a>
     <a href="advisories.html" class="ticker-item"><strong>[2026-11-09 CISA KEV]</strong> OpenSSH auth-bypass ("SSHole") actively exploited amid a late-2026 surge in edge &amp; open-source CVEs</a>
     <a href="advisories.html" class="ticker-item"><strong>[2026-10-20 CISA]</strong> SafePay ransomware hits 600+ organizations—actively halting shadow copies &amp; resetting NAS backups</a>
+  `,
+  zh: `
+    <a href="advisories.html" class="ticker-item"><strong>[2026-12-30 NIST]</strong> 即日起淘汰 P-256／Ed25519 曲線（2027 年底禁用），RSA 亦提前至 2028 年底退場</a>
+    <a href="advisories.html" class="ticker-item"><strong>[2026-12-15 CISA]</strong> 警告駭客正大量利用 AI 自動化代理框架（AOFs），幾分鐘內即可突破邊界並竊取檔案</a>
+    <a href="advisories.html" class="ticker-item"><strong>[2026-11-09 CISA KEV]</strong> OpenSSH 驗證繞過漏洞（SSHole）遭在野利用，年底多款開源與邊界元件連爆高危漏洞</a>
+    <a href="advisories.html" class="ticker-item"><strong>[2026-10-20 CISA]</strong> SafePay 勒索集團已波及全球逾 600 個組織，入侵後刻意清除陰影複製與 NAS 備份</a>
   `,
   ja: `
     <a href="advisories.html" class="ticker-item"><strong>[2026-12-30 NIST]</strong> P-256／Ed25519 を即時非推奨化（2027年末で使用禁止）、RSA も 2028年末へ前倒し</a>
@@ -167,28 +167,14 @@ function fallbackCopy(text, successMsg) {
   document.body.removeChild(ta);
 }
 
-function detectBrowserLang() {
-  const langs = (navigator.languages && navigator.languages.length)
-    ? navigator.languages
-    : [navigator.language || navigator.userLanguage || 'en'];
-  const primary = String(langs[0] || 'en').toLowerCase();
-  const base = primary.split(/[-_]/)[0];
-  return SUPPORTED_LANGS.includes(base) ? base : 'en';
-}
-
-function isCrawlerBot() {
-  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
-  return /bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|twitterbot|line|discordbot|linkedinbot|slackbot|whatsapp|telegrambot/i.test(ua);
-}
-
 function detectStaticLang() {
   const attr = document.body && document.body.getAttribute('data-static-lang');
   if (attr && SUPPORTED_LANGS.includes(attr)) return attr;
   const parts = (window.location.pathname || '').split('/').filter(Boolean);
   for (let i = parts.length - 1; i >= 0; i--) {
-    if (SUPPORTED_LANGS.includes(parts[i]) && parts[i] !== 'zh') return parts[i];
+    if (SUPPORTED_LANGS.includes(parts[i]) && parts[i] !== 'en') return parts[i];
   }
-  return 'zh';
+  return 'en';
 }
 
 function detectPageKey() {
@@ -199,7 +185,7 @@ function detectPageKey() {
 }
 
 function buildLocaleUrl(targetLang, currentStaticLang, pageKey) {
-  const prefix = currentStaticLang === 'zh' ? './' : '../';
+  const prefix = currentStaticLang === 'en' ? './' : '../';
   const loc = window.location;
   const isFile = loc.protocol === 'file:';
   const useClean = !isFile && !/\.html$/i.test(loc.pathname || '');
@@ -217,53 +203,29 @@ function buildLocaleUrl(targetLang, currentStaticLang, pageKey) {
   let targetPath;
   if (pageKey === 'index') {
     if (isFile) {
-      targetPath = targetLang === 'zh' ? `${prefix}index.html` : `${prefix}${targetLang}/index.html`;
+      targetPath = targetLang === 'en' ? `${prefix}index.html` : `${prefix}${targetLang}/index.html`;
     } else {
-      targetPath = targetLang === 'zh' ? prefix : `${prefix}${targetLang}/`;
+      targetPath = targetLang === 'en' ? prefix : `${prefix}${targetLang}/`;
     }
   } else {
     const suffix = useClean ? '' : '.html';
-    targetPath = targetLang === 'zh'
+    targetPath = targetLang === 'en'
       ? `${prefix}${pageKey}${suffix}`
       : `${prefix}${targetLang}/${pageKey}${suffix}`;
   }
   return targetPath + queryStr + hash;
 }
 
-function resolveAutoRedirect(staticLang, pageKey) {
-  if (isCrawlerBot()) return null;
-
+function resolveExplicitQueryLang(staticLang, pageKey) {
+  // No automatic OS-language redirect: root (/) always stays English by default.
+  // Only honor an explicit ?lang=... query parameter if manually provided.
   try {
     const params = new URLSearchParams(window.location.search || '');
     const urlLang = (params.get('lang') || '').toLowerCase();
-    if (urlLang === 'auto') {
-      localStorage.removeItem('cbtec_manual_lang');
-      const autoLang = detectBrowserLang();
-      if (autoLang !== staticLang) {
-        return buildLocaleUrl(autoLang, staticLang, pageKey);
-      }
-      return null;
-    }
-    if (SUPPORTED_LANGS.includes(urlLang)) {
-      localStorage.setItem('cbtec_manual_lang', urlLang);
-      if (urlLang !== staticLang) {
-        return buildLocaleUrl(urlLang, staticLang, pageKey);
-      }
-      return null;
-    }
-
-    // Only auto-redirect visitors who land directly on root ZH without a saved preference
-    if (staticLang === 'zh') {
-      const manual = localStorage.getItem('cbtec_manual_lang');
-      if (!manual) {
-        const autoLang = detectBrowserLang();
-        if (autoLang !== 'zh') {
-          return buildLocaleUrl(autoLang, 'zh', pageKey);
-        }
-      }
+    if (SUPPORTED_LANGS.includes(urlLang) && urlLang !== staticLang) {
+      return buildLocaleUrl(urlLang, staticLang, pageKey);
     }
   } catch (e) {}
-
   return null;
 }
 
@@ -288,14 +250,14 @@ document.addEventListener('DOMContentLoaded', () => {
   window.currentLang = staticLang;
   document.documentElement.lang = HTML_LANG[staticLang] || 'en';
 
-  const redirectUrl = resolveAutoRedirect(staticLang, pageKey);
-  if (redirectUrl) {
-    window.location.replace(redirectUrl);
+  const explicitRedirect = resolveExplicitQueryLang(staticLang, pageKey);
+  if (explicitRedirect) {
+    window.location.replace(explicitRedirect);
     return;
   }
 
   const ui = getUI(staticLang);
-  const assetPrefix = staticLang === 'zh' ? '' : '../';
+  const assetPrefix = staticLang === 'en' ? '' : '../';
 
   // Wire top-right 7-language switcher dropdown
   const langSelect = document.getElementById('lang-select');
@@ -305,7 +267,6 @@ document.addEventListener('DOMContentLoaded', () => {
     langSelect.addEventListener('change', () => {
       const target = langSelect.value;
       if (!SUPPORTED_LANGS.includes(target) || target === staticLang) return;
-      try { localStorage.setItem('cbtec_manual_lang', target); } catch (e) {}
       window.location.href = buildLocaleUrl(target, staticLang, pageKey);
     });
   }

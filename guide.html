@@ -1,321 +1,321 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>JBA256G3 圖文使用教學手冊｜CB Tec</title>
-  <meta name="description" content="一步步帶您完成原廠正版驗證、登入、自由縮放介面、單檔與資料夾加密、憑證與綁定本機提醒、以及解密還原與防竄改保護。">
+  <title>JBA256G3 Illustrated User Guide | CB Tec</title>
+  <meta name="description" content="Walk through genuine package verification, sign-in, fluid window scaling, file &amp; folder encryption, digital credentials, local device lock warnings, and…">
   <link rel="canonical" href="https://www.cerbertec.com/guide">
-  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/guide">
-  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/guide">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/guide">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/zh/guide">
   <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/guide">
   <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/guide">
   <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/guide">
   <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/guide">
   <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/guide">
-  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/guide">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/guide">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CB Tec | CerberTec">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="JBA256G3 圖文使用教學手冊｜CB Tec">
-  <meta property="og:description" content="一步步帶您完成原廠正版驗證、登入、自由縮放介面、單檔與資料夾加密、憑證與綁定本機提醒、以及解密還原與防竄改保護。">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="JBA256G3 Illustrated User Guide | CB Tec">
+  <meta property="og:description" content="Walk through genuine package verification, sign-in, fluid window scaling, file &amp; folder encryption, digital credentials, local device lock warnings, and…">
   <meta property="og:url" content="https://www.cerbertec.com/guide">
-  <meta property="og:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 純離線 256-bit 檔案加密防護">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Sovereign Offline 256-bit File Shield">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="JBA256G3 圖文使用教學手冊｜CB Tec">
-  <meta name="twitter:description" content="一步步帶您完成原廠正版驗證、登入、自由縮放介面、單檔與資料夾加密、憑證與綁定本機提醒、以及解密還原與防竄改保護。">
-  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta name="twitter:title" content="JBA256G3 Illustrated User Guide | CB Tec">
+  <meta name="twitter:description" content="Walk through genuine package verification, sign-in, fluid window scaling, file &amp; folder encryption, digital credentials, local device lock warnings, and…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-en.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="guide" data-static-lang="zh">
+<body data-page="guide" data-static-lang="en">
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
       </a>
       <nav class="nav-links">
-        <a href="index.html">首頁</a>
+        <a href="index.html">Home</a>
         <a href="g3.html">JBA256G3</a>
         <a href="avalon.html">Avalon ColdKey</a>
-        <a href="technology.html">技術與實測</a>
-        <a href="demo.html">互動試玩</a>
-        <a href="download.html">下載驗真</a>
+        <a href="technology.html">Tech &amp; Tests</a>
+        <a href="demo.html">Try Demo</a>
+        <a href="download.html">Download</a>
         <a href="api.html">API</a>
-        <a href="advisories.html">安全通報</a>
-        <a href="roadmap.html">開發進度</a>
-        <a href="enterprise.html">企業合作</a>
-        <a href="faq.html">常見問答</a>
-        <a href="contact.html">聯絡我們</a>
-        <a href="donate.html">研發贊助</a>
+        <a href="advisories.html">Advisories</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html">Support R&amp;D</a>
       </nav>
       <div class="nav-actions">
-        <select id="lang-select" class="lang-select" aria-label="選擇語言">
-          <option value="zh" selected>🌐 繁體中文</option>
-          <option value="en">🌐 English</option>
+        <select id="lang-select" class="lang-select" aria-label="Select language">
+          <option value="en" selected>🌐 English</option>
+          <option value="zh">🌐 繁體中文</option>
           <option value="ja">🌐 日本語</option>
           <option value="es">🌐 Español</option>
           <option value="fr">🌐 Français</option>
           <option value="de">🌐 Deutsch</option>
           <option value="ru">🌐 Русский</option>
         </select>
-        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+        <a href="download.html" class="btn btn-primary btn-sm">Free Trial</a>
       </div>
     </div>
   </header>
   <main>
     <div class="page-header">
       <div class="container">
-        <span class="badge">JBA256G3 v1.0 官方圖文操作手冊 ｜ 更新日期：2026-12-31</span>
-        <h1><span>JBA256G3</span> 圖文使用教學手冊</h1>
-        <p class="lead">一步步帶您完成原廠正版驗證、登入、自由縮放介面、單檔與資料夾加密、憑證與綁定本機提醒、以及解密還原與防竄改保護。</p>
+        <span class="badge">JBA256G3 v1.0 OFFICIAL ILLUSTRATED GUIDE | UPDATED 2026-12-31</span>
+        <h1><span>JBA256G3</span> Step-by-Step Illustrated User Guide</h1>
+        <p class="lead">Walk through genuine package verification, sign-in, fluid window scaling, file &amp; folder encryption, digital credentials, local device lock warnings, and tamper-proof decryption restore.</p>
       </div>
     </div>
 
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <div class="guide-layout">
-          <nav class="guide-toc" aria-label="教學目錄">
-            <h3>快速導覽目錄</h3>
-            <a href="#overview">版本總覽與試用規則</a>
-            <a href="#step01">步驟 1｜先驗證原廠正版（Verify）</a>
-            <a href="#step02">步驟 2｜啟動與登入帳號密碼</a>
-            <a href="#step03">步驟 3｜主視窗與自由縮放</a>
-            <a href="#step04">步驟 4｜選取檔案或資料夾</a>
-            <a href="#step05">步驟 5｜設定檔案密碼／憑證檔</a>
-            <a href="#step06">步驟 6｜綁定本機重要警告</a>
-            <a href="#step07">步驟 7｜檢視進度與完成結果</a>
-            <a href="#step08">步驟 8｜資料夾保留或刪除選擇</a>
-            <a href="#step09">步驟 9｜解密還原與驗證保護</a>
-            <a href="#guide-faq">操作常見問題 FAQ</a>
-            <button class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;" onclick="window.print()">🖨️ 列印／另存為 PDF</button>
+          <nav class="guide-toc" aria-label="Guide Table of Contents">
+            <h3>Table of Contents</h3>
+            <a href="#overview">Edition Overview &amp; Trial Rules</a>
+            <a href="#step01">Step 1 | Verify Genuine Package</a>
+            <a href="#step02">Step 2 | Launch &amp; Sign In</a>
+            <a href="#step03">Step 3 | Main Window &amp; Scaling</a>
+            <a href="#step04">Step 4 | Select Files or Folder</a>
+            <a href="#step05">Step 5 | Key, Credential or Lock</a>
+            <a href="#step06">Step 6 | Device Lock Warning</a>
+            <a href="#step07">Step 7 | Progress &amp; Completion</a>
+            <a href="#step08">Step 8 | Keep or Delete Folder</a>
+            <a href="#step09">Step 9 | Decrypt &amp; Tamper Guard</a>
+            <a href="#guide-faq">Troubleshooting FAQ</a>
+            <button class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;" onclick="window.print()">Print / Save as PDF</button>
           </nav>
 
           <div class="guide-main">
             <section id="overview" class="card">
-              <h2>版本快速總覽與試用規則</h2>
-              <p style="margin-bottom: 14px;">JBA256G3 是 100% 純原生單機離線檔案保護工具（免安裝等待、無網路連線、零遙測、零後門）。開始前請先確認您使用的是哪一個版本：</p>
+              <h2>Edition Overview &amp; Trial Rules</h2>
+              <p style="margin-bottom: 14px;">JBA256G3 is a 100% pure-native offline file protection tool (instant portable launch, zero internet access, zero telemetry, zero backdoors). Confirm your edition below before getting started:</p>
               <div class="table-wrap" style="margin-bottom: 16px;">
                 <table>
                   <thead>
                     <tr>
-                      <th>版本</th>
-                      <th>適用對象</th>
-                      <th>加密次數與大小上限</th>
-                      <th>評估期限</th>
-                      <th>解密還原</th>
+                      <th>Edition</th>
+                      <th>Audience</th>
+                      <th>Encryption Quota &amp; Size Cap</th>
+                      <th>Evaluation Window</th>
+                      <th>Decryption Restore</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>JBA256G3 v1.0（正式版）</strong></td>
-                      <td>一般個人／企業日常使用</td>
-                      <td>無限制</td>
-                      <td>永久授權</td>
-                      <td>永久無限次</td>
+                      <td><strong>JBA256G3 v1.0 (Full Edition)</strong></td>
+                      <td>Everyday personal &amp; enterprise use</td>
+                      <td>Unlimited</td>
+                      <td>Perpetual license</td>
+                      <td>Unlimited forever</td>
                     </tr>
                     <tr>
-                      <td><strong>JBA256G3 Trial v1.0（試用版）</strong></td>
-                      <td>功能評估體驗與收件解密</td>
-                      <td>加密上限 <strong>10 次</strong>｜單檔／單資料夾 <strong>500 MB</strong></td>
-                      <td><strong>30 天</strong>評估期</td>
-                      <td><strong>期滿／滿 10 次後仍永久免費無限次</strong></td>
+                      <td><strong>JBA256G3 Trial v1.0</strong></td>
+                      <td>Evaluation &amp; recipient decryption</td>
+                      <td>Up to <strong>10 encryptions</strong> | <strong>500 MB</strong> per file / folder</td>
+                      <td><strong>30-day</strong> evaluation</td>
+                      <td><strong>Free &amp; unlimited forever even after expiry</strong></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div class="guide-callout tip"><strong>💡 小提示：</strong>全版本皆支援 Windows（單檔免安裝 <code>.exe</code>）、macOS（通用版 <code>.dmg</code>）與 Linux（<code>.deb</code>／獨立執行檔）。</div>
+              <div class="guide-callout tip"><strong>Tip:</strong> Available natively for Windows (portable <code>.exe</code>), macOS (Universal <code>.dmg</code>), and Linux (<code>.deb</code> / standalone binary). Note: UI screenshots below show numbered red markers matching each English step.</div>
             </section>
 
             <section id="step01" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 1</span>
-                <h2>下載後先驗證原廠正版（JBA256G3-Verify）</h2>
+                <span class="step-pill">Step 1</span>
+                <h2>Verify Your Genuine Download (JBA256G3-Verify)</h2>
               </div>
-              <p style="margin-bottom: 12px;">第一次下載程式後，建議先執行官方提供的獨立離線檢驗工具（<code>JBA256G3-Verify</code>），確認檔案在下載途中未被竄改或損毀。</p>
+              <p style="margin-bottom: 12px;">After downloading, run the standalone offline verifier (<code>JBA256G3-Verify</code>) to confirm your package arrived intact and unaltered.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_01.webp" alt="JBA256G3-Verify 原廠正版驗證通過畫面" loading="lazy">
+                <img src="guide_imgs/step_01.webp" alt="JBA256G3-Verify genuine package verification screen" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>選取下載的程式檔：</strong>開啟 Verify 工具後，會自動偵測同目錄的程式檔；亦可點擊右側「選擇其他檔案」手動挑選 <code>.exe</code>、<code>.dmg</code> 或 <code>.deb</code>。</div></li>
-                <li><span class="guide-num">2</span><div><strong>確認綠燈「原廠正版驗證通過！」：</strong>出現綠色勾勾卡片代表程式完好無竄改，可以安心執行。若顯示紅色警告，請立即刪除並回官方管道重新下載。</div></li>
-                <li><span class="guide-num">3</span><div><strong>選配：人工核對 SHA256SUMS：</strong>您也可將實測 SHA-256 指紋與官方公告的 <code>SHA256SUMS_*.txt</code> 逐字核對。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Select downloaded binary:</strong> Verify auto-detects binaries in the same folder, or click the right button to pick any <code>.exe</code>, <code>.dmg</code>, or <code>.deb</code> file manually.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Confirm green "Genuine Verified" card:</strong> A green checkmark confirms full integrity. If a red warning appears, delete the file immediately and re-download from official sources.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Optional manual SHA256SUMS check:</strong> Cross-check the displayed SHA-256 fingerprint against the official <code>SHA256SUMS_*.txt</code> manifest.</div></li>
               </ul>
-              <div class="guide-callout tip"><strong>💡 小提示：</strong><code>JBA256G3-Verify</code> 為純作業系統原生離線檢驗工具，免安裝且完全不連網。</div>
+              <div class="guide-callout tip"><strong>Tip:</strong> <code>JBA256G3-Verify</code> runs natively using your OS's standard SHA-256—portable and completely offline.</div>
             </section>
 
             <section id="step02" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 2</span>
-                <h2>啟動程式、接受授權並登入帳號與密碼</h2>
+                <span class="step-pill">Step 2</span>
+                <h2>Launch, Accept License &amp; Sign In</h2>
               </div>
-              <p style="margin-bottom: 12px;">雙擊開啟程式（首次使用會先顯示授權與免責條款，點選「同意並接受」後進入登入畫面）。</p>
-              <div class="guide-callout tip" style="margin-bottom: 14px;"><strong>🛡️ Windows 首次啟動出現藍色畫面（Windows 已保護您的電腦）怎麼辦？</strong>因獨立研發階段尚未購買商業數位簽章憑證，Windows 會對未簽章新軟體跳出預設提醒（非病毒）。核對完官方 <code>SHA-256</code> 指紋後，請依序點擊藍色視窗內的<strong>「其他資訊」→「仍要執行」</strong>即可啟動（僅需一次）；完整紅框圖解與 VirusTotal 公開分析請見 <a href="download.html#smartscreen-guide" style="color:#065f46; font-weight:700; text-decoration:underline;">下載與原廠驗真頁 →</a></div>
+              <p style="margin-bottom: 12px;">Double-click to launch (first run displays the license &amp; disclaimer—click Accept to reach the sign-in screen).</p>
+              <div class="guide-callout tip" style="margin-bottom: 14px;"><strong>Seeing the blue "Windows protected your PC" prompt?</strong> Because independent builds do not yet carry a commercial code-signing certificate, Windows displays this default SmartScreen notice (not a virus). After matching the official <code>SHA-256</code>, click <strong>More info &rarr; Run anyway</strong> once to launch; see our <a href="download.html#smartscreen-guide" style="color:#065f46; font-weight:700; text-decoration:underline;">Download &amp; Verify visual guide &rarr;</a></div>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_02.webp" alt="JBA256G3 登入視窗截圖" loading="lazy">
+                <img src="guide_imgs/step_02.webp" alt="JBA256G3 sign-in dialog" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>帳號（4–64 字元，大小寫有別）：</strong>請輸入您自行設定的帳號名稱。系統不會將帳號寫入任何雲端或本機資料庫。</div></li>
-                <li><span class="guide-num">2</span><div><strong>密碼（8–128 字元，大小寫有別）：</strong>建議設定 8 個字元以上並混用大小寫英數與符號。</div></li>
-                <li><span class="guide-num">3</span><div><strong>勾選「顯示密碼」核對：</strong>輸入後可暫時勾選確認沒有打錯字或開到 Caps Lock。</div></li>
-                <li><span class="guide-num">4</span><div><strong>重要提醒（務必詳讀）：</strong>帳號與密碼皆絕對不能輸錯或遺忘（大小寫有別），輸入錯誤將無法解密；所有登入資訊僅駐留記憶體，關閉程式即自動清零。</div></li>
-                <li><span class="guide-num">5</span><div><strong>點擊「確認登入」：</strong>進入主視窗後，日後隨時可點擊右上角帳號按鈕切換其他帳號。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Account Name (4–64 chars, case-sensitive):</strong> Choose your own identifier. Nothing is ever written to a cloud server or local account database.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Password (8–128 chars, case-sensitive):</strong> Use at least 8 characters mixing uppercase, lowercase, digits, and symbols.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Show Password toggle:</strong> Temporarily reveal characters to catch typos or Caps Lock.</div></li>
+                <li><span class="guide-num">4</span><div><strong>Critical reminder:</strong> Both fields are case-sensitive and must never be forgotten; credentials stay strictly in RAM and zeroize automatically on exit.</div></li>
+                <li><span class="guide-num">5</span><div><strong>Confirm Sign-In:</strong> Once inside the main window, click the top-right account badge anytime to switch profiles.</div></li>
               </ul>
-              <div class="guide-callout warn"><strong>⚠️ 安全提醒：</strong>本軟體沒有「忘記密碼」或雲端找回功能。請務必自行離線妥善保管您的帳號、密碼與任何指定數位憑證檔。</div>
+              <div class="guide-callout warn"><strong>Security Reminder:</strong> There is no "Forgot Password" reset or cloud recovery. Keep safe offline backups of your sign-in info and any digital credential files.</div>
             </section>
 
             <section id="step03" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 3</span>
-                <h2>認識主視窗與「自由縮放」操作</h2>
+                <span class="step-pill">Step 3</span>
+                <h2>Main Window Overview &amp; Fluid Scaling</h2>
               </div>
-              <p style="margin-bottom: 12px;">登入後即進入簡潔的單頁主視窗。所有平台（Windows／macOS／Linux）皆支援自由拖曳視窗邊緣放大／縮小與最大化，字體與按鈕會自動等比調整。</p>
+              <p style="margin-bottom: 12px;">After sign-in, you enter a clean single-view interface. Drag window borders or maximize on Windows, macOS, or Linux—fonts and buttons rescale proportionally.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_03.webp" alt="JBA256G3 主視窗總覽與縮放標註" loading="lazy">
+                <img src="guide_imgs/step_03.webp" alt="JBA256G3 main window overview and scaling guide" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>切換帳號：</strong>顯示目前登入帳號（如 <code>● demo_user</code>），點擊即可切換。</div></li>
-                <li><span class="guide-num">2</span><div><strong>試用額度列（僅試用版顯示）：</strong>即時顯示剩餘次數、剩餘天數與大小上限（<code>JBA256G3 Trial</code> 為 <strong>10/10 次・30 天・500 MB</strong>）。</div></li>
-                <li><span class="guide-num">3</span><div><strong>加密／解密模式切換：</strong>正常情況下拖入檔案會自動切換；您也可手動點選。</div></li>
-                <li><span class="guide-num">4</span><div><strong>拖曳或選檔區域：</strong>可直接將檔案或資料夾拖進視窗，或點擊按鈕選取。</div></li>
-                <li><span class="guide-num">5</span><div><strong>主要執行按鈕：</strong>載入合法目標後即會亮起可供點擊。</div></li>
-                <li><span class="guide-num">6</span><div><strong>關於與技術說明：</strong>查看版本資訊與授權條款。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Switch Account:</strong> Shows your active session (e.g., <code>demo_user</code>); click to switch.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Trial Quota Bar (Trial edition only):</strong> Displays remaining encryptions, days left, and size cap (<strong>10/10 runs &middot; 30 days &middot; 500 MB</strong>).</div></li>
+                <li><span class="guide-num">3</span><div><strong>Encrypt / Decrypt Mode Toggle:</strong> Switches automatically when dropping files, or click manually.</div></li>
+                <li><span class="guide-num">4</span><div><strong>Drop Zone &amp; File Pickers:</strong> Drag files or folders straight in, or use the browse buttons.</div></li>
+                <li><span class="guide-num">5</span><div><strong>Primary Action Button:</strong> Highlights once valid target files are queued.</div></li>
+                <li><span class="guide-num">6</span><div><strong>About &amp; Technical Info:</strong> View version metadata and license terms.</div></li>
               </ul>
-              <div class="guide-callout tip"><strong>💡 高解析度螢幕縮放技巧：</strong>覺得字太小時，直接拉大視窗或按右上角最大化，主視窗與之後開啟的彈出視窗都會自動等比放大；在 Windows 雙螢幕（100% ↔ 150%/200%）間拖移也會自動重算清晰字體。</div>
+              <div class="guide-callout tip"><strong>HiDPI Tip:</strong> Need bigger text? Drag the window larger or hit Maximize—both main and pop-up dialogs scale cleanly, even across mixed-DPI dual monitors.</div>
             </section>
 
             <section id="step04" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 4</span>
-                <h2>選取要加密的檔案或資料夾</h2>
+                <span class="step-pill">Step 4</span>
+                <h2>Select Files or a Folder to Encrypt</h2>
               </div>
-              <p style="margin-bottom: 12px;">支援「單檔加密（最多一次選 5 個檔案）」與「整包資料夾加密（打包成單一 <code>.JBS</code> 備份容器）」。請注意：單次操作不可同時混選一般檔案、資料夾與 <code>.JBS</code> 檔。</p>
+              <p style="margin-bottom: 12px;">Supports up to 5 individual files per batch or 1 entire folder packed into a single <code>.JBS</code> archive container. Do not mix plain files, folders, and <code>.JBS</code> files in one run.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_04.webp" alt="已選取目標檔案與資料夾模式範例" loading="lazy">
+                <img src="guide_imgs/step_04.webp" alt="Selected files and folder mode preview" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>選擇檔案／資料夾（或直接拖曳）：</strong>一般檔案會顯示 <code>[FILE]</code> 檔名；資料夾會顯示 <code>[DIR]</code> 資料夾名稱與掃描結果（如「共 28 個檔案｜18.6 MB」），並自動略過隱藏檔、符號連結與系統風險檔。</div></li>
-                <li><span class="guide-num">2</span><div><strong>選錯可按「清除」：</strong>隨時清空目前佇列重新挑選。</div></li>
-                <li><span class="guide-num">3</span><div><strong>點擊「開始加密」：</strong>確認目標無誤後按下主按鈕，進入檔案保護設定。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Pick Files / Folder (or Drag &amp; Drop):</strong> Files list as <code>[FILE]</code>; folders list as <code>[DIR]</code> with a pre-run scan summary (e.g., 28 files | 18.6 MB) while automatically skipping hidden files, symlinks, and system risk files.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Clear Queue:</strong> Reset your selection anytime if you picked the wrong item.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Start Encryption:</strong> Click the primary button to configure your file protection settings.</div></li>
               </ul>
-              <div class="guide-callout tip"><strong>💡 小技巧：</strong>「單檔加密」成功驗證後會安全 3 次覆寫粉碎來源原檔；「資料夾加密」預設保留原資料夾，完成後再由您自行確認是否刪除。</div>
+              <div class="guide-callout tip"><strong>Pro Tip:</strong> Single-file encryption performs 3-pass secure shredding of source files after verification; folder encryption preserves your original folder by default until you confirm cleanup.</div>
             </section>
 
             <section id="step05" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 5</span>
-                <h2>設定檔案加密密碼／指定數位憑證檔（至少擇一）</h2>
+                <span class="step-pill">Step 5</span>
+                <h2>Configure File Key, Digital Credential, or Device Lock</h2>
               </div>
-              <p style="margin-bottom: 12px;">點擊「開始加密」後會跳出設定視窗。您可依個人習慣從「檔案加密密碼」、「指定憑證檔案」、「綁定本機」中至少擇一啟用，亦可自由搭配使用。</p>
+              <p style="margin-bottom: 12px;">Choose at least one option from Dedicated File Key, Digital Credential File, or Local Device Lock—or combine them as desired.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_05.webp" alt="設定檔案加密密碼與憑證檔互斥畫面" loading="lazy">
+                <img src="guide_imgs/step_05.webp" alt="File password, digital credential, and device lock dialog" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>檔案加密密碼（8–128 字元）：</strong>需輸入兩次核對一致。輸入文字時，下方的「選擇憑證檔案...」會自動停用反灰（兩者互斥避免誤混）。</div></li>
-                <li><span class="guide-num">2</span><div><strong>或指定檔案作為數位憑證：</strong>若想改用個人照片、家庭影片、文件或專屬檔案作為數位憑證，請清空密碼欄並點擊「選擇憑證檔案...」。日後解密時選回同一份原始檔案即可解密（請勿修改該檔案內容）。</div></li>
-                <li><span class="guide-num">3</span><div><strong>選配：綁定本機（限此電腦解密）：</strong>勾選後該加密檔僅限目前這台電腦解密；詳見下一步重要警告。</div></li>
-                <li><span class="guide-num">4</span><div><strong>點擊「確認執行」：</strong>確認無誤後即開始加密。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Dedicated File Password (8–128 chars):</strong> Enter twice to confirm. Typing here automatically disables the credential file picker below to prevent accidental mix-ups.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Or Select a Digital Credential File:</strong> Leave the password blank and pick any personal photo, video, or document as your 256-bit digital credential. Select the exact same unmodified file later to decrypt.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Optional Local Device Lock:</strong> Restricts decryption strictly to this computer (see Step 6 warning).</div></li>
+                <li><span class="guide-num">4</span><div><strong>Confirm &amp; Run:</strong> Starts encryption immediately.</div></li>
               </ul>
-              <div class="guide-callout warn"><strong>⚠️ 重要提醒：</strong>使用「指定憑證檔」時，請務必另外備份該原始檔案並保持內容 1 位元組都不要改動（例如不要重新轉存 JPG 或編輯文件），否則將無法解密。</div>
+              <div class="guide-callout warn"><strong>Important:</strong> Keep a separate offline backup of your digital credential file and never modify a single byte (e.g., avoid re-saving a JPEG or editing a document), or decryption will fail.</div>
             </section>
 
             <section id="step06" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 6</span>
-                <h2>「綁定本機」重要警告確認（選配）</h2>
+                <span class="step-pill">Step 6</span>
+                <h2>Local Device Lock Confirmation Warning (Optional)</h2>
               </div>
-              <p style="margin-bottom: 12px;">只有在您勾選「綁定本機（限此電腦解密）」時，才會跳出此確認警告視窗。</p>
+              <p style="margin-bottom: 12px;">This safeguard dialog appears only when you check Local Device Lock.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_06.webp" alt="綁定本機重要警告視窗" loading="lazy">
+                <img src="guide_imgs/step_06.webp" alt="Local device lock confirmation warning dialog" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>預設停留於「否(N)」：</strong>為避免誤勾選，系統預設選取「否(N)」。唯有確定檔案只需在這台電腦存取、且充分了解硬體風險時，才點擊「是(Y)」。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Defaults to "No (N)":</strong> To prevent accidental clicks, "No" is pre-selected. Click "Yes (Y)" only when you intend to lock access strictly to this hardware.</div></li>
               </ul>
-              <div class="guide-callout warn"><strong>⚠️ 必讀提醒：</strong>如果有需要更換電腦、重灌系統、更換主機板或更動硬體，務必「先」在此電腦將加密檔解密還原（解除綁定），否則日後硬體變更後將永久無法解密！</div>
+              <div class="guide-callout warn"><strong>Must Read:</strong> Before replacing your computer, swapping motherboards, or reinstalling your OS, always decrypt all device-locked <code>.JBS</code> files on the original machine first—otherwise hardware changes will permanently prevent decryption.</div>
             </section>
 
             <section id="step07" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 7</span>
-                <h2>檢視處理進度與完成結果</h2>
+                <span class="step-pill">Step 7</span>
+                <h2>Monitor Progress &amp; Completion</h2>
               </div>
-              <p style="margin-bottom: 12px;">加密進行期間按鈕會自動暫時鎖定以防止重複觸發。處理數百 MB 以上大檔時，前段會先顯示「檔案分析中...」，這是正常的安全預檢流程，並非當機。</p>
+              <p style="margin-bottom: 12px;">Controls lock temporarily while running to avoid duplicate triggers. For large files (hundreds of MB+), an initial "Analyzing file..." phase runs first—this is normal pre-check behavior, not a freeze.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_07.webp" alt="加密處理中與完成畫面對照" loading="lazy">
+                <img src="guide_imgs/step_07.webp" alt="Encryption in-progress and completion view" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>處理中狀態列與進度條：</strong>依序顯示「檔案分析中...」→「正在加密」→「安全清理來源檔中...」，請勿在完成前中途關閉視窗。</div></li>
-                <li><span class="guide-num">2</span><div><strong>綠字「加密與 JBA-256 防竄改封條完成！」：</strong>進度達 100.0% 並出現綠字訊息，代表檔案已加密完成並封上防竄改封條，原檔名後方會加上 <code>.JBS</code> 副檔名。</div></li>
-                <li><span class="guide-num">3</span><div><strong>點擊「開啟檔案位置」：</strong>一鍵開啟檔案總管／Finder 並反白選取產出的 <code>.JBS</code> 加密檔。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Staged Status &amp; Progress Bar:</strong> Advances through Analyzing &rarr; Encrypting &rarr; Secure Cleanup. Do not force-close the window before completion.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Green 100.0% Seal Confirmed:</strong> Indicates encryption and the JBA-256 tamper-proof seal succeeded, outputting your <code>.JBS</code> file.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Open File Location:</strong> Jumps straight to File Explorer / Finder with your new <code>.JBS</code> highlighted.</div></li>
               </ul>
-              <div class="guide-callout tip"><strong>💡 SSD 物理抹除說明：</strong>對於單檔加密後的來源檔，軟體會執行 3 次覆寫粉碎再刪除。但在 SSD 固態硬碟上因控制器磨損均衡機制，極端情況下舊區塊可能短暫留存，高機密環境建議配合全碟加密（如 BitLocker／FileVault）。</div>
+              <div class="guide-callout tip"><strong>SSD Shredding Note:</strong> Single-file mode overwrites sources 3 times before deletion. Because SSD wear-leveling can temporarily retain raw flash blocks, pairing with full-disk encryption (BitLocker / FileVault) is recommended for top-secret environments.</div>
             </section>
 
             <section id="step08" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 8</span>
-                <h2>資料夾加密完成後選擇是否刪除原資料夾</h2>
+                <span class="step-pill">Step 8</span>
+                <h2>Keep or Delete Original Folder After Packing</h2>
               </div>
-              <p style="margin-bottom: 12px;">當您加密整個資料夾時，系統會先將所有有效檔案打包進單一 <code>.JBS</code> 容器，預設不會自動刪除原始資料夾，完成後才彈出視窗詢問。</p>
+              <p style="margin-bottom: 12px;">Folder encryption packs all valid files into one <code>.JBS</code> archive without automatically deleting your original folder—prompting you only after sealing completes.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_08.webp" alt="資料夾加密完成是否刪除原資料夾視窗" loading="lazy">
+                <img src="guide_imgs/step_08.webp" alt="Prompt to keep or delete original folder" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>預設停留於「保留原資料夾」：</strong>建議第一次使用或重要資料夾先選擇「保留原資料夾」，試著把產出的 <code>.JBS</code> 檔解密還原並核對內容無誤後，再自行刪除原始資料夾。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Defaults to "Keep Original Folder":</strong> For first runs or critical archives, keep the original folder until you test-decrypt the <code>.JBS</code> container and verify everything looks right.</div></li>
               </ul>
-              <div class="guide-callout tip"><strong>💡 解密時同樣貼心：</strong>解密完成並還原出資料夾後，系統一樣會詢問您要「保留原 <code>.JBS</code> 檔」還是「確認刪除原 <code>.JBS</code> 檔」，避免資料夾與備份檔同時殘留或誤覆蓋。</div>
+              <div class="guide-callout tip"><strong>Same Safety on Decrypt:</strong> After restoring a folder, the app likewise asks whether to keep or remove the original <code>.JBS</code> archive.</div>
             </section>
 
             <section id="step09" class="card">
               <div class="step-head">
-                <span class="step-pill">步驟 9</span>
-                <h2>解密還原與驗證失敗保護</h2>
+                <span class="step-pill">Step 9</span>
+                <h2>Decryption Restore &amp; Verification Failure Guard</h2>
               </div>
-              <p style="margin-bottom: 12px;">要解密時，可直接雙擊任何 <code>.JBS</code> 加密檔叫出程式，或把 <code>.JBS</code> 檔拖入主視窗。輸入與加密時完全一致的資訊並選回原數位憑證檔（若有設定）即可還原。</p>
+              <p style="margin-bottom: 12px;">Double-click any <code>.JBS</code> file directly—or drag it into the main window—and supply the exact matching credentials to restore.</p>
               <figure class="guide-shot">
-                <img src="guide_imgs/step_09.webp" alt="解密成功與憑證驗證失敗對照畫面" loading="lazy">
+                <img src="guide_imgs/step_09.webp" alt="Decryption success vs verification failure protection" loading="lazy">
               </figure>
               <ul class="guide-legend">
-                <li><span class="guide-num">1</span><div><strong>解密成功（綠字 100.0%）：</strong>完整通過防竄改驗證後才會寫出還原檔；若目標資料夾內已存在同名檔案或資料夾，系統會自動另存新檔名（如 <code>(1)</code>），絕不靜默覆蓋您的既有資料。</div></li>
-                <li><span class="guide-num">2</span><div><strong>點擊「開啟檔案位置」：</strong>直接定位並開啟剛還原完成的檔案或資料夾。</div></li>
-                <li><span class="guide-num">3</span><div><strong>驗證失敗保護（紅字）：</strong>只要任一驗證資訊不符，或檔案曾遭竄改損毀，系統會立刻攔截並顯示紅字失敗訊息，且磁碟上不會產生任何明文暫存檔。累計連續失敗達 1,000 次將啟動高警戒雙重確認鎖定。</div></li>
+                <li><span class="guide-num">1</span><div><strong>Decryption Succeeded (Green 100.0%):</strong> Output writes only after the full-file seal verifies. Existing duplicate names automatically save with a suffix such as <code>(1)</code> so nothing is silently overwritten.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Open File Location:</strong> Reveals your restored file or folder immediately.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Failure Protection (Red Alert):</strong> Any mismatched credential, hardware mismatch, or file tampering halts immediately with zero plaintext temp files written to disk. Reaching 1,000 consecutive failures triggers high-alert confirmation lockout.</div></li>
               </ul>
-              <div class="guide-callout warn"><strong>⚠️ 注意：</strong>如果在 A 電腦勾選了「綁定本機」，把加密檔移到 B 電腦解密時也會顯示驗證失敗且不會產生明文檔，這是正常保護機制。</div>
+              <div class="guide-callout warn"><strong>Note:</strong> Moving a device-locked file from Computer A to Computer B will trigger verification failure with zero plaintext output—this is expected protective behavior.</div>
             </section>
 
             <section id="guide-faq" class="card">
-              <h2>操作常見問題（FAQ）</h2>
+              <h2>Operational Troubleshooting (FAQ)</h2>
               <div class="guide-faq-item">
-                <h3>Q1：macOS 首次開啟出現「無法驗證開發者」怎麼辦？</h3>
-                <p>請先用 <code>JBA256G3-Verify</code> 確認為原廠正版且完好無竄改，再到「系統設定 → 隱私權與安全性」滑到最下方點擊「仍要打開」即可正常啟動（日後只需操作這一次）。</p>
+                <h3>Q1: macOS says "Developer cannot be verified" on first launch—what should I do?</h3>
+                <p>First verify authenticity with <code>JBA256G3-Verify</code>, then open System Settings &rarr; Privacy &amp; Security, scroll down, and click "Open Anyway" (one-time step).</p>
               </div>
               <div class="guide-faq-item">
-                <h3>Q2：Windows 出現藍色「Windows 已保護您的電腦（SmartScreen）」怎麼辦？</h3>
-                <p>因商業數位簽章核發作業尚在排程中，請先以 <code>JBA256G3-Verify</code> 確認官方 SHA-256 指紋吻合後，點擊藍色視窗上的「其他資訊 → 仍要執行」。</p>
+                <h3>Q2: Windows displays the blue SmartScreen "Windows protected your PC" prompt?</h3>
+                <p>While commercial code-signing issuance is in progress, verify the SHA-256 fingerprint using <code>JBA256G3-Verify</code> first, then click "More info &rarr; Run anyway."</p>
               </div>
               <div class="guide-faq-item">
-                <h3>Q3：部分防毒軟體（如 VirusTotal 少數小型引擎）誤報怎麼辦？</h3>
-                <p>實測國際主流與企業級引擎（如 CrowdStrike、BitDefender、TrendMicro、Avast、AVG、Avira、Trellix、Trapmine 等）皆為綠燈未偵測；未簽章獨立原生加密工具偶爾可能被極少數小型啟發式引擎誤判。請一律以官方管道下載並以 Verify 核對 SHA-256 指紋為準。</p>
+                <h3>Q3: What if a minor antivirus engine flags a false positive?</h3>
+                <p>Major enterprise security engines (CrowdStrike, BitDefender, TrendMicro, Avast, AVG, Avira, Trellix, Trapmine, etc.) report clean. Unsigned pure-native encryption tools can occasionally trigger minor heuristic engines—always rely on official downloads verified via <code>JBA256G3-Verify</code>.</p>
               </div>
               <div class="guide-faq-item">
-                <h3>Q4：試用期滿（30 天）或 JBA256G3 Trial 用完 10 次後，裡面的檔案會打不開嗎？</h3>
-                <p>絕對不會！試用期滿或滿 10 次後，程式只會停用「新的加密」，並自動轉為「僅限解密還原模式」——您過去加密的所有 <code>.JBS</code> 檔案永遠可免費無限次解密還原。</p>
+                <h3>Q4: After 30 days or 10 encryptions on JBA256G3 Trial, can I still unlock my files?</h3>
+                <p>Absolutely! The trial simply disables new encryptions and switches to permanent decrypt-only mode—every <code>.JBS</code> archive you created remains free to decrypt forever.</p>
               </div>
               <div class="guide-faq-item">
-                <h3>Q5：帳號或密碼忘記了，能不能請客服幫忙重設？</h3>
-                <p>無法重設。本軟體 100% 單機離線運作，沒有伺服器、沒有帳號資料庫、也沒有任何後門。所有您設定的登入資訊與檔案密碼／數位憑證檔缺一不可，請務必自行離線妥善備份。</p>
+                <h3>Q5: Can support reset a forgotten password or account?</h3>
+                <p>No. Because the software is 100% offline with zero servers, zero account databases, and zero backdoors, every configured credential is essential—always back them up offline.</p>
               </div>
               <div class="guide-faq-item">
-                <h3>Q6：如果我要換電腦或重灌 Windows，有勾選「綁定本機」的檔案怎麼辦？</h3>
-                <p>請務必在「換硬體／重灌之前」，先在原本那台電腦把所有綁定本機的 <code>.JBS</code> 檔解密還原出來；待新電腦或新系統準備好後，再重新加密即可。</p>
+                <h3>Q6: How should I handle device-locked files before upgrading or reinstalling my PC?</h3>
+                <p>Always decrypt all device-locked <code>.JBS</code> files on the original computer <em>before</em> changing hardware or reinstalling your OS, then re-encrypt once the new setup is ready.</p>
               </div>
 
               <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
-                <a href="download.html" class="btn btn-primary">前往下載 JBA256G3 Trial 與 Verify →</a>
-                <a href="contact.html?topic=support" class="btn btn-outline">遇到操作疑問？聯絡我們</a>
+                <a href="download.html" class="btn btn-primary">Download JBA256G3 Trial &amp; Verify &rarr;</a>
+                <a href="contact.html?topic=support" class="btn btn-outline">Need Help? Contact Us</a>
               </div>
             </section>
           </div>
@@ -327,11 +327,11 @@
     <div class="container footer-inner">
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
       <div class="footer-links">
-        <a href="index.html">首頁</a>
-        <a href="download.html">下載驗真</a>
-        <a href="guide.html">使用教學</a>
-        <a href="faq.html">常見問答</a>
-        <a href="contact.html">聯絡我們</a>
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a href="guide.html">User Guide</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>

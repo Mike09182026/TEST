@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>安全通報｜CB Tec</title>
+  <meta name="description" content="我們會定期整理美國 CISA、NIST 發布的公開資安警告，以及實際發生的暴力破解與套件漏洞案例，順便用白話告訴你該怎麼保護硬碟裡的靜態檔案。">
+  <link rel="canonical" href="https://www.cerbertec.com/zh/advisories">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/advisories">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/zh/advisories">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/advisories">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/advisories">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/advisories">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/advisories">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/advisories">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/advisories">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="安全通報｜CB Tec">
+  <meta property="og:description" content="我們會定期整理美國 CISA、NIST 發布的公開資安警告，以及實際發生的暴力破解與套件漏洞案例，順便用白話告訴你該怎麼保護硬碟裡的靜態檔案。">
+  <meta property="og:url" content="https://www.cerbertec.com/zh/advisories">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 純離線 256-bit 檔案加密防護">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="安全通報｜CB Tec">
+  <meta name="twitter:description" content="我們會定期整理美國 CISA、NIST 發布的公開資安警告，以及實際發生的暴力破解與套件漏洞案例，順便用白話告訴你該怎麼保護硬碟裡的靜態檔案。">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="advisories" data-static-lang="zh">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">技術與實測</a>
+        <a href="demo.html">互動試玩</a>
+        <a href="download.html">下載驗真</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html" class="active">安全通報</a>
+        <a href="roadmap.html">開發進度</a>
+        <a href="enterprise.html">企業合作</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
+        <a href="donate.html">研發贊助</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="選擇語言">
+          <option value="en">🌐 English</option>
+          <option value="zh" selected>🌐 繁體中文</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">SECURITY ADVISORIES</span>
+        <h1><span>安全通報</span>：最近外面到底發生了什麼事？</h1>
+        <p class="lead">我們會定期整理美國 CISA、NIST 發布的公開資安警告，以及實際發生的暴力破解與套件漏洞案例，順便用白話告訴你該怎麼保護硬碟裡的靜態檔案。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card card-accent">
+            <span class="card-num">CISA 提醒 ｜ 先偷走、以後再解</span>
+            <h3>駭客現在不只勒索，還會直接偷走你的備份檔</h3>
+            <p>美國網路安全局（CISA）一直提醒大家，很多攻擊者現在會先把沒鎖好或密碼太弱的靜態備份偷走，就算今天解不開，也等以後算力更強再慢慢破。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：直接用 <code>JBA256G3</code> 256-bit 純離線鎖碼打包，連檔名跟子資料夾結構一起藏乾淨，且全程零雲端落地。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">NIST 建議 ｜ 別等量子電腦真的來了才動手</span>
+            <h3>重要檔案如果打算保存好幾年，現在就該升級保護</h3>
+            <p>美國國家標準局（NIST）一直在催公私部門加快汰換舊加密法，特別是研發、法務、財務這些要保存很久的敏感靜態資料。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：網路層交給 NIST 標準格密碼（FIPS 203/204/205），硬碟與冷備份交給 256-bit 金鑰搭配自訂數位憑證的 CB Tec，各司其職、一外一內互相補位。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">算力變化 ｜ GPU 暴力猜密碼越來越快</span>
+            <h3>只設一組自己背得起來的密碼，其實很不保險</h3>
+            <p>現在拿多張顯卡組起來離線硬猜密碼的速度快得嚇人，傳統只做淺層雜湊的壓縮檔或加密工具，短密碼常常幾分鐘就被撞開。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：把 KDF 升級為 <strong>32 MiB 雙階段記憶體硬化牆</strong>（較舊代 16 MiB 拉高 2.3× 暴力門檻），並可搭配自訂數位憑證（照片／影音／文件）、獨立金鑰或本機鎖定。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">套件風險 ｜ 大家用同一個開源庫的麻煩</span>
+            <h3>底層套件一爆出 CVE，一整票軟體跟著亮紅燈</h3>
+            <p>這幾年常見的開源加密套件與跨平台瀏覽器外殼每隔一段時間就會爆出高風險漏洞，很多公司光是追更新補洞就疲於奔命。</p>
+            <ul class="clean-list">
+              <li><strong>我們怎麼擋</strong>：整顆核心純原生從零自研，不到 1 MB 且零 Electron、零 Chromium、零 OpenSSL／BoringSSL 依賴，徹底避開外部套件供應鏈地雷。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original US Government Sources -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">近期美國官方公開通報原文（NIST / NSA / CISA）</h2>
+        <p class="section-desc">不想只聽我們說？下面依發布日期由新到舊整理美國政府機構的公開通報原文，可以直接點進去核對。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>單位 / 編號</th>
+                <th>日期</th>
+                <th>原文標題與重點</th>
+                <th class="center">看官方原文</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">Transition Update</span></td>
+                <td>2026-12-30</td>
+                <td><strong>Accelerated Cryptographic Algorithm Transition Timeline</strong><br>NIST 正式大幅提前舊公鑰演算法退場時程：低於 384-bit 的橢圓曲線（含廣泛使用的 P-256、Ed25519）即日起列為淘汰（Deprecated），2027/12/31 後禁止用於新保護；RSA 與 P-384/P-521 亦提前於 2028/12/31 後淘汰。</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 NIST 原文 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>ODNI / ONCD / NSA / CISA / NIST</strong><br><span class="mono">USG Joint Statement</span></td>
+                <td>2026-12-30</td>
+                <td><strong>USG Follow-Up Joint Statement on Post-Quantum Cryptography</strong><br>美國五大情資與資安單位聯名發布後續聯合聲明，點名 DSA、舊版 Diffie-Hellman 與配對密碼學須立即處置，並要求將 P-256 / Ed25519 納入優先遷移清單，強調加密敏捷性刻不容緩。</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看官方聲明 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">CISA Alert</span></td>
+                <td>2026-12-15<br><span class="mono" style="font-size:11px; color:var(--text-muted);">11/30 首發</span></td>
+                <td><strong>Defending Against Malicious Use of Agentic Offensive Frameworks</strong><br>CISA 警告駭客正大量利用 AI 驅動的自動化代理攻擊框架（AOFs），大幅縮短「漏洞曝光 → 自動入侵 → 偷走帳密與資料」的時間窗口；當網路邊界可能在幾分鐘內失守，硬碟裡的靜態檔案是否先加密成了最後防線。</td>
+                <td class="center"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 CISA 原文 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>ONCD / NSA / CISA</strong><br><span class="mono">Joint Statement</span></td>
+                <td>2026-12-02</td>
+                <td><strong>Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</strong><br>針對前沿 AI 實驗室在密碼分析與資安研究上的快速進展，白宮國家網路總監辦公室、NSA 與 CISA 發布緊急聯合聲明，提醒各界 AI 已顯著加快分析與攻擊週期，不可再拖延加密架構升級。</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看官方聲明 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA KEV</strong><br><span class="mono">CVE-2026-123158</span></td>
+                <td>2026-11-09<br><span class="mono" style="font-size:11px; color:var(--text-muted);">12 月持續增列</span></td>
+                <td><strong>OpenSSH Authentication Bypass ("SSHole") &amp; Late-2026 KEV Surge</strong><br>高普及度開源基礎元件 OpenSSH 爆出身份驗證繞過漏洞並遭在野利用，遭 CISA 緊急納入強制修補清單（KEV）；12 月亦密集新增 Cisco、F5、VMware、Microsoft 等邊界設備與底層元件零日漏洞，凸顯單一依賴通用開源套件的風險。</td>
+                <td class="center"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 KEV 目錄 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-293A</span></td>
+                <td>2026-10-20</td>
+                <td><strong>#StopRansomware: SafePay Ransomware</strong><br>CISA 聯合國際夥伴警告 SafePay 勒索集團已波及全球超過 600 個組織，專挑外洩的 VPN 帳密下手，入侵後還會刻意停用陰影複製並重置 NAS 備份進行雙重勒索。</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 CISA 原文 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">NISTIR 8547</span></td>
+                <td>2026-10</td>
+                <td><strong>Transition to Post-Quantum Cryptography Standards</strong><br>NIST 正式釋出的後量子遷移基礎路線圖，明確列出 RSA、ECDSA 等傳統公鑰退場框架（相關年限已於 2026-12-30 更新進一步提前）。</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 NIST 原文 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-222A</span></td>
+                <td>2026-08-10</td>
+                <td><strong>#StopRansomware: Gunra Ransomware</strong><br>針對政府與關鍵設施的雙重勒索通報，CISA 在建議裡特別強調一定要做好「離線、不可被改動」的獨立備份。</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">看 CISA 原文 ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">使用教學</a>
+        <a href="index.html">首頁</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
