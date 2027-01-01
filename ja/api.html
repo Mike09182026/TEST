@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>ネイティブ SDK &amp; API 統合 | CB Tec &amp; JBA256G3 v1.0</title>
+  <meta name="description" content="ネイティブ暗号コア全体が 135 KB 未満に収まり、Electron・OpenSSL・外部暗号ライブラリへの依存はゼロ。クロスプラットフォームのクリーンなネイティブライブラリおよび CLI ツールとして提供するため、終わりのない CVE 緊急パッチ対応から解放され、">
+  <link rel="canonical" href="https://www.cerbertec.com/ja/api">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/api">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/api">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/api">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/api">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/api">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/api">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/api">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/api">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ネイティブ SDK &amp; API 統合 | CB Tec &amp; JBA256G3 v1.0">
+  <meta property="og:description" content="ネイティブ暗号コア全体が 135 KB 未満に収まり、Electron・OpenSSL・外部暗号ライブラリへの依存はゼロ。クロスプラットフォームのクリーンなネイティブライブラリおよび CLI ツールとして提供するため、終わりのない CVE 緊急パッチ対応から解放され、">
+  <meta property="og:url" content="https://www.cerbertec.com/ja/api">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 完全オフライン 256-bit ファイル保護">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ネイティブ SDK &amp; API 統合 | CB Tec &amp; JBA256G3 v1.0">
+  <meta name="twitter:description" content="ネイティブ暗号コア全体が 135 KB 未満に収まり、Electron・OpenSSL・外部暗号ライブラリへの依存はゼロ。クロスプラットフォームのクリーンなネイティブライブラリおよび CLI ツールとして提供するため、終わりのない CVE 緊急パッチ対応から解放され、">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="api" data-static-lang="ja">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">ホーム</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">技術と実測</a>
+        <a href="demo.html">デモ体験</a>
+        <a href="download.html">ダウンロード</a>
+        <a href="api.html" class="active">API</a>
+        <a href="advisories.html">脅威情報</a>
+        <a href="roadmap.html">開発計画</a>
+        <a href="enterprise.html">法人導入</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="donate.html">開発支援</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="言語を選択">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja" selected>🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">無料試用</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">企業向けネイティブ SDK &amp; 静的／動的ライブラリ統合</span>
+        <h1><span>JBA256G3 v1.0</span> を自社製品へ直接組み込む</h1>
+        <p class="lead">ネイティブ暗号コア全体が <code>135 KB</code> 未満に収まり、Electron・OpenSSL・外部暗号ライブラリへの依存はゼロ。クロスプラットフォームのクリーンなネイティブライブラリおよび CLI ツールとして提供するため、終わりのない CVE 緊急パッチ対応から解放され、迅速に製品化できます。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom: 36px;">
+          <div class="card">
+            <span class="card-num">クロスプラットフォーム極小コア</span>
+            <h3>静的・動的リンクの容易な統合</h3>
+            <p>macOS、Windows x64（外部 DLL ゼロ）、Linux x64、Android NDK、iOS に対応。コアサイズは <span class="mono">135 KB</span> 未満、ピークメモリは <span class="mono">約 33.3 MiB</span> で一定（32 MiB KDF ピーク・一定ストリーミング処理）です。</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">大容量対応 &middot; 書き込み前検証</span>
+            <h3>ストリーミングコンテナ &amp; 中断再開ジョブ</h3>
+            <p>小さな設定ファイルから数十 GB 規模の AI モデルやバックアップまで、固定 <span class="mono">&lt; 150 Bytes</span> の極小オーバーヘッドで処理。2 パスの全ファイル認証シール検証により、1 bit でも改ざんされていれば 0 バイト出力で停止します。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">専用ドメイン &amp; 偽造防止資格情報</span>
+            <h3>企業別カスタムビルド &amp; 送信元証明</h3>
+            <p>企業ごとに専用の独立暗号ドメインと外部から偽造不可能な送信元認証資格情報をコンパイル。ソースコードを公開することなく、組織間の暗号文を完全に隔離します。</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+          <span class="card-num">知財保護 &middot; ソースコードおよび関数シグネチャ非公開</span>
+          <h3>法人システム統合のシンプルな 3 ステップ</h3>
+          <p style="margin-bottom: 18px;">独自知財を保護するため、SDK ヘッダーやソースコード断片は一般公開していません。開発チームにとって最短の導入フローは以下の通りです：</p>
+          <div class="grid-3">
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">STEP 01</span>
+              <h3>要件と対象プラットフォームの確認</h3>
+              <p>対象プラットフォーム（Windows / macOS / Linux / Android / iOS）、単一ファイル／フォルダストリーミングの用途、企業専用の送信元認証資格情報の要否をお知らせください。</p>
+            </div>
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">STEP 02</span>
+              <h3>NDA 締結 &amp; 実機 PoC パッケージ提供</h3>
+              <p>相互 NDA のもと、詳細なインターフェース仕様書、完全版・内部セキュリティテスト報告書、および自社環境でベンチマーク可能な評価用ネイティブ SDK パッケージをご提供します。</p>
+            </div>
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">STEP 03</span>
+              <h3>企業専用ドメイン版の納品</h3>
+              <p>ベンチマークと受入検証の完了後、貴社専用の独立暗号ドメインでビルドした本番用パッケージをコンパイルして納品いたします。</p>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
+            <a href="contact.html?topic=enterprise" class="btn btn-primary">NDA 仕様書・SDK PoC 評価を申し込む &rarr;</a>
+            <a href="technology.html" class="btn btn-outline">公開ベンチマークと 6 つの柱を見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">操作ガイド</a>
+        <a href="index.html">ホーム</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

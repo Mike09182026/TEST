@@ -1,5 +1,4 @@
 const SUPPORTED_LANGS = ['zh', 'en', 'ja', 'es', 'fr', 'de', 'ru'];
-const DYNAMIC_LANGS = ['ja', 'es', 'fr', 'de', 'ru'];
 
 const HTML_LANG = {
   zh: 'zh-TW',
@@ -18,7 +17,8 @@ const UI_STRINGS = {
     freeTrial: '免費試用',
     menuLabel: '開啟選單',
     donateTitle: '支持我們繼續研發',
-    tickerLabel: '安全通報'
+    tickerLabel: '安全通報',
+    langLabel: '選擇語言'
   },
   en: {
     copied: 'Copied to clipboard',
@@ -26,7 +26,8 @@ const UI_STRINGS = {
     freeTrial: 'Free Trial',
     menuLabel: 'Toggle menu',
     donateTitle: 'Support R&D',
-    tickerLabel: 'ADVISORIES'
+    tickerLabel: 'ADVISORIES',
+    langLabel: 'Select language'
   },
   ja: {
     copied: 'クリップボードにコピーしました',
@@ -34,7 +35,8 @@ const UI_STRINGS = {
     freeTrial: '無料試用',
     menuLabel: 'メニューを開く',
     donateTitle: '研究開発を支援',
-    tickerLabel: '脅威情報'
+    tickerLabel: '脅威情報',
+    langLabel: '言語を選択'
   },
   es: {
     copied: 'Copiado al portapapeles',
@@ -42,7 +44,8 @@ const UI_STRINGS = {
     freeTrial: 'Prueba gratis',
     menuLabel: 'Abrir menú',
     donateTitle: 'Apoyar I+D',
-    tickerLabel: 'ALERTAS'
+    tickerLabel: 'ALERTAS',
+    langLabel: 'Seleccionar idioma'
   },
   fr: {
     copied: 'Copié dans le presse-papiers',
@@ -50,7 +53,8 @@ const UI_STRINGS = {
     freeTrial: 'Essai gratuit',
     menuLabel: 'Ouvrir le menu',
     donateTitle: 'Soutenir la R&D',
-    tickerLabel: 'ALERTES'
+    tickerLabel: 'ALERTES',
+    langLabel: 'Choisir la langue'
   },
   de: {
     copied: 'In die Zwischenablage kopiert',
@@ -58,7 +62,8 @@ const UI_STRINGS = {
     freeTrial: 'Gratis testen',
     menuLabel: 'Menü öffnen',
     donateTitle: 'F&E fördern',
-    tickerLabel: 'WARNUNGEN'
+    tickerLabel: 'WARNUNGEN',
+    langLabel: 'Sprache wählen'
   },
   ru: {
     copied: 'Скопировано в буфер обмена',
@@ -66,29 +71,10 @@ const UI_STRINGS = {
     freeTrial: 'Пробовать',
     menuLabel: 'Открыть меню',
     donateTitle: 'Поддержать НИОКР',
-    tickerLabel: 'УГРОЗЫ'
+    tickerLabel: 'УГРОЗЫ',
+    langLabel: 'Выбрать язык'
   }
 };
-
-const NAV_LABELS = {
-  'index.html':      { zh: '首頁',         en: 'Home',           ja: 'ホーム',        es: 'Inicio',        fr: 'Accueil',        de: 'Start',          ru: 'Главная' },
-  'g3.html':         { zh: 'JBA256G3',     en: 'JBA256G3',       ja: 'JBA256G3',      es: 'JBA256G3',      fr: 'JBA256G3',       de: 'JBA256G3',       ru: 'JBA256G3' },
-  'avalon.html':     { zh: 'Avalon ColdKey', en: 'Avalon ColdKey', ja: 'Avalon ColdKey', es: 'Avalon ColdKey', fr: 'Avalon ColdKey', de: 'Avalon ColdKey', ru: 'Avalon ColdKey' },
-  'technology.html': { zh: '技術與實測',   en: 'Tech & Tests',   ja: '技術と実測',    es: 'Tecnología',    fr: 'Technologie',    de: 'Technik',        ru: 'Технология' },
-  'demo.html':       { zh: '互動試玩',     en: 'Try Demo',       ja: 'デモ体験',      es: 'Demo',          fr: 'Démo',           de: 'Demo',           ru: 'Демо' },
-  'download.html':   { zh: '下載驗真',     en: 'Download',       ja: 'ダウンロード',  es: 'Descargas',     fr: 'Télécharger',    de: 'Download',       ru: 'Скачать' },
-  'api.html':        { zh: 'API',          en: 'API',            ja: 'API',           es: 'API',           fr: 'API',            de: 'API',            ru: 'API' },
-  'advisories.html': { zh: '安全通報',     en: 'Advisories',     ja: '脅威情報',      es: 'Alertas',       fr: 'Alertes',        de: 'Warnungen',      ru: 'Угрозы' },
-  'roadmap.html':    { zh: '開發進度',     en: 'Roadmap',        ja: '開発計画',      es: 'Hoja de ruta',  fr: 'À venir',        de: 'Roadmap',        ru: 'Планы' },
-  'enterprise.html': { zh: '企業合作',     en: 'Enterprise',     ja: '法人導入',      es: 'Empresas',      fr: 'Entreprise',     de: 'Unternehmen',    ru: 'Бизнес' },
-  'faq.html':        { zh: '常見問答',     en: 'FAQ',            ja: 'FAQ',           es: 'FAQ',           fr: 'FAQ',            de: 'FAQ',            ru: 'FAQ' },
-  'contact.html':    { zh: '聯絡我們',     en: 'Contact',        ja: 'お問い合わせ',  es: 'Contacto',      fr: 'Contact',        de: 'Kontakt',        ru: 'Контакты' },
-  'donate.html':     { zh: '研發贊助',     en: 'Support R&D',    ja: '開発支援',      es: 'Apoyar I+D',    fr: 'Soutenir',       de: 'Fördern',        ru: 'Поддержка' }
-};
-
-const FOOTER_LABELS = Object.assign({}, NAV_LABELS, {
-  'guide.html': { zh: '使用教學', en: 'User Guide', ja: '操作ガイド', es: 'Guía de uso', fr: 'Guide', de: 'Anleitung', ru: 'Руководство' }
-});
 
 const TICKER_ITEMS = {
   zh: `
@@ -181,22 +167,7 @@ function fallbackCopy(text, successMsg) {
   document.body.removeChild(ta);
 }
 
-function detectAutoLang() {
-  // Hidden preview override via URL query (?lang=zh|en|ja|es|fr|de|ru|auto) for QA testing
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const urlLang = (params.get('lang') || '').toLowerCase();
-    if (urlLang === 'auto') {
-      sessionStorage.removeItem('cbtec_preview_lang');
-    } else if (SUPPORTED_LANGS.includes(urlLang)) {
-      sessionStorage.setItem('cbtec_preview_lang', urlLang);
-      return urlLang;
-    }
-    const preview = sessionStorage.getItem('cbtec_preview_lang');
-    if (preview && SUPPORTED_LANGS.includes(preview)) return preview;
-  } catch (e) {}
-
-  // Pure automatic OS / browser language detection across 7 languages (global fallback -> en)
+function detectBrowserLang() {
   const langs = (navigator.languages && navigator.languages.length)
     ? navigator.languages
     : [navigator.language || navigator.userLanguage || 'en'];
@@ -205,32 +176,96 @@ function detectAutoLang() {
   return SUPPORTED_LANGS.includes(base) ? base : 'en';
 }
 
-window.LANG_PAGES = window.LANG_PAGES || {};
-window.currentLang = detectAutoLang();
-
-let __zhMainHtml = null;
-let __zhTitle = null;
-let __pageKey = null;
-
-function loadLangPack(lang) {
-  if (!DYNAMIC_LANGS.includes(lang)) return Promise.resolve(lang);
-  if (window.LANG_PAGES && window.LANG_PAGES[lang]) return Promise.resolve(lang);
-  if (typeof document === 'undefined' || !document.createElement) return Promise.resolve('en');
-
-  return new Promise(resolve => {
-    const s = document.createElement('script');
-    s.src = `${lang}_pages.js`;
-    s.async = true;
-    s.onload = () => {
-      resolve(window.LANG_PAGES && window.LANG_PAGES[lang] ? lang : 'en');
-    };
-    s.onerror = () => resolve('en');
-    (document.head || document.documentElement).appendChild(s);
-  });
+function isCrawlerBot() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+  return /bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|twitterbot|line|discordbot|linkedinbot|slackbot|whatsapp|telegrambot/i.test(ua);
 }
 
-// Start fetching the visitor's dynamic language pack immediately (if ja/es/fr/de/ru)
-const __initialPackPromise = loadLangPack(window.currentLang);
+function detectStaticLang() {
+  const attr = document.body && document.body.getAttribute('data-static-lang');
+  if (attr && SUPPORTED_LANGS.includes(attr)) return attr;
+  const parts = (window.location.pathname || '').split('/').filter(Boolean);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    if (SUPPORTED_LANGS.includes(parts[i]) && parts[i] !== 'zh') return parts[i];
+  }
+  return 'zh';
+}
+
+function detectPageKey() {
+  const attr = document.body && document.body.getAttribute('data-page');
+  if (attr) return attr;
+  const seg = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/i, '');
+  return seg || 'index';
+}
+
+function buildLocaleUrl(targetLang, currentStaticLang, pageKey) {
+  const prefix = currentStaticLang === 'zh' ? './' : '../';
+  const loc = window.location;
+  const isFile = loc.protocol === 'file:';
+  const useClean = !isFile && !/\.html$/i.test(loc.pathname || '');
+  const hash = loc.hash || '';
+
+  // Preserve non-lang query params (e.g. ?topic=security on contact page)
+  let queryStr = '';
+  try {
+    const qp = new URLSearchParams(loc.search || '');
+    qp.delete('lang');
+    const s = qp.toString();
+    if (s) queryStr = '?' + s;
+  } catch (e) {}
+
+  let targetPath;
+  if (pageKey === 'index') {
+    if (isFile) {
+      targetPath = targetLang === 'zh' ? `${prefix}index.html` : `${prefix}${targetLang}/index.html`;
+    } else {
+      targetPath = targetLang === 'zh' ? prefix : `${prefix}${targetLang}/`;
+    }
+  } else {
+    const suffix = useClean ? '' : '.html';
+    targetPath = targetLang === 'zh'
+      ? `${prefix}${pageKey}${suffix}`
+      : `${prefix}${targetLang}/${pageKey}${suffix}`;
+  }
+  return targetPath + queryStr + hash;
+}
+
+function resolveAutoRedirect(staticLang, pageKey) {
+  if (isCrawlerBot()) return null;
+
+  try {
+    const params = new URLSearchParams(window.location.search || '');
+    const urlLang = (params.get('lang') || '').toLowerCase();
+    if (urlLang === 'auto') {
+      localStorage.removeItem('cbtec_manual_lang');
+      const autoLang = detectBrowserLang();
+      if (autoLang !== staticLang) {
+        return buildLocaleUrl(autoLang, staticLang, pageKey);
+      }
+      return null;
+    }
+    if (SUPPORTED_LANGS.includes(urlLang)) {
+      localStorage.setItem('cbtec_manual_lang', urlLang);
+      if (urlLang !== staticLang) {
+        return buildLocaleUrl(urlLang, staticLang, pageKey);
+      }
+      return null;
+    }
+
+    // Only auto-redirect visitors who land directly on root ZH without a saved preference
+    if (staticLang === 'zh') {
+      const manual = localStorage.getItem('cbtec_manual_lang');
+      if (!manual) {
+        const autoLang = detectBrowserLang();
+        if (autoLang !== 'zh') {
+          return buildLocaleUrl(autoLang, 'zh', pageKey);
+        }
+      }
+    }
+  } catch (e) {}
+
+  return null;
+}
 
 function renderTicker(lang) {
   const ticker = document.getElementById('advisory-ticker');
@@ -245,81 +280,35 @@ function renderTicker(lang) {
   `;
 }
 
-function detectPageKey() {
-  const attr = document.body && document.body.getAttribute('data-page');
-  if (attr) return attr;
-  const file = (window.location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '');
-  return file || 'index';
-}
-
-function getPageBundle(lang, pageKey) {
-  if (lang === 'en') return window.EN_PAGES && window.EN_PAGES[pageKey];
-  if (window.LANG_PAGES && window.LANG_PAGES[lang] && window.LANG_PAGES[lang][pageKey]) {
-    return window.LANG_PAGES[lang][pageKey];
-  }
-  return window.EN_PAGES && window.EN_PAGES[pageKey];
-}
-
-function applyLang(lang) {
-  if (!SUPPORTED_LANGS.includes(lang)) lang = 'en';
-  window.currentLang = lang;
-  document.documentElement.lang = HTML_LANG[lang] || 'en';
-  const ui = getUI(lang);
-
-  const mainEl = document.querySelector('main');
-  if (mainEl && __zhMainHtml !== null) {
-    if (lang === 'zh') {
-      mainEl.innerHTML = __zhMainHtml;
-      if (__zhTitle) document.title = __zhTitle;
-    } else {
-      const bundle = getPageBundle(lang, __pageKey);
-      if (bundle) {
-        mainEl.innerHTML = bundle.main;
-        if (bundle.title) document.title = bundle.title;
-      }
-    }
-  }
-
-  document.querySelectorAll('header.navbar .nav-links a, header.navbar .mobile-drawer-grid a').forEach(a => {
-    const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
-    if (NAV_LABELS[href] && NAV_LABELS[href][lang]) {
-      a.textContent = NAV_LABELS[href][lang];
-    }
-  });
-
-  document.querySelectorAll('header.navbar .nav-actions a.btn').forEach(btn => {
-    btn.textContent = ui.freeTrial;
-  });
-
-  document.querySelectorAll('footer .footer-links a').forEach(a => {
-    const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
-    if (FOOTER_LABELS[href] && FOOTER_LABELS[href][lang]) {
-      a.textContent = FOOTER_LABELS[href][lang];
-    }
-  });
-
-  const menuBtn = document.querySelector('.menu-toggle');
-  if (menuBtn) menuBtn.setAttribute('aria-label', ui.menuLabel);
-
-  const donateWidget = document.querySelector('.floating-donate');
-  if (donateWidget) {
-    donateWidget.title = ui.donateTitle;
-    const img = donateWidget.querySelector('img');
-    if (img) img.alt = ui.donateTitle;
-  }
-
-  renderTicker(lang);
-
-  if (typeof window.onLangChanged === 'function') {
-    window.onLangChanged(lang);
-  }
-}
+window.currentLang = detectStaticLang();
 
 document.addEventListener('DOMContentLoaded', () => {
-  __pageKey = detectPageKey();
-  const mainEl = document.querySelector('main');
-  if (mainEl) __zhMainHtml = mainEl.innerHTML;
-  __zhTitle = document.title;
+  const staticLang = detectStaticLang();
+  const pageKey = detectPageKey();
+  window.currentLang = staticLang;
+  document.documentElement.lang = HTML_LANG[staticLang] || 'en';
+
+  const redirectUrl = resolveAutoRedirect(staticLang, pageKey);
+  if (redirectUrl) {
+    window.location.replace(redirectUrl);
+    return;
+  }
+
+  const ui = getUI(staticLang);
+  const assetPrefix = staticLang === 'zh' ? '' : '../';
+
+  // Wire top-right 7-language switcher dropdown
+  const langSelect = document.getElementById('lang-select');
+  if (langSelect) {
+    langSelect.value = staticLang;
+    langSelect.setAttribute('aria-label', ui.langLabel);
+    langSelect.addEventListener('change', () => {
+      const target = langSelect.value;
+      if (!SUPPORTED_LANGS.includes(target) || target === staticLang) return;
+      try { localStorage.setItem('cbtec_manual_lang', target); } catch (e) {}
+      window.location.href = buildLocaleUrl(target, staticLang, pageKey);
+    });
+  }
 
   const header = document.querySelector('header.navbar');
   if (header) {
@@ -329,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navLinks && navActions && !header.querySelector('.menu-toggle')) {
       const toggleBtn = document.createElement('button');
       toggleBtn.className = 'menu-toggle';
-      toggleBtn.setAttribute('aria-label', getUI(window.currentLang).menuLabel);
+      toggleBtn.setAttribute('aria-label', ui.menuLabel);
       toggleBtn.textContent = '☰';
 
       const drawer = document.createElement('div');
@@ -354,22 +343,20 @@ document.addEventListener('DOMContentLoaded', () => {
     ticker.id = 'advisory-ticker';
     ticker.className = 'advisory-ticker';
     header.insertAdjacentElement('afterend', ticker);
+    renderTicker(staticLang);
   }
 
   // 3. Persistent floating Cerberus donate button (icon-only, fixed mid-right)
-  if (__pageKey !== 'donate') {
-    const ui = getUI(window.currentLang);
+  if (pageKey !== 'donate') {
     const widget = document.createElement('a');
     widget.href = 'donate.html';
     widget.className = 'floating-donate';
     widget.title = ui.donateTitle;
-    widget.innerHTML = `<img src="logo.png" alt="${ui.donateTitle}">`;
+    widget.innerHTML = `<img src="${assetPrefix}logo.png" alt="${ui.donateTitle}">`;
     document.body.appendChild(widget);
   }
 
-  if (DYNAMIC_LANGS.includes(window.currentLang)) {
-    __initialPackPromise.then(resolvedLang => applyLang(resolvedLang));
-  } else {
-    applyLang(window.currentLang);
+  if (typeof window.onLangChanged === 'function') {
+    window.onLangChanged(staticLang);
   }
 });

@@ -5,35 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
   <title>技術與實測｜CB Tec &amp; JBA256G3 v1.0</title>
+  <meta name="description" content="這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；">
+  <link rel="canonical" href="https://www.cerbertec.com/technology">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/technology">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/technology">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/technology">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/technology">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/technology">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/technology">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/technology">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/technology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="技術與實測｜CB Tec &amp; JBA256G3 v1.0">
+  <meta property="og:description" content="這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；">
+  <meta property="og:url" content="https://www.cerbertec.com/technology">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 純離線 256-bit 檔案加密防護">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="技術與實測｜CB Tec &amp; JBA256G3 v1.0">
+  <meta name="twitter:description" content="這頁是寫給技術背景的朋友看的。為保護商業核心，我們不公開內部常數選取細節、排程參數與執行期反逆向實作，但會用現代密碼學公認理論把核心防線講明白；">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-zh.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="technology">
+<body data-page="technology" data-static-lang="zh">
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
       </a>
       <nav class="nav-links">
-        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
-        <a href="g3.html" data-zh="JBA256G3" data-en="JBA256G3">JBA256G3</a>
-        <a href="avalon.html" data-zh="Avalon ColdKey" data-en="Avalon ColdKey">Avalon ColdKey</a>
-        <a href="technology.html" class="active" data-zh="技術與實測" data-en="Tech &amp; Tests">技術與實測</a>
-        <a href="demo.html" data-zh="互動試玩" data-en="Try Demo">互動試玩</a>
-        <a href="download.html" data-zh="下載驗真" data-en="Download">下載驗真</a>
-        <a href="api.html" data-zh="API" data-en="API">API</a>
-        <a href="advisories.html" data-zh="安全通報" data-en="Advisories">安全通報</a>
-        <a href="roadmap.html" data-zh="開發進度" data-en="Roadmap">開發進度</a>
-        <a href="enterprise.html" data-zh="企業合作" data-en="Enterprise">企業合作</a>
-        <a href="faq.html" data-zh="常見問答" data-en="FAQ">常見問答</a>
-        <a href="contact.html" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
-        <a href="donate.html" data-zh="研發贊助" data-en="Support R&amp;D">研發贊助</a>
+        <a href="index.html">首頁</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html" class="active">技術與實測</a>
+        <a href="demo.html">互動試玩</a>
+        <a href="download.html">下載驗真</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">安全通報</a>
+        <a href="roadmap.html">開發進度</a>
+        <a href="enterprise.html">企業合作</a>
+        <a href="faq.html">常見問答</a>
+        <a href="contact.html">聯絡我們</a>
+        <a href="donate.html">研發贊助</a>
       </nav>
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm" data-zh="免費試用" data-en="Free Trial">免費試用</a>
+        <select id="lang-select" class="lang-select" aria-label="選擇語言">
+          <option value="zh" selected>🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">免費試用</a>
       </div>
     </div>
   </header>
-
   <main>
     <div class="page-header">
       <div class="container">
@@ -271,7 +303,6 @@
       </div>
     </section>
   </main>
-
   <footer>
     <div class="container footer-inner">
       <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
@@ -283,7 +314,6 @@
       </div>
     </div>
   </footer>
-  <script src="en_pages.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

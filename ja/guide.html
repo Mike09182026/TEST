@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>JBA256G3 図解ユーザーガイド | CB Tec</title>
+  <meta name="description" content="正規パッケージ検証、サインイン、ウィンドウのスムーズな拡大縮小、ファイル／フォルダ暗号化、デジタル資格情報、ローカル端末ロックの注意事項、改ざん防御付き復号復元まで順を追って解説します。">
+  <link rel="canonical" href="https://www.cerbertec.com/ja/guide">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/guide">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/guide">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/guide">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/guide">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/guide">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/guide">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/guide">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/guide">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="JBA256G3 図解ユーザーガイド | CB Tec">
+  <meta property="og:description" content="正規パッケージ検証、サインイン、ウィンドウのスムーズな拡大縮小、ファイル／フォルダ暗号化、デジタル資格情報、ローカル端末ロックの注意事項、改ざん防御付き復号復元まで順を追って解説します。">
+  <meta property="og:url" content="https://www.cerbertec.com/ja/guide">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 完全オフライン 256-bit ファイル保護">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JBA256G3 図解ユーザーガイド | CB Tec">
+  <meta name="twitter:description" content="正規パッケージ検証、サインイン、ウィンドウのスムーズな拡大縮小、ファイル／フォルダ暗号化、デジタル資格情報、ローカル端末ロックの注意事項、改ざん防御付き復号復元まで順を追って解説します。">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="guide" data-static-lang="ja">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">ホーム</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">技術と実測</a>
+        <a href="demo.html">デモ体験</a>
+        <a href="download.html">ダウンロード</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">脅威情報</a>
+        <a href="roadmap.html">開発計画</a>
+        <a href="enterprise.html">法人導入</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="donate.html">開発支援</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="言語を選択">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja" selected>🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">無料試用</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">JBA256G3 v1.0 公式図解ユーザーガイド | 2026-12-31 更新</span>
+        <h1><span>JBA256G3</span> ステップ別・図解ユーザーガイド</h1>
+        <p class="lead">正規パッケージ検証、サインイン、ウィンドウのスムーズな拡大縮小、ファイル／フォルダ暗号化、デジタル資格情報、ローカル端末ロックの注意事項、改ざん防御付き復号復元まで順を追って解説します。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="ガイド目次">
+            <h3>目次</h3>
+            <a href="#overview">エディション概要 &amp; 試用ルール</a>
+            <a href="#step01">Step 1 | 正規パッケージの検証</a>
+            <a href="#step02">Step 2 | 起動とサインイン</a>
+            <a href="#step03">Step 3 | メイン画面と拡大縮小</a>
+            <a href="#step04">Step 4 | ファイル／フォルダ選択</a>
+            <a href="#step05">Step 5 | 鍵・資格情報・端末ロック</a>
+            <a href="#step06">Step 6 | 端末ロック確認警告</a>
+            <a href="#step07">Step 7 | 進捗表示と封緘完了</a>
+            <a href="#step08">Step 8 | 元フォルダの保持／削除</a>
+            <a href="#step09">Step 9 | 復号と改ざん防御</a>
+            <a href="#guide-faq">トラブルシューティング FAQ</a>
+            <button class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;" onclick="window.print()">印刷 / PDF 保存</button>
+          </nav>
+
+          <div class="guide-main">
+            <section id="overview" class="card">
+              <h2>エディション概要 &amp; 試用ルール</h2>
+              <p style="margin-bottom: 14px;">JBA256G3 は 100% ピュアネイティブのオフラインファイル保護ツールです（ポータブル即時起動、通信ゼロ、テレメトリゼロ、バックドアゼロ）。ご利用開始前にエディションの違いをご確認ください：</p>
+              <div class="table-wrap" style="margin-bottom: 16px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>エディション</th>
+                      <th>主な対象</th>
+                      <th>暗号化回数 &amp; サイズ上限</th>
+                      <th>利用期間</th>
+                      <th>復号復元</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>JBA256G3 v1.0（製品版）</strong></td>
+                      <td>個人常用・法人業務全般</td>
+                      <td>無制限</td>
+                      <td>買い切り永久ライセンス</td>
+                      <td>永久無制限</td>
+                    </tr>
+                    <tr>
+                      <td><strong>JBA256G3 Trial v1.0</strong></td>
+                      <td>評価試用・受信者側の復号</td>
+                      <td>最大 <strong>10 回</strong>暗号化 | 単一ファイル／フォルダ <strong>500 MB</strong> まで</td>
+                      <td><strong>30 日間</strong>試用</td>
+                      <td><strong>試用期限後も永久無料・無制限</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="guide-callout tip"><strong>ヒント：</strong>Windows（ポータブル <code>.exe</code>）、macOS（Universal <code>.dmg</code>）、Linux（<code>.deb</code>／単体バイナリ）のネイティブ版を提供しています。下のスクリーンショット内の赤い番号マーカーが、各手順の説明番号と対応しています。</div>
+            </section>
+
+            <section id="step01" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 1</span>
+                <h2>ダウンロードした正規パッケージの検証（JBA256G3-Verify）</h2>
+              </div>
+              <p style="margin-bottom: 12px;">ダウンロード後、まずは独立したオフライン検証ツール（<code>JBA256G3-Verify</code>）を実行し、ファイルが破損・改ざんされていない正規版であることを確認します。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_01.webp" alt="JBA256G3-Verify 正規パッケージ検証画面" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>ダウンロード済みバイナリを選択：</strong>同一フォルダ内の実行ファイルを自動検出するほか、右側のボタンから任意の <code>.exe</code>・<code>.dmg</code>・<code>.deb</code> ファイルを手動指定できます。</div></li>
+                <li><span class="guide-num">2</span><div><strong>緑色の「正規性検証完了」カードを確認：</strong>緑色のチェック表示が出れば完全性確認済みです。赤い警告が表示された場合は直ちにファイルを削除し、公式配布元から再ダウンロードしてください。</div></li>
+                <li><span class="guide-num">3</span><div><strong>任意の手動 SHA256SUMS 照合：</strong>表示された SHA-256 フィンガープリントを公式の <code>SHA256SUMS_*.txt</code> と目視照合することもできます。</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>ヒント：</strong><code>JBA256G3-Verify</code> は OS 標準の SHA-256 を使ってネイティブに動作するため、インストール不要かつ完全オフラインで検証できます。</div>
+            </section>
+
+            <section id="step02" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 2</span>
+                <h2>起動・利用規約への同意とサインイン</h2>
+              </div>
+              <p style="margin-bottom: 12px;">ダブルクリックで起動します（初回起動時はライセンスおよび免責事項が表示されるため、「同意する」をクリックしてサインイン画面へ進みます）。</p>
+              <div class="guide-callout tip" style="margin-bottom: 14px;"><strong>青い「Windows によって PC が保護されました」画面が表示されましたか？</strong>独立開発ビルドには商用コード署名証明書がまだ付与されていないため、Windows は既定でこの SmartScreen 通知を表示します（ウイルスではありません）。公式 <code>SHA-256</code> を照合したうえで、初回のみ <strong>詳細情報 &rarr; 実行</strong> をクリックして起動してください。詳しくは <a href="download.html#smartscreen-guide" style="color:#065f46; font-weight:700; text-decoration:underline;">ダウンロード &amp; 正規性検証の図解ガイド &rarr;</a> をご覧ください。</div>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_02.webp" alt="JBA256G3 サインインダイアログ" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>アカウント名（4〜64 文字、大文字・小文字を区別）：</strong>お好みの識別名を入力します。クラウドサーバーにもローカルのアカウントデータベースにも一切保存されません。</div></li>
+                <li><span class="guide-num">2</span><div><strong>パスワード（8〜128 文字、大文字・小文字を区別）：</strong>英大文字・小文字・数字・記号を組み合わせた 8 文字以上を推奨します。</div></li>
+                <li><span class="guide-num">3</span><div><strong>パスワード表示切替：</strong>入力ミスや Caps Lock の押し間違いを防ぐため一時的に文字を確認できます。</div></li>
+                <li><span class="guide-num">4</span><div><strong>重要な注意事項：</strong>両項目とも大文字・小文字が厳密に区別されます。入力情報は RAM 内のみに保持され、アプリ終了時に自動でゼロ消去されます。</div></li>
+                <li><span class="guide-num">5</span><div><strong>サインイン確定：</strong>メイン画面に入った後も、右上のアカウントバッジをクリックしていつでもプロファイルを切り替えられます。</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>セキュリティ注意：</strong>「パスワードを忘れた場合」のリセット機能やクラウド復旧は存在しません。サインイン情報とデジタル資格情報ファイルは必ず安全なオフライン環境へバックアップしてください。</div>
+            </section>
+
+            <section id="step03" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 3</span>
+                <h2>メイン画面の構成とスムーズな拡大縮小</h2>
+              </div>
+              <p style="margin-bottom: 12px;">サインイン後、すっきりとしたシングルビュー画面が表示されます。Windows・macOS・Linux のいずれでもウィンドウ枠をドラッグまたは最大化すると、文字とボタンが比率を保って滑らかに拡大縮小されます。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_03.webp" alt="JBA256G3 メイン画面概要とスケーリングガイド" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>アカウント切替：</strong>現在使用中のセッション名（例：<code>demo_user</code>）を表示。クリックで切り替えられます。</div></li>
+                <li><span class="guide-num">2</span><div><strong>トライアル残量バー（Trial 版のみ）：</strong>残りの暗号化回数・残日数・サイズ上限（<strong>10/10 回 &middot; 30 日間 &middot; 500 MB</strong>）を表示します。</div></li>
+                <li><span class="guide-num">3</span><div><strong>暗号化／復号モード切替：</strong>ファイルをドロップすると自動判定されますが、手動で切り替えることもできます。</div></li>
+                <li><span class="guide-num">4</span><div><strong>ドロップ領域 &amp; ファイル参照ボタン：</strong>ファイルやフォルダを直接ドラッグ＆ドロップするか、参照ボタンから選択します。</div></li>
+                <li><span class="guide-num">5</span><div><strong>実行ボタン：</strong>有効な対象ファイルがキューに入ると強調表示されます。</div></li>
+                <li><span class="guide-num">6</span><div><strong>バージョン情報 &amp; 技術情報：</strong>バージョン詳細とライセンス条項を確認できます。</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>高解像度（HiDPI）ヒント：</strong>文字を大きく見たい場合はウィンドウを広げるか最大化してください。DPI の異なるマルチモニター環境でも、メイン画面・ポップアップともに鮮明にスケーリングされます。</div>
+            </section>
+
+            <section id="step04" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 4</span>
+                <h2>暗号化するファイルまたはフォルダを選択</h2>
+              </div>
+              <p style="margin-bottom: 12px;">1 回の実行につき単体ファイル最大 5 個、またはフォルダ丸ごと 1 つを単一の <code>.JBS</code> コンテナへ封緘できます。通常ファイル・フォルダ・<code>.JBS</code> ファイルを同時に混在させないでください。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_04.webp" alt="選択済みファイルおよびフォルダモードのプレビュー" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>ファイル／フォルダを選択（またはドラッグ＆ドロップ）：</strong>ファイルは <code>[FILE]</code>、フォルダは <code>[DIR]</code> として事前スキャン結果（例：28 files | 18.6 MB）付きで一覧表示され、隠しファイル・シンボリックリンク・システムリスクファイルは自動でスキップされます。</div></li>
+                <li><span class="guide-num">2</span><div><strong>キューをクリア：</strong>誤って選択した場合もいつでも一覧をリセットできます。</div></li>
+                <li><span class="guide-num">3</span><div><strong>暗号化を開始：</strong>メインの実行ボタンをクリックし、ファイル保護方式の設定画面へ進みます。</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>ワンポイント：</strong>単一ファイル暗号化では検証成功後に元ファイルを 3 パス安全消去します。フォルダ暗号化ではユーザーが削除を確定するまで元のフォルダをそのまま保持します。</div>
+            </section>
+
+            <section id="step05" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 5</span>
+                <h2>ファイル専用キー・デジタル資格情報・端末ロックを設定</h2>
+              </div>
+              <p style="margin-bottom: 12px;">「ファイル専用キー」「デジタル資格情報ファイル」「ローカル端末ロック」から少なくとも 1 つを選択します（用途に応じて組み合わせも可能です）。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_05.webp" alt="ファイルパスワード・デジタル資格情報・端末ロック設定ダイアログ" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>ファイル専用パスワード（8〜128 文字）：</strong>確認のため 2 回入力します。ここに文字を入力すると、誤設定を防ぐため下の資格情報ファイル選択欄は自動的に無効化されます。</div></li>
+                <li><span class="guide-num">2</span><div><strong>またはデジタル資格情報ファイルを選択：</strong>パスワード欄を空のままにし、任意の個人写真・動画・書類を 256-bit デジタル資格情報として指定します。復号時は変更されていない全く同じファイルを選択してください。</div></li>
+                <li><span class="guide-num">3</span><div><strong>任意のローカル端末ロック：</strong>このパソコン本体でのみ復号できるように制限します（Step 6 の警告参照）。</div></li>
+                <li><span class="guide-num">4</span><div><strong>確定して実行：</strong>即座に暗号化処理を開始します。</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>重要：</strong>デジタル資格情報に選んだファイルは必ず別のオフライン媒体へバックアップし、1 バイトも変更しないでください（JPEG の再保存や書類の編集を行うと復号できなくなります）。</div>
+            </section>
+
+            <section id="step06" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 6</span>
+                <h2>ローカル端末ロックの確認警告（オプション）</h2>
+              </div>
+              <p style="margin-bottom: 12px;">この安全確認ダイアログは、「ローカル端末ロック」にチェックを入れた場合のみ表示されます。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_06.webp" alt="ローカル端末ロック確認警告ダイアログ" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>初期選択は「いいえ (N)」：</strong>誤操作による端末ロックを防ぐため「いいえ」が既定選択されています。このハードウェアのみに復号を限定したい場合のみ「はい (Y)」をクリックしてください。</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>必読：</strong>PC の買い替え、マザーボード交換、OS のクリーン再インストールを行う前には、必ず元の端末上で端末ロック済みのすべての <code>.JBS</code> ファイルを復号しておいてください。ハードウェア構成が変わると永久に復号できなくなります。</div>
+            </section>
+
+            <section id="step07" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 7</span>
+                <h2>処理進捗の確認と封緘完了</h2>
+              </div>
+              <p style="margin-bottom: 12px;">実行中は二重起動を防ぐためボタンが一時的にロックされます。大容量ファイル（数百 MB 以上）では最初に「ファイル解析中...」フェーズが走りますが、正常な事前チェックでありフリーズではありません。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_07.webp" alt="暗号化処理中および完了画面" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>段階的ステータス &amp; 進捗バー：</strong>解析 &rarr; 暗号化 &rarr; 安全クリーンアップの順に進みます。完了前にウィンドウを強制終了しないでください。</div></li>
+                <li><span class="guide-num">2</span><div><strong>緑色の 100.0% シール確定表示：</strong>暗号化と JBA-256 改ざん防止認証シールの生成が完了し、<code>.JBS</code> ファイルが出力されたことを示します。</div></li>
+                <li><span class="guide-num">3</span><div><strong>保存先を開く：</strong>新しく作成された <code>.JBS</code> ファイルを選択した状態でエクスプローラー／Finder を直接開きます。</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>SSD 安全消去に関する補足：</strong>単一ファイルモードでは元ファイルを 3 回上書きした後に削除します。SSD のウェアレベリング特性上、フラッシュブロックに一時的な痕跡が残る可能性があるため、最高機密環境ではフルディスク暗号化（BitLocker / FileVault）との併用を推奨します。</div>
+            </section>
+
+            <section id="step08" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 8</span>
+                <h2>封緘後の元フォルダを保持するか削除するか選択</h2>
+              </div>
+              <p style="margin-bottom: 12px;">フォルダ暗号化では対象ファイルを 1 つの <code>.JBS</code> アーカイブへ封緘した後も元フォルダを自動削除せず、封緘完了後に確認ダイアログを表示します。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_08.webp" alt="元フォルダの保持または削除を確認するダイアログ" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>初期選択は「元フォルダを保持」：</strong>初回利用や重要データの場合は、まず出力された <code>.JBS</code> コンテナをテスト復号して中身が正しく復元できることを確認するまで元フォルダを残しておくことをお勧めします。</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>復号時も同じ安全設計：</strong>フォルダを復号した際も、元の <code>.JBS</code> アーカイブを保持するか削除するかを同様に確認します。</div>
+            </section>
+
+            <section id="step09" class="card">
+              <div class="step-head">
+                <span class="step-pill">Step 9</span>
+                <h2>復号復元と検証失敗時の保護動作</h2>
+              </div>
+              <p style="margin-bottom: 12px;">任意の <code>.JBS</code> ファイルを直接ダブルクリック（またはメイン画面へドラッグ＆ドロップ）し、暗号化時と完全に一致する認証情報を指定して復元します。</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_09.webp" alt="復号成功画面と検証失敗時の保護警告" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>復号成功（緑色 100.0%）：</strong>ファイル全体の認証シール検証に合格して初めて出力ファイルが書き込まれます。同名の項目がすでに存在する場合は <code>(1)</code> などの連番を付けて自動保存されるため、誤って上書きされることはありません。</div></li>
+                <li><span class="guide-num">2</span><div><strong>保存先を開く：</strong>復元されたファイルまたはフォルダをすぐに表示します。</div></li>
+                <li><span class="guide-num">3</span><div><strong>失敗時保護（赤色アラート）：</strong>認証情報の不一致、端末ロックのハードウェア不一致、あるいはファイル改ざんを検知した場合、ディスクへ平文一時ファイルを 1 バイトも書き出さずに即座に中断します。連続 1,000 回の失敗に達すると厳重警告の確認ロックが作動します。</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>注意：</strong>端末ロックされたファイルを PC-A から PC-B へ移動して復号しようとすると、平文を一切出力せずに検証失敗となります。これは想定通りの正常な保護動作です。</div>
+            </section>
+
+            <section id="guide-faq" class="card">
+              <h2>運用トラブルシューティング（FAQ）</h2>
+              <div class="guide-faq-item">
+                <h3>Q1：macOS の初回起動時に「開発元を確認できないため開けません」と表示されたら？</h3>
+                <p>まず <code>JBA256G3-Verify</code> で正規性を検証したうえで、「システム設定」&rarr;「プライバシーとセキュリティ」を開き、下へスクロールして「このまま開く」をクリックしてください（初回のみの操作です）。</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q2：Windows で青い SmartScreen「Windows によって PC が保護されました」と表示されたら？</h3>
+                <p>商用コード署名証明書の発行手続き期間中は、先に <code>JBA256G3-Verify</code> で SHA-256 フィンガープリントを検証したうえで、「詳細情報 &rarr; 実行」をクリックしてください。</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q3：一部の小規模ウイルス対策エンジンが誤検知した場合は？</h3>
+                <p>主要なエンタープライズセキュリティエンジン（CrowdStrike、BitDefender、TrendMicro、Avast、AVG、Avira、Trellix、Trapmine 等）ではクリーンと判定されています。未署名のピュアネイティブ暗号化ツールは一部のヒューリスティック判定で誤検知されることがあるため、必ず公式配布元から取得し <code>JBA256G3-Verify</code> で検証してください。</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q4：JBA256G3 Trial の 30 日間または 10 回を超えた後も、自分のファイルは復号できますか？</h3>
+                <p>はい、もちろんです。試用上限に達した後は新規暗号化のみ無効になり、永久の復号専用モードへ切り替わります。作成済みのすべての <code>.JBS</code> アーカイブは永久無料で何度でも復号できます。</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q5：忘れたパスワードやアカウントをサポートにリセットしてもらえますか？</h3>
+                <p>いいえ、できません。本ソフトは 100% オフラインでサーバーもアカウントデータベースもバックドアも存在しないため、設定したすべての認証情報が必須です。必ずオフラインでバックアップしてください。</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q6：PC の買い替えや OS 再インストール前に端末ロック済みファイルをどう扱うべきですか？</h3>
+                <p>ハードウェア交換や OS 再インストールを<em>行う前</em>に、元のパソコン上で端末ロック済みの全 <code>.JBS</code> ファイルを復号し、新しい環境の準備が整ってから再度暗号化してください。</p>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
+                <a href="download.html" class="btn btn-primary">JBA256G3 Trial &amp; Verify をダウンロード &rarr;</a>
+                <a href="contact.html?topic=support" class="btn btn-outline">お困りですか？お問い合わせへ</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">ホーム</a>
+        <a href="download.html">ダウンロード</a>
+        <a href="guide.html">操作ガイド</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

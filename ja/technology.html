@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>技術アーキテクチャ &amp; 実測ベンチマーク | CB Tec &amp; JBA256G3 v1.0</title>
+  <meta name="description" content="技術レビュアー向けの公開資料です。独自知財の保護のため、内部定数の選定やスケジュール詳細、ランタイム改ざん検知の内部構造は非公開としていますが、確立された暗号設計原則に基づき、">
+  <link rel="canonical" href="https://www.cerbertec.com/ja/technology">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/technology">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/technology">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/technology">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/technology">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/technology">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/technology">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/technology">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/technology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="技術アーキテクチャ &amp; 実測ベンチマーク | CB Tec &amp; JBA256G3 v1.0">
+  <meta property="og:description" content="技術レビュアー向けの公開資料です。独自知財の保護のため、内部定数の選定やスケジュール詳細、ランタイム改ざん検知の内部構造は非公開としていますが、確立された暗号設計原則に基づき、">
+  <meta property="og:url" content="https://www.cerbertec.com/ja/technology">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 完全オフライン 256-bit ファイル保護">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="技術アーキテクチャ &amp; 実測ベンチマーク | CB Tec &amp; JBA256G3 v1.0">
+  <meta name="twitter:description" content="技術レビュアー向けの公開資料です。独自知財の保護のため、内部定数の選定やスケジュール詳細、ランタイム改ざん検知の内部構造は非公開としていますが、確立された暗号設計原則に基づき、">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="technology" data-static-lang="ja">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">ホーム</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html" class="active">技術と実測</a>
+        <a href="demo.html">デモ体験</a>
+        <a href="download.html">ダウンロード</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">脅威情報</a>
+        <a href="roadmap.html">開発計画</a>
+        <a href="enterprise.html">法人導入</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="donate.html">開発支援</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="言語を選択">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja" selected>🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">無料試用</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">アーキテクト &amp; CISO 向け OPSEC 精査済みエンジニアリング資料</span>
+        <h1>どのような構造か？ <span>実測値で確かめる</span></h1>
+        <p class="lead">技術レビュアー向けの公開資料です。独自知財の保護のため、内部定数の選定やスケジュール詳細、ランタイム改ざん検知の内部構造は非公開としていますが、確立された暗号設計原則に基づき、<code>JBA256G3 v1.0</code>・Clang ASan + UBSan・内部セキュリティテストから得られた再現可能なネイティブ実測値を公開しています。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section-title">6 つのコアセキュリティ柱（100% ピュアネイティブ、外部暗号ゼロ）</h2>
+        <p class="section-desc">非 RSA・非 AES・ルックアップテーブル型 S-Box 不使用。Electron・Chromium・BoringSSL・OpenSSL・AES・SHA・Argon2 を一切含まず、1 MB 未満の単一ピュアネイティブバイナリで 7 言語自動検出に対応します。</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-num">柱 01 | ドメイン分離型マルチプリミティブ設計</span>
+            <h3>コアプリミティブ間の厳格な直交分離</h3>
+            <p>Bellare &amp; Rogaway のドメイン分離および NUMS 原則に従い、対称ストリームコア、256-bit ハッシュ／MAC コア、メモリハード KDF を数学的に独立した直交定数ドメインで分離し、プリミティブ間の相関を防止します。ナンスは OS ネイティブの CSPRNG から直接取得します。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">柱 02 | ARX 拡散 &times; 高次元カオス混合</span>
+            <h3>S-Box テーブル不使用・定数時間実行</h3>
+            <p>キャッシュタイミング攻撃の温床となる S-Box ルックアップテーブルを排し、多倍長非線形フォールディング、動的素数モジュラ演算、ARX カオス混合を採用。秘密値に依存する分岐やメモリアクセスを排除しています（実測タイミング比はほぼ <span class="mono">1.00&times;</span>）。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">柱 03 | 動的モジュラ非線形レイヤー</span>
+            <h3>線形・差分攻撃経路を断つビットマスク選択</h3>
+            <p>鍵スケジュールとハッシュ吸収工程に動的大素数モジュラ非線形レイヤーを導入し、条件分岐を定数時間のビットマスク選択へ置換することで、タイミングサイドチャネルを漏らさずに差分トレイルや線形近似を撹乱します。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">柱 04 | 32 MiB デュアルフェーズ耐 TMTO KDF</span>
+            <h3>GPU / ASIC 解析を阻むメモリウォール</h3>
+            <p>100% 純粋 JBA 設計のデュアルフェーズ耐サイドチャネル・メモリハード KDF（作業メモリ <span class="mono">32 MiB</span>）を採用。カスタムデジタル資格情報、専用キー、ローカル端末ロックと組み合わせ可能です。Apple Silicon 単コアで中央値 <span class="mono">約 146.3 ms</span>（ピーク RAM <span class="mono">約 33.3 MiB</span>）に抑えつつ、従来の 16 MiB 設計比でオフライン総当たり耐性を <strong>2.3 倍</strong>高めています。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">柱 05 | 厳格な Encrypt-then-MAC（EtM）</span>
+            <h3>書き込み前に全ファイル検証 — 改ざん時は 0 バイト出力</h3>
+            <p>256-bit マスター鍵、128-bit OS CSPRNG ナンス、256-bit 全ファイル認証シールによる Encrypt-then-MAC 構造を採用。ファイルロックを伴う 2 パス検証で TOCTOU 競合を防ぎ、1 bit でも改ざんがあれば <strong>ディスクへ 0 バイトも平文を書き出さず</strong>即座に復号を中止します。</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">柱 06 | デジタル資格情報 &amp; ランタイム自己検査</span>
+            <h3>手掛かりゼロの統一ヘッダー・パストラバーサル防御・起動検査</h3>
+            <p>任意の物理ファイルを 256-bit フルエントロピーのデジタル資格情報へ変換しつつ、全モードでメタデータを秘匿する均一なフレーミングを出力します。ストリーミング型フォルダコンテナは SSD に平文一時ファイルを作らず、パストラバーサルやシンボリックリンク脱出を遮断し、重複名を自動で <code>(1)</code> 保存。さらに起動時にバイナリ完全性をミリ秒で検査します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">構造的深掘り：従来型対称暗号で見落とされがちな 2 つの弱点</h2>
+        <p class="section-desc">2026年後半以降の耐量子・AI 暗号解析時代において、公開鍵や格子暗号だけでなく、対称暗号・ハッシュ層にも 2 つの構造的課題が存在します。</p>
+        <div class="grid-2" style="margin-bottom: 36px;">
+          <div class="card card-accent">
+            <span class="card-num">相違点 01 | 静的グローバル定数表 vs. ムービングターゲット</span>
+            <h3>世界共通の固定定数テーブル vs. 企業専用の独立定数ドメイン</h3>
+            <p style="margin-bottom: 10px;"><strong>従来規格の単一化リスク：</strong>世界中の何十億もの端末が、数十年前に固定された全く同じラウンド定数を共有しており、将来的な事前計算や解析上の突破口が見つかれば単一の巨大標的となります。</p>
+            <p><strong>CB Tec のムービングターゲット優位性：</strong>コアプリミティブは数学的に<strong>独立した直交定数ドメイン</strong>に配置され、法人向け SDK では<strong>企業ごとに専用の独立定数ドメイン</strong>をコンパイル可能。さらにファイルごとの一意な 128-bit ナンスと組み合わせ、<strong>1社1専用ドメイン・1ファイル1独立鍵ストリーム</strong>を実現します。</p>
+          </div>
+          <div class="card">
+            <span class="card-num">相違点 02 | 弱いパスワードというボトルネックの解消</span>
+            <h3>2<sup>256</sup> フルエントロピー飽和 + 将来の 512-bit 拡張性</h3>
+            <p style="margin-bottom: 10px;"><strong>最弱リンクの現実：</strong>実運用上の強度は <code>min(入力総エントロピー, コア鍵空間)</code> で決まります。人間が暗記する単独パスワードのエントロピーは通常 <strong>2<sup>30</sup>〜2<sup>50</sup></strong> 程度にとどまり、256-bit コアの潜在性能を活かし切れません。</p>
+            <p><strong>フル飽和 &amp; 暗号アジリティ：</strong>物理ファイルによるデジタル資格情報は <strong>フルエントロピー 256-bit ダイジェスト</strong>を注入し（32 MiB デュアルフェーズ KDF コストを乗算）、古典 <strong>2<sup>256</sup></strong>（量子グローバー 2<sup>128</sup>）鍵空間を完全に満たします。コアを 100% 自社保有しているため、極めて高い要件には <strong>512-bit 状態・ハッシュ出力</strong>へもクリーンに拡張できます。</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">主要 5 アーキテクチャとの技術能力比較</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>技術評価軸</th>
+                <th class="center">エンタープライズ HSM / Cloud KMS</th>
+                <th class="center">ネットワーク PQC 規格<br>(ML-KEM / ML-DSA)</th>
+                <th class="center">OS フルディスク暗号化<br>(BitLocker / FileVault)</th>
+                <th class="center">オープンソースツール<br>(7-Zip / VeraCrypt)</th>
+                <th class="center col-highlight">CB Tec / JBA256G3 v1.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>完全エアギャップ・オフライン動作</td>
+                <td class="center">&#x274C; ネットワーク／ラック依存</td>
+                <td class="center">&#x26A0;&#xFE0F; 通信・署名プロトコル向け</td>
+                <td class="center">&#x2705; ローカル</td>
+                <td class="center">&#x2705; ローカル</td>
+                <td class="center col-highlight">&#x2705; 100% オフライン、通信モジュールなし</td>
+              </tr>
+              <tr>
+                <td>ログイン中ファイルの保護（インフォスティーラー対策）</td>
+                <td class="center">&#x26A0;&#xFE0F; エンドポイント ACL 依存</td>
+                <td class="center">&#x274C; ローカルファイルはロック不可</td>
+                <td class="center">&#x274C; OS 解除後は平文露出</td>
+                <td class="center">&#x26A0;&#xFE0F; マウント状態に依存</td>
+                <td class="center col-highlight">&#x2705; ファイル単位隔離 + デジタル資格情報 + 端末ロック</td>
+              </tr>
+              <tr>
+                <td>オープンソース暗号ライブラリ CVE 耐性</td>
+                <td class="center">&#x26A0;&#xFE0F; ベンダー FW パッチ依存</td>
+                <td class="center">&#x26A0;&#xFE0F; OpenSSL / liboqs 依存が多い</td>
+                <td class="center">&#x26A0;&#xFE0F; 単一 OS 実装</td>
+                <td class="center">&#x26A0;&#xFE0F; 公開標準パッケージ依存</td>
+                <td class="center col-highlight">&#x2705; 外部暗号ライブラリ一切不使用</td>
+              </tr>
+              <tr>
+                <td>暗号多様性（非格子・非公開鍵）</td>
+                <td class="center">&#x274C; 単一標準規格</td>
+                <td class="center">&#x26A0;&#xFE0F; 構造化格子暗号の進化途上</td>
+                <td class="center">&#x274C; 単一 AES 規格</td>
+                <td class="center">&#x274C; 単一公開規格</td>
+                <td class="center col-highlight">&#x2705; 256-bit 純対称・非格子による多様性</td>
+              </tr>
+              <tr>
+                <td>物理ファイル・デジタル資格情報（ヘッダー痕跡ゼロ）</td>
+                <td class="center">&#x274C; なし</td>
+                <td class="center">&#x274C; なし</td>
+                <td class="center">&#x274C; TPM / PIN のみ</td>
+                <td class="center">&#x26A0;&#xFE0F; 操作が煩雑</td>
+                <td class="center col-highlight">&#x2705; あらゆるファイルを 256-bit 資格情報化</td>
+              </tr>
+              <tr>
+                <td>書き込み前検証による改ざん防御（EtM）</td>
+                <td class="center">&#x2705; あり（実装依存）</td>
+                <td class="center">&#x2705; あり</td>
+                <td class="center">&#x26A0;&#xFE0F; セクタ単位</td>
+                <td class="center">&#x274C; 7-Zip は破損出力の恐れ</td>
+                <td class="center col-highlight">&#x2705; 2 パス EtM シール、改ざん時 0 バイト</td>
+              </tr>
+              <tr>
+                <td>国際標準との役割分担</td>
+                <td class="center">基幹鍵管理・署名基盤</td>
+                <td class="center">ネットワーク通信 &amp; PKI</td>
+                <td class="center">OS ベースライン保護</td>
+                <td class="center">基本的なローカル補助</td>
+                <td class="center col-highlight"><strong>補完的な二層式静的データ金庫</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">実測ベンチマーク &amp; 内部セキュリティテスト結果</h2>
+        <p class="section-desc"><code>JBA256G3 v1.0</code> および <code>JBA256G3 Trial v1.0</code> のピュアネイティブビルドで記録した実測値です。法人技術チームは PoC 評価時にすべての数値を自社環境で再現確認できます。</p>
+
+        <h3 style="margin-bottom: 14px;">ベンチマーク 1 | 速度・バイナリサイズ・メモリプロファイル（0 B – 1 GiB）</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>評価項目</th><th class="center">実測値</th><th>エンジニアリング上の意義</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ピュアネイティブ製品版サイズ（Win / Linux .deb / macOS、7言語対応）</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>7言語自動検出内蔵（EN/ZH/JA/ES/FR/DE/RU）、1 MB 未満で即時起動、外部 DLL ゼロ（Trial Win：356.5 KB）</td></tr>
+              <tr><td>ピュアストリームコア処理スループット</td><td class="center mono">~208 MiB/s</td><td>専用のハードウェア暗号命令を使わない単コア純ソフトウェア処理</td></tr>
+              <tr><td>100 MiB フォルダコンテナ暗号化（5 MiB &times; 20 ファイル）</td><td class="center mono">1.284 s (77.9 MiB/s)</td><td>SSD に平文一時ファイルを一切生成せず、リアルタイムストリーミング＋全ファイル認証シール封緘</td></tr>
+              <tr><td>100 MiB フォルダコンテナ復号（2 パス検証）</td><td class="center mono">1.982 s (50.5 MiB/s)</td><td>Pass 1 で出力ディレクトリを作成する前にファイル全体の認証シールを完全検証</td></tr>
+              <tr><td>100 MiB 単一ファイル E2E 暗号化（KDF + シール + 3パス消去）</td><td class="center mono">2.041 s (49.0 MiB/s)</td><td>元の平文ファイルに対する 3 パス安全上書き消去を含む実測時間</td></tr>
+              <tr><td>100 MiB 単一ファイル E2E 復号（2 パス耐 TOCTOU）</td><td class="center mono">2.012 s (49.7 MiB/s)</td><td>競合状態による差し替え攻撃を防ぐ 2 パス再検証を完全実行</td></tr>
+              <tr><td>1 GiB 大容量ファイル End-to-End 処理</td><td class="center mono">21.79 s (~47 MiB/s)</td><td>段階的進捗表示（解析 &rarr; 暗号化 &rarr; クリーンアップ）＋大容量映像・ゲノム向け中断再開に対応</td></tr>
+              <tr><td>ピークメモリ消費（RSS、1 MiB 〜 1 GiB）</td><td class="center mono">~33.3 MiB（一定）</td><td>ファイルサイズが増えてもメモリ使用量は一定（KDF ピークのみ）で OOM を防止</td></tr>
+              <tr><td>ファイルあたりの暗号文フレーミングオーバーヘッド</td><td class="center mono">極小固定（&lt; 150 Bytes）</td><td>1 KB でも 10 GB でも認証ヘッダーとシールの増加は常に 150 Bytes 未満の固定値</td></tr>
+              <tr><td>32 MiB デュアルフェーズ耐 TMTO KDF レイテンシ</td><td class="center mono">~146.3 ms（Apple Silicon）</td><td>従来の 16 MiB KDF より 2.3 倍高い解析障壁を保ちつつ快適な操作感を維持</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">ベンチマーク 2 | 統計的乱数性・雪崩効果・サイドチャネル検証</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>検証テスト</th><th>実測結果</th><th class="center">判定</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>定数時間鍵スケジュール（2,000 回の平滑数 vs. 半素数計測）</td><td class="mono">1.000&times; – 1.046&times;（理想値：1.00&times;）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>極端な退化入力ストレス（全ビット 0 / 全ビット 1）</td><td>シャノンエントロピー <span class="mono">7.9998+ bits/byte</span>（ホワイトノイズ級）、カイ二乗検定合格、漏えい 0</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>雪崩効果 &amp; ドメイン距離（単一パラメータ反転）</td><td>ハミング距離 <span class="mono">126 – 139 / 256 bits</span>（理想値：128 bits）</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>関連 IV 非重複テスト（<code>iv + delta</code> vs. <code>counter = delta</code>）</td><td><span class="mono">100 / 100 ペア</span>が完全に独立した鍵ストリームを生成</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>ハッシュ出力ビット活性度</td><td><span class="mono">256 / 256 bits</span> すべて活性、デッドビット 0、終了時コンテキスト即時消去</td><td class="center"><span class="pill-pass">PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">ベンチマーク 3 | メモリ安全性・内部セキュリティテスト・ネイティブ改ざん防御</h3>
+        <div class="table-wrap" style="margin-bottom: 32px;">
+          <table>
+            <thead>
+              <tr><th>テストスイート</th><th>検証対象範囲</th><th class="center">結果</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clang ASan + UBSan 演算・コールドスタート回帰試験</td>
+                <td>定数時間パス、KDF 雪崩効果、NULL とゼロベクトルの分離、0 バイト境界、コールドスタート初期化順序、メモリ完全ゼロ消去</td>
+                <td class="center"><span class="pill-pass">ALL PASS（エラー 0）</span></td>
+              </tr>
+              <tr>
+                <td>内部セキュリティテスト &amp; ファジング</td>
+                <td>定数時間モジュラ層・タイミング検証、32 MiB デュアルフェーズ KDF 検査、ヘッダー認証ビット反転試験、数万件の異常・再開ファズケース（完全報告書は NDA 下で法人向け提供）</td>
+                <td class="center"><span class="pill-pass">CORE PASS</span></td>
+              </tr>
+              <tr>
+                <td>フォルダコンテナ &amp; トライアル機能試験</td>
+                <td>多階層 Unicode フォルダ、隠し／リスクファイル除外、元フォルダ保持／確認削除、重複復元時の自動 <code>(1)</code> 上書き防止、500 MB 上限、10回・30日後の復号専用モード切替（Linux コンテナで検証済み）</td>
+                <td class="center"><span class="pill-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>3 プラットフォーム・ピュアネイティブ 1-bit 改ざん試験</td>
+                <td>パッケージ済み Windows / macOS / Linux 実行ファイルに対し意図的に 1 bit を改変</td>
+                <td class="center"><span class="pill-pass">起動時即時ロックアウト</span></td>
+              </tr>
+              <tr>
+                <td>クロスプラットフォーム・バイナリ純度監査</td>
+                <td>コンパイラ警告ゼロ、Electron / Chromium / BoringSSL / OpenSSL / AES / SHA / Argon2 一切不使用。macOS Universal、Windows x64（外部 DLL ゼロ）、Linux x64（GTK3 + TUI）、Android（純 SAF・危険権限ゼロ）</td>
+                <td class="center"><span class="pill-pass">ALL PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>詳細な技術資料が必要ですか？</h3>
+          <p>公開概要資料およびユーザーガイドは正式リリースと併せて公開予定です。完全な内部セキュリティテスト報告書は、法人向けに NDA 締結のうえご提供いたします。</p>
+          <div class="grid-2" style="margin-top: 14px;">
+            <button class="btn btn-outline" onclick="showToast('公開概要資料は最終調整中です。先行閲覧をご希望の場合はお問い合わせページよりご連絡ください')">アーキテクチャ比較：CB Tec vs. 従来型対称暗号（概要）</button>
+            <button class="btn btn-outline" onclick="showToast('公開概要資料は最終調整中です。先行閲覧をご希望の場合はお問い合わせページよりご連絡ください')">補完的ポジショニング：CB Tec &amp; 耐量子格子暗号（概要）</button>
+            <a href="guide.html" class="btn btn-outline">JBA256G3 v1.0 / Trial v1.0 図解ユーザーガイド &rarr;</a>
+            <a href="contact.html?topic=enterprise" class="btn btn-primary">完全版・内部セキュリティテスト報告書を請求（法人 NDA） &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">操作ガイド</a>
+        <a href="index.html">ホーム</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

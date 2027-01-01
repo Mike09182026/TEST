@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>Demo Interactiva | CB Tec y JBA256G3</title>
+  <meta name="description" content="Todo en esta página se simula localmente en tu navegador (no se sube nada). Explora el sellado con credencial digital, el bloqueo por alteración de 1 bit, la…">
+  <link rel="canonical" href="https://www.cerbertec.com/es/demo">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/demo">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/demo">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/demo">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/demo">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/demo">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/demo">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/demo">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Demo Interactiva | CB Tec y JBA256G3">
+  <meta property="og:description" content="Todo en esta página se simula localmente en tu navegador (no se sube nada). Explora el sellado con credencial digital, el bloqueo por alteración de 1 bit, la…">
+  <meta property="og:url" content="https://www.cerbertec.com/es/demo">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-es.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Protección Offline de Archivos 256-bit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demo Interactiva | CB Tec y JBA256G3">
+  <meta name="twitter:description" content="Todo en esta página se simula localmente en tu navegador (no se sube nada). Explora el sellado con credencial digital, el bloqueo por alteración de 1 bit, la…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-es.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="demo" data-static-lang="es">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">Tecnología</a>
+        <a href="demo.html" class="active">Demo</a>
+        <a href="download.html">Descargas</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">Alertas</a>
+        <a href="roadmap.html">Hoja de ruta</a>
+        <a href="enterprise.html">Empresas</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contacto</a>
+        <a href="donate.html">Apoyar I+D</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="Seleccionar idioma">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es" selected>🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">Prueba gratis</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">SIN DESCARGAS &middot; SE EJECUTA 100% EN TU NAVEGADOR</span>
+        <h1>Dedica 30 Segundos a <span>Probarlo en Vivo</span></h1>
+        <p class="lead">Todo en esta página se simula localmente en tu navegador (no se sube nada). Explora el sellado con credencial digital, el bloqueo por alteración de 1 bit, la restauración sin sobrescrituras y el consumo constante de memoria.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container" style="display: flex; flex-direction: column; gap: 36px;">
+        <div class="card card-accent demo-box">
+          <span class="card-num">DEMO 01 | SELLADO, DETECCIÓN DE ALTERACIONES Y RESTAURACIÓN SEGURA</span>
+          <h3>Haz Clic para Ver Cómo se Bloquean Archivos, se Detectan Alteraciones y se Evitan Sobrescrituras</h3>
+          <div class="grid-2">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <strong style="font-size:13px;">1. Elige un objetivo de ejemplo:</strong>
+                <div class="pill-group" id="target-group" style="margin-top:6px;">
+                  <button class="pill-opt active" onclick="setTarget(this, 'Contrato_Confidencial.pdf')">Contrato_Confidencial.pdf</button>
+                  <button class="pill-opt" onclick="setTarget(this, 'Carpeta_Proyecto/')">Carpeta_Proyecto/</button>
+                </div>
+              </div>
+              <div>
+                <strong style="font-size:13px;">2. Elige tu modo de protección:</strong>
+                <div class="pill-group" id="mode-group" style="margin-top:6px;">
+                  <button class="pill-opt active" onclick="setMode(this, 'Credencial digital personalizada (Foto / Video / Archivo)')">Usar una Foto / Archivo como Credencial</button>
+                  <button class="pill-opt" onclick="setMode(this, 'Bloqueo local del dispositivo en un clic')">Bloquear a Esta Computadora</button>
+                  <button class="pill-opt" onclick="setMode(this, 'Clave dedicada por archivo')">Definir una Clave Dedicada</button>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                <button class="btn btn-primary btn-sm" onclick="runEncryptSim()">&#9654; Simular Cifrado</button>
+                <button class="btn btn-outline btn-sm" onclick="runTamperSim()">&#9888;&#xFE0F; Alterar 1 Bit</button>
+                <button class="btn btn-outline btn-sm" onclick="runDecryptSim()">Simular Restauración con Nombre Duplicado</button>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div id="sim-status" class="sim-alert">Listo: haz clic en "Simular Cifrado" a la izquierda para comenzar</div>
+              <div id="sim-log" class="sim-output">Esperando acción...<br>Perfil del contenedor: Sobrecarga fija mínima (&lt; 150 Bytes) + encapsulado uniforme sin pistas + sello completo de 256-bit</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card demo-box">
+          <span class="card-num">DEMO 02 | ¿EXPLOTA LA RAM CON ARCHIVOS GIGANTES?</span>
+          <h3>Desliza el Control para Comparar el Uso de Memoria a Gran Escala</h3>
+          <p>Tamaño de archivo simulado: <strong id="size-label" style="color:var(--accent);">100 MB</strong></p>
+          <input type="range" id="size-slider" min="10" max="20480" value="100" step="10" oninput="updateScaleSim(this.value)">
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px;">
+                <span><strong>RAM Pico de CB Tec / JBA256G3</strong> (KDF de 32 MiB, flujo constante)</span>
+                <span class="mono" id="cb-mem">~33.3 MiB</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:10%; background:var(--accent);"></div></div>
+              <p style="margin-top:6px; font-size:12px;">Tiempo estimado: <strong id="cb-time">~2.0 s</strong> (reanudable)</p>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px;">
+                <span><strong>Herramienta Heredada Sin Flujo</strong> (crece con el tamaño del archivo)</span>
+                <span class="mono" id="trad-mem" style="color:var(--warn);">~140 MiB</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="trad-bar" style="width:20%; background:var(--warn);"></div></div>
+              <p style="margin-top:6px; font-size:12px;">Riesgo de fallo por falta de memoria: <strong id="trad-risk">Bajo</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card demo-box">
+          <span class="card-num">DEMO 03 | ¿QUÉ CONFIGURACIÓN SE ADAPTA MEJOR A TI?</span>
+          <h3>Elige el Escenario Más Cercano al Tuyo</h3>
+          <p>Haz clic en una de las opciones siguientes:</p>
+          <div class="pill-group">
+            <button class="pill-opt" onclick="showRec('personal')">Proteger fotos personales, contratos o carpetas completamente sin conexión</button>
+            <button class="pill-opt" onclick="showRec('laptop')">Viajo con frecuencia con laptop y me preocupa el robo del disco</button>
+            <button class="pill-opt" onclick="showRec('web3')">Crear un respaldo en frío sin conexión para frases semilla o claves privadas Web3</button>
+            <button class="pill-opt" onclick="showRec('b2b')">Integrar en software corporativo, proteger modelos de IA o desplegar credenciales privadas</button>
+          </div>
+          <div id="rec-box" class="sim-alert" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">Guía de uso</a>
+        <a href="index.html">Inicio</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+    const D = {"defaultTarget": "Contrato_Confidencial.pdf", "defaultMode": "Credencial digital personalizada (Foto / Video / Archivo)", "encStatus": "¡Sellado! KDF de doble fase de 32 MiB completada: todos los nombres y la estructura quedaron ocultos", "encOrigFolder": "La carpeta original del proyecto se conserva intacta por defecto (limpieza confirmada opcional tras verificar)", "encOrigFile": "En archivo único, el original en texto plano se destruye de forma segura solo tras superar la verificación", "encLogTarget": "Objetivo", "encLogMode": "Protección", "encLogModeNote": " (sin pistas sobre la estrategia en la cabecera)", "encLogContainer": "Contenedor: vault_archive.jbs (sobrecarga fija &lt; 150 Bytes)", "encLogOrig": "Manejo del original", "tamperStatus": "¡Bloqueado! Se detectó una alteración de 1 bit: descifrado detenido de inmediato", "tamperLog": "Falló la verificación de sello en dos pasadas de la Pasada 1 (el sello completo de 256-bit no coincide)<br>Acción: Abortado de inmediato con <strong>0 bytes de texto plano escritos en disco<\/strong>.", "decStatus": "¡Doble clic en .JBS verificado! Nombre existente detectado: guardado seguro sin sobrescribir", "decOutFolder": "Carpeta_Proyecto (1)/", "decOutFile": "Contrato_Confidencial (1).pdf", "decLogVerify": "Verificación: sello completo de la Pasada 1 confirmado &rarr; restaurando de forma segura", "decLogGuard": "Protección contra sobrescritura: guardado automáticamente como", "decLogGuardTail": " sin sobrescribir archivos existentes", "decLogBackup": "Archivo de respaldo: el .JBS original se conserva por defecto con limpieza confirmada opcional.", "secFmt": "~{s} s", "gibFmt": "~{v} GiB", "mibFmt": "~{v} MiB", "riskHigh": "Muy alto (probable cierre por falta de RAM)", "riskMed": "Elevado", "riskLow": "Bajo", "rec": {"personal": "Recomendado: <strong>JBA256G3 Trial v1.0 + Credencial digital personalizada<\/strong>. Arranque instantáneo en menos de 1 MB: usa cualquier foto o video personal como credencial de 256-bit, 100% sin conexión y con descifrado gratis para siempre.", "laptop": "Recomendado: <strong>JBA256G3 + Bloqueo local del dispositivo en un clic<\/strong>. Vincula los archivos estrictamente a esa laptop para que un disco robado no pueda descifrarse en otro equipo (recuerda descifrar antes de cambiar hardware).", "web3": "Recomendado: <strong>Avalon ColdKey<\/strong>: bóveda aislada independiente para frases semilla y claves privadas, diseñada para respaldo en frío y entrega segura a un destinatario de confianza.", "b2b": "Recomendado: <strong>SDK Nativo JBA256G3 v1.0 (&lt; 135 KB)<\/strong>. Contáctanos para solicitar el Informe de Pruebas Internas de Seguridad bajo NDA, compilaciones de dominio privado corporativo y credenciales antifalsificación."}};
+    let simTarget = D.defaultTarget;
+    let simMode = D.defaultMode;
+    function setTarget(btn, val) {
+      simTarget = val;
+      btn.parentElement.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setMode(btn, val) {
+      simMode = val;
+      btn.parentElement.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function runEncryptSim() {
+      const st = document.getElementById('sim-status');
+      st.className = 'sim-alert';
+      st.textContent = D.encStatus;
+      const origNote = simTarget.endsWith('/') ? D.encOrigFolder : D.encOrigFile;
+      document.getElementById('sim-log').innerHTML =
+        `${D.encLogTarget}: ${simTarget}<br>${D.encLogMode}: ${simMode}${D.encLogModeNote}<br>${D.encLogContainer}<br>${D.encLogOrig}: ${origNote}`;
+    }
+    function runTamperSim() {
+      const st = document.getElementById('sim-status');
+      st.className = 'sim-alert danger';
+      st.textContent = D.tamperStatus;
+      document.getElementById('sim-log').innerHTML = D.tamperLog;
+    }
+    function runDecryptSim() {
+      const st = document.getElementById('sim-status');
+      st.className = 'sim-alert';
+      st.textContent = D.decStatus;
+      const outName = simTarget.endsWith('/') ? D.decOutFolder : D.decOutFile;
+      document.getElementById('sim-log').innerHTML =
+        `${D.decLogVerify}<br>${D.decLogGuard} <strong>${outName}</strong>${D.decLogGuardTail}<br>${D.decLogBackup}`;
+    }
+    function updateScaleSim(mb) {
+      mb = Number(mb);
+      const label = mb >= 1024 ? (mb / 1024).toFixed(1) + ' GB' : mb + ' MB';
+      document.getElementById('size-label').textContent = label;
+      const secs = Math.max(0.2, mb / 48).toFixed(1);
+      document.getElementById('cb-time').textContent = D.secFmt.replace('{s}', secs);
+      const tradMb = Math.round(mb * 1.4);
+      document.getElementById('trad-mem').textContent = tradMb >= 1024
+        ? D.gibFmt.replace('{v}', (tradMb / 1024).toFixed(1))
+        : D.mibFmt.replace('{v}', String(tradMb));
+      const pct = Math.min(100, Math.max(10, (mb / 4096) * 100));
+      document.getElementById('trad-bar').style.width = pct + '%';
+      document.getElementById('trad-risk').textContent = mb > 2048 ? D.riskHigh : (mb > 500 ? D.riskMed : D.riskLow);
+    }
+    function showRec(type) {
+      const box = document.getElementById('rec-box');
+      box.style.display = 'block';
+      box.className = 'sim-alert';
+      box.innerHTML = (D.rec && D.rec[type]) || '';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const slider = document.getElementById('size-slider');
+      if (slider) updateScaleSim(slider.value);
+    });
+  </script>
+</body>
+</html>

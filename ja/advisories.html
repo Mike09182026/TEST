@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>セキュリティ勧告・最新脅威動向 | CB Tec</title>
+  <meta name="description" content="CISA・NIST などの公式勧告や、実際に発生している総当たり攻撃・暗号ライブラリ脆弱性の動向を継続的に追跡し、ローカルファイルをどう守るべきかを分かりやすく整理しています。">
+  <link rel="canonical" href="https://www.cerbertec.com/ja/advisories">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/advisories">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/advisories">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/advisories">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/advisories">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/advisories">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/advisories">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/advisories">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/advisories">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="セキュリティ勧告・最新脅威動向 | CB Tec">
+  <meta property="og:description" content="CISA・NIST などの公式勧告や、実際に発生している総当たり攻撃・暗号ライブラリ脆弱性の動向を継続的に追跡し、ローカルファイルをどう守るべきかを分かりやすく整理しています。">
+  <meta property="og:url" content="https://www.cerbertec.com/ja/advisories">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 完全オフライン 256-bit ファイル保護">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="セキュリティ勧告・最新脅威動向 | CB Tec">
+  <meta name="twitter:description" content="CISA・NIST などの公式勧告や、実際に発生している総当たり攻撃・暗号ライブラリ脆弱性の動向を継続的に追跡し、ローカルファイルをどう守るべきかを分かりやすく整理しています。">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ja.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="advisories" data-static-lang="ja">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">ホーム</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">技術と実測</a>
+        <a href="demo.html">デモ体験</a>
+        <a href="download.html">ダウンロード</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html" class="active">脅威情報</a>
+        <a href="roadmap.html">開発計画</a>
+        <a href="enterprise.html">法人導入</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="donate.html">開発支援</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="言語を選択">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja" selected>🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">無料試用</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">SECURITY ADVISORIES</span>
+        <h1><span>セキュリティ勧告</span>：現場でいま何が起きているのか？</h1>
+        <p class="lead">CISA・NIST などの公式勧告や、実際に発生している総当たり攻撃・暗号ライブラリ脆弱性の動向を継続的に追跡し、ローカルファイルをどう守るべきかを分かりやすく整理しています。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card card-accent">
+            <span class="card-num">CISA 警告 | 今盗み、将来復号する（HNDL）</span>
+            <h3>攻撃者は身代金要求だけでなく、バックアップを丸ごと窃取する</h3>
+            <p>CISA は、攻撃者が無暗号または脆弱にロックされたバックアップを今のうちに持ち出し、将来の計算能力向上を待って解読する脅威を繰り返し警告しています。</p>
+            <ul class="clean-list">
+              <li><strong>CB Tec のアプローチ</strong>：<code>JBA256G3</code> の 256-bit オフライン暗号でフォルダごと封緘し、すべてのファイル名・階層構造をクラウドに一切触れさせず秘匿します。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">NIST 指針 | 長期保管データの対策は今すぐ着手すべき</span>
+            <h3>何年も保管する機密データの移行を先送りできない</h3>
+            <p>NIST は官民双方に対し、特に長期保存が求められる研究開発・法務・医療・金融アーカイブについて、レガシー暗号からの早期移行を強く促しています。</p>
+            <ul class="clean-list">
+              <li><strong>CB Tec のアプローチ</strong>：ネットワーク通信は NIST 格子暗号規格（FIPS 203/204/205）に任せ、ローカルディスクとコールドバックアップは 256-bit 鍵とフルエントロピー資格情報で保護します。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">計算能力の急伸 | GPU 解析速度の加速</span>
+            <h3>人間が暗記できる単独パスワードだけでは、もはや不十分</h3>
+            <p>マルチ GPU によるオフライン解析リグは弱いパスワードを驚異的な速度で総当たり試行するため、従来の ZIP 暗号や軽量ハッシュは数分で破られる恐れがあります。</p>
+            <ul class="clean-list">
+              <li><strong>CB Tec のアプローチ</strong>：従来の 16 MiB 設計比で 2.3 倍の障壁を持つ <strong>32 MiB デュアルフェーズ・メモリハード KDF ウォール</strong>に、カスタムデジタル資格情報・専用キー・ローカル端末ロックを組み合わせられます。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">サプライチェーン | 単一ライブラリ依存のモノカルチャーリスク</span>
+            <h3>オープンソース暗号の 1 件の CVE が数百万アプリへ波及</h3>
+            <p>広く共有されているオープンソース暗号パッケージや肥大化したブラウザシェル製アプリでは高深刻度 CVE が繰り返され、IT 部門は終わりのない緊急パッチ対応に追われています。</p>
+            <ul class="clean-list">
+              <li><strong>CB Tec のアプローチ</strong>：1 MB 未満でゼロから設計した 100% ピュアネイティブコア。Electron・Chromium・OpenSSL・BoringSSL への依存はゼロです。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">米国政府機関の最新公式勧告（NIST / NSA / CISA）</h2>
+        <p class="section-desc">当社の主張を鵜呑みにする必要はありません。以下の公式一次情報を新しい順にご確認ください。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>機関 / 識別子</th>
+                <th>日付</th>
+                <th>勧告タイトル &amp; 要約</th>
+                <th class="center">公式ソース</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">移行タイムライン更新</span></td>
+                <td>2026-12-30</td>
+                <td><strong>Accelerated Cryptographic Algorithm Transition Timeline</strong><br>NIST は従来の公開鍵暗号の廃止スケジュールを大幅に前倒ししました。384 ビット未満の楕円曲線（広く使われている P-256 や Ed25519 を含む）は即時非推奨となり、2027年12月31日以降は新規保護での使用が禁止されます。また RSA および P-384/P-521 も 2028年12月31日以降の非推奨へと繰り上げられました。</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">NIST公式を見る &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>ODNI / ONCD / NSA / CISA / NIST</strong><br><span class="mono">米国政府共同声明</span></td>
+                <td>2026-12-30</td>
+                <td><strong>USG Follow-Up Joint Statement on Post-Quantum Cryptography</strong><br>米国 5 大インテリジェンス・サイバーセキュリティ機関が連携して続報声明を発出。DSA、非推奨 Diffie-Hellman 群、ペアリングベース暗号の即時対策を求めるとともに、P-256/Ed25519 の移行と暗号アジリティ（Crypto-Agility）の優先を強調しました。</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">NSA公式を見る &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">CISA Alert</span></td>
+                <td>2026-12-15<br><span class="mono" style="font-size:11px; color:var(--text-muted);">初報：11/30</span></td>
+                <td><strong>Defending Against Malicious Use of Agentic Offensive Frameworks</strong><br>CISA は、攻撃者が AI 駆動の自律型攻撃フレームワーク（AOF）を悪用し、脆弱性公開から自動侵入・データ窃取までの時間窓をわずか数分へ圧縮していると警告。事前にローカルファイルを暗号化しておくことが極めて重要な最終防衛線になると指摘しています。</td>
+                <td class="center"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">CISA公式を見る &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>ONCD / NSA / CISA</strong><br><span class="mono">共同声明</span></td>
+                <td>2026-12-02</td>
+                <td><strong>Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</strong><br>暗号解析およびセキュリティ分野における先端 AI 研究の急速な進展を受け、ONCD・NSA・CISA は各組織に対し、暗号モダナイゼーションを遠い数年先の計画ではなく直近の最優先課題として取り組むよう呼びかけました。</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">NSA公式を見る &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA KEV</strong><br><span class="mono">CVE-2026-123158</span></td>
+                <td>2026-11-09<br><span class="mono" style="font-size:11px; color:var(--text-muted);">12月 KEV 急増</span></td>
+                <td><strong>OpenSSH Authentication Bypass ("SSHole") &amp; Late-2026 KEV Surge</strong><br>CISA は実環境で悪用中の OpenSSH 認証バイパス脆弱性を KEV カタログへ追加。続いて 12 月には Cisco・F5・VMware・Microsoft 各製品で悪用脆弱性が急増し、単一スタックのサプライチェーン集中リスクが改めて浮き彫りになりました。</td>
+                <td class="center"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">KEV一覧を見る &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-293A</span></td>
+                <td>2026-10-20</td>
+                <td><strong>#StopRansomware: SafePay Ransomware</strong><br>国際共同勧告により、SafePay が世界 600 以上の組織に被害を与えていると警告。露出した VPN 認証情報を悪用し、シャドウコピーの停止、NAS バックアップの初期化、二重恐喝を実行する手口が報告されています。</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">CISA公式を見る &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">NISTIR 8547</span></td>
+                <td>2026-10</td>
+                <td><strong>Transition to Post-Quantum Cryptography Standards</strong><br>従来の RSA・ECDSA などの公開鍵アルゴリズムを段階的に廃止する NIST の基礎ロードマップ（その後 2026年12月30日にさらに前倒しされました）。</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">NIST公式を見る &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-222A</span></td>
+                <td>2026-08-10</td>
+                <td><strong>#StopRansomware: Gunra Ransomware</strong><br>重要インフラを標的とする二重恐喝型ランサムウェアへの勧告。CISA はオフラインかつ改変不能な独立バックアップの維持を明確に推奨しています。</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">CISA公式を見る &#8599;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">操作ガイド</a>
+        <a href="index.html">ホーム</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
