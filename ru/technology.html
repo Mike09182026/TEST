@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>Архитектура и бенчмарки | CB Tec и JBA256G3 v1.0</title>
+  <meta name="description" content="Подготовлено для технических экспертов. В целях защиты интеллектуальной собственности внутренний выбор констант, параметры планирования и детали механизмов…">
+  <link rel="canonical" href="https://www.cerbertec.com/ru/technology">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/technology">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/technology">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/technology">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/technology">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/technology">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/technology">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/technology">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/technology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Архитектура и бенчмарки | CB Tec и JBA256G3 v1.0">
+  <meta property="og:description" content="Подготовлено для технических экспертов. В целях защиты интеллектуальной собственности внутренний выбор констант, параметры планирования и детали механизмов…">
+  <meta property="og:url" content="https://www.cerbertec.com/ru/technology">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Автономная 256-битная защита файлов">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Архитектура и бенчмарки | CB Tec и JBA256G3 v1.0">
+  <meta name="twitter:description" content="Подготовлено для технических экспертов. В целях защиты интеллектуальной собственности внутренний выбор констант, параметры планирования и детали механизмов…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="technology" data-static-lang="ru">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html" class="active">Технология</a>
+        <a href="demo.html">Демо</a>
+        <a href="download.html">Скачать</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">Угрозы</a>
+        <a href="roadmap.html">Планы</a>
+        <a href="enterprise.html">Бизнес</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+        <a href="donate.html">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="Выбрать язык">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru" selected>🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">Пробовать</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">ИНЖЕНЕРНОЕ ДОСЬЕ С СОБЛЮДЕНИЕМ OPSEC ДЛЯ АРХИТЕКТОРОВ И CISO</span>
+        <h1>Как это устроено? <span>Проверьте измеренные показатели</span></h1>
+        <p class="lead">Подготовлено для технических экспертов. В целях защиты интеллектуальной собственности внутренний выбор констант, параметры планирования и детали механизмов самозащиты публично не раскрываются; вместо этого мы объясняем архитектуру безопасности через общепризнанные криптографические принципы и воспроизводимые нативные бенчмарки <code>JBA256G3 v1.0</code>, Clang ASan + UBSan и внутреннего тестирования безопасности.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section-title">Шесть ключевых опор безопасности (100% нативный код, ноль внешней криптографии)</h2>
+        <p class="section-desc">Не RSA, не AES и полностью без таблиц подстановки S-Box. Без Electron, Chromium, BoringSSL, OpenSSL, AES, SHA и Argon2 — с поддержкой 7 автоопределяемых языков внутри одного чисто нативного бинарника размером менее 1 MB.</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-num">ОПОРА 01 | РАЗДЕЛЕНИЕ ДОМЕНОВ МУЛЬТИПРИМИТИВОВ</span>
+            <h3>Строгая ортогональная изоляция базовых примитивов</h3>
+            <p>В соответствии с принципами разделения доменов Белларе и Рогэвея и подходом NUMS наше симметричное потоковое ядро, 256-bit ядро хеширования/MAC и memory-hard KDF работают в математически независимых ортогональных доменах констант, исключая перекрёстную корреляцию. Нонсы формируются напрямую через нативный CSPRNG операционной системы.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">ОПОРА 02 | ARX-ДИФФУЗИЯ &times; МНОГОМЕРНЫЙ ХАОС</span>
+            <h3>Без табличных S-Box, выполнение за постоянное время</h3>
+            <p>Отказ от уязвимых к тайминговым атакам по кэшу таблиц S-Box в пользу широкого целочисленного нелинейного свёртывания, динамической модульной арифметики по простым числам и хаотического ARX-перемешивания — без зависящих от секрета ветвлений или обращений к памяти (измеренное соотношение времени близко к <span class="mono">1.00&times;</span>).</p>
+          </div>
+          <div class="card">
+            <span class="card-num">ОПОРА 03 | ДИНАМИЧЕСКИЙ МОДУЛЬНЫЙ НЕЛИНЕЙНЫЙ СЛОЙ</span>
+            <h3>Битовое маскирование против линейных и дифференциальных путей</h3>
+            <p>Вводит динамический модульный нелинейный слой на больших простых числах на этапах расписания ключей и поглощения хеша, заменяя условные переходы битовым маскированием за постоянное время для разрушения дифференциальных траекторий и линейных аппроксимаций без утечек по времени.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">ОПОРА 04 | 32 MiB ДВУХФАЗНАЯ ANTI-TMTO KDF</span>
+            <h3>Стена памяти, тормозящая перебор на GPU и ASIC</h3>
+            <p>100% чистая двухфазная memory-hard KDF семейства JBA, устойчивая к атакам по сторонним каналам (<span class="mono">32 MiB</span> рабочей памяти), совместимая с цифровыми удостоверениями, отдельными ключами и локальной привязкой. Медианная задержка на одном ядре Apple Silicon составляет <span class="mono">~146.3 ms</span> (пик RAM <span class="mono">~33.3 MiB</span>) — барьер офлайн-перебора в <strong>2,3&times;</strong> выше, чем у прежних 16 MiB схем.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">ОПОРА 05 | СТРОГИЙ ENCRYPT-THEN-MAC (EtM)</span>
+            <h3>Сначала полная проверка файла — 0 байт на диск при подмене</h3>
+            <p>Архитектура Encrypt-then-MAC с 256-bit мастер-ключом, 128-bit нонсом от системного CSPRNG и 256-bit печатью всего файла. Двухпроходная верификация с блокировкой файла предотвращает состояния гонки TOCTOU — любое изменение даже на 1 бит останавливает расшифровку, оставляя <strong>0 байт открытого текста на диске</strong>.</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">ОПОРА 06 | ЦИФРОВЫЕ УДОСТОВЕРЕНИЯ И САМОПРОВЕРКА</span>
+            <h3>Единый формат без подсказок, защита путей и проверка при старте</h3>
+            <p>Любой физический файл преобразуется в 256-bit цифровое удостоверение полной энтропии с унифицированным скрытием метаданных во всех режимах. Потоковые контейнеры папок не пишут временных открытых файлов на SSD, блокируют обход путей (path traversal) и выход по симлинкам, автоматически переименовывают дубликаты в <code>(1)</code> и проверяют целостность бинарника за миллисекунды при запуске.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Структурный разбор: две недооценённые слабости традиционных симметричных схем</h2>
+        <p class="section-desc">В постквантовую эпоху и эпоху ИИ-криптоанализа конца 2026 года и далее симметричные алгоритмы и хеш-функции сталкиваются с двумя структурными рисками помимо асимметричной и решёточной математики.</p>
+        <div class="grid-2" style="margin-bottom: 36px;">
+          <div class="card card-accent">
+            <span class="card-num">ОТЛИЧИЕ 01 | ПОДВИЖНАЯ ЦЕЛЬ ПРОТИВ ЕДИНЫХ СТАТИЧНЫХ ТАБЛИЦ</span>
+            <h3>Глобальные фиксированные таблицы констант против частных доменов компаний</h3>
+            <p style="margin-bottom: 10px;"><strong>Риск однородности старых стандартов:</strong> миллиарды устройств по всему миру используют одни и те же статичные раундовые константы, зафиксированные десятилетия назад — образуя одну глобальную неподвижную мишень на случай появления предвычислений или аналитических сокращений.</p>
+            <p><strong>Преимущество подвижной цели CB Tec:</strong> базовые примитивы располагаются в математически <strong>независимых ортогональных</strong> доменах констант, а наш Enterprise SDK компилирует <strong>выделенные частные домены констант для каждой организации</strong> в сочетании с уникальными 128-bit нонсами на файл — обеспечивая принцип <strong>один частный домен на компанию, один независимый ключевой поток на файл</strong>.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">ОТЛИЧИЕ 02 | УСТРАНЕНИЕ УЗКОГО МЕСТА СЛАБЫХ ПАРОЛЕЙ</span>
+            <h3>Полное насыщение энтропии 2<sup>256</sup> + готовность к 512-bit</h3>
+            <p style="margin-bottom: 10px;"><strong>Реальность самого слабого звена:</strong> практическая стойкость ограничена величиной <code>min(энтропия входных данных, пространство ключей ядра)</code>. Пароль, который способен запомнить человек, обычно даёт лишь <strong>2<sup>30</sup>–2<sup>50</sup></strong> бит энтропии, оставляя 256-bit ядро недоиспользованным.</p>
+            <p><strong>Полное насыщение и криптогибкость:</strong> физические файлы в роли цифровых удостоверений вводят <strong>дайджест полной 256-bit энтропии</strong> (помноженный на стоимость 32 MiB двухфазной KDF), полностью насыщая всё классическое пространство <strong>2<sup>256</sup></strong> (и 2<sup>128</sup> против квантового алгоритма Гровера). Поскольку мы на 100% контролируем ядро, внедрения со сверхвысокими требованиями могут быть чисто расширены до <strong>512-bit состояния и хешей</strong>.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">Сравнение технических возможностей пяти основных архитектур</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Технический критерий</th>
+                <th class="center">Корпоративные HSM / Cloud KMS</th>
+                <th class="center">Сетевые PQC-стандарты<br>(ML-KEM / ML-DSA)</th>
+                <th class="center">Полное шифрование диска ОС<br>(BitLocker / FileVault)</th>
+                <th class="center">Утилиты с открытым кодом<br>(7-Zip / VeraCrypt)</th>
+                <th class="center col-highlight">CB Tec / JBA256G3 v1.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Автономная работа без сети (Air-Gap)</td>
+                <td class="center">&#x274C; Требует сеть / серверную стойку</td>
+                <td class="center">&#x26A0;&#xFE0F; Протоколы транзита и подписи</td>
+                <td class="center">&#x2705; Локально</td>
+                <td class="center">&#x2705; Локально</td>
+                <td class="center col-highlight">&#x2705; 100% офлайн, ноль сетевых модулей</td>
+              </tr>
+              <tr>
+                <td>Защита файлов после входа в систему (против инфостилеров)</td>
+                <td class="center">&#x26A0;&#xFE0F; Зависит от ACL на узле</td>
+                <td class="center">&#x274C; Не блокирует локальные файлы</td>
+                <td class="center">&#x274C; Открытый текст после входа в ОС</td>
+                <td class="center">&#x26A0;&#xFE0F; Зависит от монтирования тома</td>
+                <td class="center col-highlight">&#x2705; Пофайловая изоляция + цифровое удостоверение + привязка</td>
+              </tr>
+              <tr>
+                <td>Устойчивость к CVE открытых криптобиблиотек</td>
+                <td class="center">&#x26A0;&#xFE0F; Прошивки и патчи вендора</td>
+                <td class="center">&#x26A0;&#xFE0F; Часто использует OpenSSL / liboqs</td>
+                <td class="center">&#x26A0;&#xFE0F; Единая реализация ОС</td>
+                <td class="center">&#x26A0;&#xFE0F; Общедоступные пакеты</td>
+                <td class="center col-highlight">&#x2705; Ноль сторонних криптобиблиотек</td>
+              </tr>
+              <tr>
+                <td>Криптографическое разнообразие (не решётки, не PKI)</td>
+                <td class="center">&#x274C; Однородные стандарты</td>
+                <td class="center">&#x26A0;&#xFE0F; Эволюция структурных решёток</td>
+                <td class="center">&#x274C; Единственный стандарт AES</td>
+                <td class="center">&#x274C; Один публичный стандарт</td>
+                <td class="center col-highlight">&#x2705; 256-bit чисто симметричное нерешёточное разнообразие</td>
+              </tr>
+              <tr>
+                <td>Физические файлы как цифровые удостоверения (без подсказок)</td>
+                <td class="center">&#x274C; Нет</td>
+                <td class="center">&#x274C; Нет</td>
+                <td class="center">&#x274C; Только TPM / PIN</td>
+                <td class="center">&#x26A0;&#xFE0F; Сложный UX</td>
+                <td class="center col-highlight">&#x2705; Любой файл становится 256-bit удостоверением</td>
+              </tr>
+              <tr>
+                <td>Проверка целостности до записи (EtM)</td>
+                <td class="center">&#x2705; Да (зависит от реализации)</td>
+                <td class="center">&#x2705; Да</td>
+                <td class="center">&#x26A0;&#xFE0F; На уровне секторов</td>
+                <td class="center">&#x274C; 7-Zip может выдать битые файлы</td>
+                <td class="center col-highlight">&#x2705; Двухпроходная печать EtM; 0 байт при подмене</td>
+              </tr>
+              <tr>
+                <td>Роль наряду с международными стандартами</td>
+                <td class="center">Ключевая инфраструктура и подписи</td>
+                <td class="center">Сетевой транзит и PKI</td>
+                <td class="center">Базовый уровень диска ОС</td>
+                <td class="center">Базовая локальная утилита</td>
+                <td class="center col-highlight"><strong>Дополняющий второй контур статического сейфа</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Измеренные бенчмарки и внутреннее тестирование безопасности</h2>
+        <p class="section-desc">Зафиксировано на чисто нативных сборках <code>JBA256G3 v1.0</code> и <code>JBA256G3 Trial v1.0</code>. Инженерные команды предприятий могут воспроизвести каждую метрику в ходе PoC-оценки.</p>
+
+        <h3 style="margin-bottom: 14px;">Бенчмарк 1 | Скорость, размер бинарника и профиль памяти (0 B – 1 GiB)</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>Тестовая метрика</th><th class="center">Измеренное значение</th><th>Инженерное значение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Размер чисто нативной полной версии (Win / Linux .deb / macOS, 7 языков)</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>Встроенное автоопределение 7 языков (EN/ZH/JA/ES/FR/DE/RU), мгновенный запуск до 1 MB, ноль внешних DLL (Trial Win: 356.5 KB)</td></tr>
+              <tr><td>Пропускная способность чистого потокового ядра</td><td class="center mono">~208 MiB/s</td><td>Чисто программное выполнение на одном ядре без специализированных аппаратных криптоинструкций</td></tr>
+              <tr><td>Шифрование контейнера папки 100 MiB (20 файлов &times; 5 MiB)</td><td class="center mono">1.284 s (77.9 MiB/s)</td><td>Ноль временных файлов с открытым текстом на SSD; живой поток + печать всего файла</td></tr>
+              <tr><td>Расшифровка контейнера папки 100 MiB (двухпроходная проверка)</td><td class="center mono">1.982 s (50.5 MiB/s)</td><td>Проход 1 проверяет всю печать до создания дерева выходных каталогов</td></tr>
+              <tr><td>Сквозное шифрование 1 файла 100 MiB (KDF + печать + 3-проходное затирание)</td><td class="center mono">2.041 s (49.0 MiB/s)</td><td>Включает 3-проходное безопасное затирание исходного открытого файла</td></tr>
+              <tr><td>Сквозная расшифровка 1 файла 100 MiB (двухпроходная защита от TOCTOU)</td><td class="center mono">2.012 s (49.7 MiB/s)</td><td>Включает полную повторную проверку в два прохода для блокировки подмены в гонке</td></tr>
+              <tr><td>Сквозная обработка крупного файла 1 GiB</td><td class="center mono">21.79 s (~47 MiB/s)</td><td>Поэтапный прогресс (Анализ &rarr; Шифрование &rarr; Очистка) + поддержка возобновления для огромных медиа и геномных архивов</td></tr>
+              <tr><td>Пиковая память (RSS) от 1 MiB до 1 GiB</td><td class="center mono">~33.3 MiB (константа)</td><td>Постоянный профиль памяти (пик KDF) — никогда не исчерпывает RAM на гигантских файлах</td></tr>
+              <tr><td>Накладные расходы контейнера на файл</td><td class="center mono">Фиксированные (&lt; 150 байт)</td><td>Фиксированный заголовок аутентификации и печать независимо от размера файла (1 KB или 10 GB)</td></tr>
+              <tr><td>Задержка 32 MiB двухфазной Anti-TMTO KDF</td><td class="center mono">~146.3 ms (Apple Silicon)</td><td>Барьер офлайн-перебора в 2,3&times; выше, чем у прежней 16 MiB KDF, при плавной работе</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">Бенчмарк 2 | Статистическая случайность, лавинный эффект и проверки сторонних каналов</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>Проверочный тест</th><th>Измеренный результат</th><th class="center">Вердикт</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Расписание ключей за постоянное время (2 000 прогонов: гладкие против полупростых)</td><td class="mono">1.000&times; – 1.046&times; (идеал: 1.00&times;)</td><td class="center"><span class="pill-pass">ПРОЙДЕНО</span></td></tr>
+              <tr><td>Стресс-тест на вырожденных входах (все нули / все единицы)</td><td>Энтропия Шеннона <span class="mono">7.9998+ бит/байт</span> (уровень белого шума), критерий Хи-квадрат пройден, 0 утечек</td><td class="center"><span class="pill-pass">ПРОЙДЕНО</span></td></tr>
+              <tr><td>Лавинный эффект и дистанция доменов (изменение одного параметра)</td><td>Расстояние Хэмминга <span class="mono">126 – 139 / 256 бит</span> (идеал: 128 бит)</td><td class="center"><span class="pill-pass">ПРОЙДЕНО</span></td></tr>
+              <tr><td>Тест непересечения связанных IV (<code>iv + delta</code> против <code>counter = delta</code>)</td><td><span class="mono">100 / 100 пар</span> — полностью независимые ключевые потоки</td><td class="center"><span class="pill-pass">ПРОЙДЕНО</span></td></tr>
+              <tr><td>Битовая активность выхода хеш-функции</td><td>Активны <span class="mono">256 / 256 бит</span>, ноль мёртвых битов, мгновенная очистка контекста</td><td class="center"><span class="pill-pass">ПРОЙДЕНО</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">Бенчмарк 3 | Безопасность памяти, внутреннее тестирование безопасности и нативная защита от подмены</h3>
+        <div class="table-wrap" style="margin-bottom: 32px;">
+          <table>
+            <thead>
+              <tr><th>Набор тестов</th><th>Область проверки</th><th class="center">Результат</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Математика и регрессия холодного старта в Clang ASan + UBSan</td>
+                <td>Пути с постоянным временем выполнения, лавинный эффект KDF, разделение NULL и нулевого вектора, граница 0 байт, порядок холодной инициализации, полное обнуление памяти</td>
+                <td class="center"><span class="pill-pass">ВСЕ ПРОЙДЕНЫ (0 ошибок)</span></td>
+              </tr>
+              <tr>
+                <td>Внутреннее тестирование безопасности и фаззинг</td>
+                <td>Проверка модульного слоя с постоянным временем и таймингов, проверки 32 MiB двухфазной KDF, тесты переворота битов в заголовке, десятки тысяч искажённых и прерванных кейсов фаззинга (полный отчёт доступен компаниям по NDA)</td>
+                <td class="center"><span class="pill-pass">ЯДРО ПРОЙДЕНО</span></td>
+              </tr>
+              <tr>
+                <td>Набор тестов контейнеров папок и пробной версии</td>
+                <td>Вложенные Unicode-папки, пропуск скрытых и опасных файлов, сохранение или подтверждённое удаление, автопереименование <code>(1)</code> без перезаписи, лимит 500 MB, переход в режим только расшифровки после 10 запусков и 30 дней (проверено в Linux-контейнере)</td>
+                <td class="center"><span class="pill-pass">ПРОЙДЕНО</span></td>
+              </tr>
+              <tr>
+                <td>Тест 1-битной модификации на 3 платформах</td>
+                <td>Намеренное изменение 1 бита в собранных исполняемых файлах Windows / macOS / Linux</td>
+                <td class="center"><span class="pill-pass">Мгновенная блокировка запуска</span></td>
+              </tr>
+              <tr>
+                <td>Кроссплатформенный аудит чистоты бинарников</td>
+                <td>Ноль предупреждений компилятора; ноль Electron / Chromium / BoringSSL / OpenSSL / AES / SHA / Argon2; macOS Universal, Windows x64 (без внешних DLL), Linux x64 (GTK3 + TUI), Android (чистый SAF, без опасных разрешений)</td>
+                <td class="center"><span class="pill-pass">ВСЕ ПРОЙДЕНЫ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Нужна полная техническая документация?</h3>
+          <p>Первые три публичных обзора и руководства будут опубликованы вместе с официальными сборками; полный отчёт о внутреннем тестировании безопасности предоставляется корпоративным командам по NDA:</p>
+          <div class="grid-2" style="margin-top: 14px;">
+            <button class="btn btn-outline" onclick="showToast('Публичный обзор готовится к публикации — свяжитесь с нами через страницу Контакты для раннего доступа')">Архитектурное сравнение: CB Tec и традиционные симметричные шифры (обзор)</button>
+            <button class="btn btn-outline" onclick="showToast('Публичный обзор готовится к публикации — свяжитесь с нами через страницу Контакты для раннего доступа')">Взаимодополняющее позиционирование: CB Tec и постквантовые решётки (обзор)</button>
+            <a href="guide.html" class="btn btn-outline">Иллюстрированное руководство JBA256G3 v1.0 / Trial v1.0 &rarr;</a>
+            <a href="contact.html?topic=enterprise" class="btn btn-primary">Запросить полный отчёт внутреннего тестирования безопасности (NDA) &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">Руководство</a>
+        <a href="index.html">Главная</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

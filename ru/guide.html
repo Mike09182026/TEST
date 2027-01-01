@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>Иллюстрированное руководство пользователя JBA256G3 | CB Tec</title>
+  <meta name="description" content="Пройдите все этапы: проверка подлинности пакета, вход, плавное масштабирование окна, шифрование файлов и папок, цифровые удостоверения, предупреждения…">
+  <link rel="canonical" href="https://www.cerbertec.com/ru/guide">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/guide">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/guide">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/guide">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/guide">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/guide">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/guide">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/guide">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/guide">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Иллюстрированное руководство пользователя JBA256G3 | CB Tec">
+  <meta property="og:description" content="Пройдите все этапы: проверка подлинности пакета, вход, плавное масштабирование окна, шифрование файлов и папок, цифровые удостоверения, предупреждения…">
+  <meta property="og:url" content="https://www.cerbertec.com/ru/guide">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Автономная 256-битная защита файлов">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Иллюстрированное руководство пользователя JBA256G3 | CB Tec">
+  <meta name="twitter:description" content="Пройдите все этапы: проверка подлинности пакета, вход, плавное масштабирование окна, шифрование файлов и папок, цифровые удостоверения, предупреждения…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="guide" data-static-lang="ru">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">Технология</a>
+        <a href="demo.html">Демо</a>
+        <a href="download.html">Скачать</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">Угрозы</a>
+        <a href="roadmap.html">Планы</a>
+        <a href="enterprise.html">Бизнес</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+        <a href="donate.html">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="Выбрать язык">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru" selected>🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">Пробовать</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">ОФИЦИАЛЬНОЕ ИЛЛЮСТРИРОВАННОЕ РУКОВОДСТВО JBA256G3 v1.0 | ОБНОВЛЕНО 2026-12-31</span>
+        <h1>Пошаговое иллюстрированное руководство <span>JBA256G3</span></h1>
+        <p class="lead">Пройдите все этапы: проверка подлинности пакета, вход, плавное масштабирование окна, шифрование файлов и папок, цифровые удостоверения, предупреждения локальной привязки к устройству и защищённая от подмены расшифровка.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="Оглавление руководства">
+            <h3>Оглавление</h3>
+            <a href="#overview">Обзор версий и правила Trial</a>
+            <a href="#step01">Шаг 1 | Проверка подлинности</a>
+            <a href="#step02">Шаг 2 | Запуск и вход</a>
+            <a href="#step03">Шаг 3 | Главное окно и масштаб</a>
+            <a href="#step04">Шаг 4 | Выбор файлов или папки</a>
+            <a href="#step05">Шаг 5 | Ключ, удостоверение, привязка</a>
+            <a href="#step06">Шаг 6 | Предупреждение о привязке</a>
+            <a href="#step07">Шаг 7 | Прогресс и завершение</a>
+            <a href="#step08">Шаг 8 | Сохранить или удалить папку</a>
+            <a href="#step09">Шаг 9 | Расшифровка и защита</a>
+            <a href="#guide-faq">Решение частых проблем</a>
+            <button class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;" onclick="window.print()">Печать / Сохранить в PDF</button>
+          </nav>
+
+          <div class="guide-main">
+            <section id="overview" class="card">
+              <h2>Обзор версий и правила пробного периода</h2>
+              <p style="margin-bottom: 14px;">JBA256G3 — на 100% нативный автономный инструмент защиты файлов (мгновенный портативный запуск, без доступа в интернет, без телеметрии и без бэкдоров). Уточните свою версию перед началом работы:</p>
+              <div class="table-wrap" style="margin-bottom: 16px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Редакция</th>
+                      <th>Назначение</th>
+                      <th>Квота и лимит размера</th>
+                      <th>Срок действия</th>
+                      <th>Восстановление (расшифровка)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>JBA256G3 v1.0 (Полная версия)</strong></td>
+                      <td>Повседневная личная и корпоративная работа</td>
+                      <td>Без ограничений</td>
+                      <td>Бессрочная лицензия</td>
+                      <td>Без ограничений навсегда</td>
+                    </tr>
+                    <tr>
+                      <td><strong>JBA256G3 Trial v1.0</strong></td>
+                      <td>Оценка и расшифровка для получателей</td>
+                      <td>До <strong>10 шифрований</strong> | <strong>500 MB</strong> на файл / папку</td>
+                      <td>Оценка <strong>30 дней</strong></td>
+                      <td><strong>Бесплатно и без ограничений навсегда даже после истечения</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="guide-callout tip"><strong>Совет:</strong> Доступно нативно для Windows (портативный <code>.exe</code>), macOS (Universal <code>.dmg</code>) и Linux (<code>.deb</code> / автономный бинарник). Примечание: на скриншотах интерфейса ниже красные пронумерованные маркеры соответствуют каждому шагу инструкции.</div>
+            </section>
+
+            <section id="step01" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 1</span>
+                <h2>Проверьте подлинность скачанного файла (JBA256G3-Verify)</h2>
+              </div>
+              <p style="margin-bottom: 12px;">После загрузки запустите автономный верификатор (<code>JBA256G3-Verify</code>), чтобы убедиться, что пакет получен в целости и не подвергался изменениям.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_01.webp" alt="Экран проверки подлинности пакета JBA256G3-Verify" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Выберите скачанный бинарник:</strong> утилита автоматически находит файлы в той же папке, либо нажмите кнопку справа, чтобы вручную выбрать любой <code>.exe</code>, <code>.dmg</code> или <code>.deb</code>.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Убедитесь в зелёной карточке «Подлинность подтверждена»:</strong> зелёная галочка подтверждает полную целостность. Если появилось красное предупреждение, немедленно удалите файл и скачайте заново из официального источника.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Дополнительная ручная сверка SHA256SUMS:</strong> сопоставьте отображённый отпечаток SHA-256 с официальным файлом <code>SHA256SUMS_*.txt</code>.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Совет:</strong> <code>JBA256G3-Verify</code> работает нативно через стандартный SHA-256 вашей ОС — портативно и полностью офлайн.</div>
+            </section>
+
+            <section id="step02" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 2</span>
+                <h2>Запуск, принятие лицензии и вход</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Запустите программу двойным кликом (при первом запуске отображаются лицензия и отказ от ответственности — нажмите «Принять», чтобы перейти к экрану входа).</p>
+              <div class="guide-callout tip" style="margin-bottom: 14px;"><strong>Появилось синее окно «Система Windows защитила ваш компьютер»?</strong> Поскольку независимые сборки пока не имеют коммерческого сертификата подписи кода, Windows показывает стандартное уведомление SmartScreen (это не вирус). Сверив официальный <code>SHA-256</code>, один раз нажмите <strong>Подробнее &rarr; Выполнить в любом случае</strong>; подробнее — в нашем <a href="download.html#smartscreen-guide" style="color:#065f46; font-weight:700; text-decoration:underline;">наглядном руководстве на странице «Скачать и проверить» &rarr;</a></div>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_02.webp" alt="Окно входа JBA256G3" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Имя учётной записи (4–64 символа, с учётом регистра):</strong> придумайте собственный идентификатор. Никакие данные не передаются на облачный сервер и не сохраняются в локальной базе аккаунтов.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Пароль (8–128 символов, с учётом регистра):</strong> используйте не менее 8 символов, комбинируя прописные и строчные буквы, цифры и спецсимволы.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Переключатель «Показать пароль»:</strong> временно отображает введённые символы, чтобы избежать опечаток или включённого Caps Lock.</div></li>
+                <li><span class="guide-num">4</span><div><strong>Критическое напоминание:</strong> оба поля чувствительны к регистру и не подлежат восстановлению; учётные данные хранятся строго в RAM и автоматически обнуляются при выходе.</div></li>
+                <li><span class="guide-num">5</span><div><strong>Подтвердите вход:</strong> оказавшись в главном окне, вы в любой момент можете нажать значок аккаунта в правом верхнем углу для смены профиля.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Напоминание о безопасности:</strong> функции «Забыли пароль» и облачного сброса не существует. Храните надёжные офлайн-копии своих данных входа и файлов цифровых удостоверений.</div>
+            </section>
+
+            <section id="step03" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 3</span>
+                <h2>Обзор главного окна и плавное масштабирование</h2>
+              </div>
+              <p style="margin-bottom: 12px;">После входа открывается чистый одноэкранный интерфейс. Потяните границы окна или разверните его на весь экран в Windows, macOS или Linux — шрифты и кнопки пропорционально масштабируются.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_03.webp" alt="Обзор главного окна JBA256G3 и масштабирования" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Смена учётной записи:</strong> отображает текущую сессию (например, <code>demo_user</code>); нажмите для переключения.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Панель квоты Trial (только в пробной версии):</strong> показывает остаток шифрований, оставшиеся дни и лимит размера (<strong>10/10 запусков &middot; 30 дней &middot; 500 MB</strong>).</div></li>
+                <li><span class="guide-num">3</span><div><strong>Переключатель «Шифрование / Расшифровка»:</strong> переключается автоматически при перетаскивании файлов или вручную по клику.</div></li>
+                <li><span class="guide-num">4</span><div><strong>Область перетаскивания и кнопки выбора:</strong> перетаскивайте файлы или папки напрямую или используйте кнопки обзора.</div></li>
+                <li><span class="guide-num">5</span><div><strong>Главная кнопка действия:</strong> активируется, как только в очередь добавлены подходящие целевые файлы.</div></li>
+                <li><span class="guide-num">6</span><div><strong>О программе и техданные:</strong> просмотр сведений о версии и лицензионных условий.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Совет для HiDPI:</strong> нужен более крупный текст? Растяните окно или нажмите «Развернуть» — и главное окно, и диалоги чётко масштабируются даже на двух мониторах с разным DPI.</div>
+            </section>
+
+            <section id="step04" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 4</span>
+                <h2>Выберите файлы или папку для шифрования</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Поддерживается до 5 отдельных файлов за один запуск или 1 целая папка, упакованная в единый контейнер <code>.JBS</code>. Не смешивайте обычные файлы, папки и файлы <code>.JBS</code> в одной операции.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_04.webp" alt="Предпросмотр выбранных файлов и режима папки" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Выберите файлы / папку (или перетащите):</strong> файлы помечаются как <code>[FILE]</code>, папки — как <code>[DIR]</code> с предварительной сводкой сканирования (например, 28 файлов | 18.6 MB), при этом скрытые файлы, симлинки и системно-опасные файлы пропускаются автоматически.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Очистить очередь:</strong> сбросьте выбор в любой момент, если добавили не тот объект.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Начать шифрование:</strong> нажмите главную кнопку, чтобы перейти к настройке параметров защиты файла.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Полезный совет:</strong> в режиме одиночных файлов исходники проходят 3-проходное безопасное затирание после проверки; в режиме папки исходный каталог сохраняется по умолчанию до вашего явного подтверждения очистки.</div>
+            </section>
+
+            <section id="step05" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 5</span>
+                <h2>Настройте ключ файла, цифровое удостоверение или привязку</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Выберите хотя бы один вариант из «Отдельный ключ файла», «Файл цифрового удостоверения» или «Локальная привязка к устройству» — либо скомбинируйте их по желанию.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_05.webp" alt="Диалог выбора пароля файла, цифрового удостоверения и привязки к устройству" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Отдельный пароль файла (8–128 символов):</strong> введите дважды для подтверждения. Ввод текста автоматически отключает выбор файла удостоверения ниже, чтобы избежать случайной путаницы.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Либо выберите файл цифрового удостоверения:</strong> оставьте пароль пустым и укажите любое личное фото, видео или документ в качестве 256-bit цифрового удостоверения. Для расшифровки позже потребуется точно тот же неизменённый файл.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Опциональная локальная привязка к устройству:</strong> ограничивает расшифровку строго этим компьютером (см. предупреждение на Шаге 6).</div></li>
+                <li><span class="guide-num">4</span><div><strong>Подтвердить и запустить:</strong> немедленно запускает процесс шифрования.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Важно:</strong> храните отдельную офлайн-копию файла цифрового удостоверения и никогда не изменяйте в нём ни одного байта (например, не пересохраняйте JPEG и не редактируйте документ), иначе расшифровка окажется невозможной.</div>
+            </section>
+
+            <section id="step06" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 6</span>
+                <h2>Подтверждение локальной привязки к устройству (опционально)</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Этот защитный диалог появляется только в том случае, если вы отметили опцию локальной привязки к устройству.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_06.webp" alt="Диалог предупреждения о локальной привязке к устройству" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>По умолчанию выбрано «Нет (N)»:</strong> для защиты от случайного нажатия предварительно выбрано «Нет». Нажмите «Да (Y)», только если вы осознанно хотите привязать доступ строго к этому оборудованию.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Обязательно к прочтению:</strong> перед заменой компьютера, материнской платы или переустановкой ОС всегда сначала расшифруйте все привязанные к устройству файлы <code>.JBS</code> на исходной машине — иначе смена оборудования навсегда сделает расшифровку невозможной.</div>
+            </section>
+
+            <section id="step07" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 7</span>
+                <h2>Отслеживание прогресса и завершение</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Во время работы элементы управления временно блокируются во избежание повторного запуска. Для крупных файлов (сотни MB и более) сначала выполняется этап «Анализ файла...» — это штатная предпроверка, а не зависание.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_07.webp" alt="Экран процесса шифрования и успешного завершения" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Поэтапный статус и индикатор прогресса:</strong> последовательно проходит этапы Анализ &rarr; Шифрование &rarr; Безопасная очистка. Не закрывайте окно принудительно до завершения.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Зелёный статус 100.0% и подтверждение печати:</strong> означает, что шифрование и защищённая печать JBA-256 успешно завершены, а ваш файл <code>.JBS</code> создан.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Открыть расположение файла:</strong> сразу открывает Проводник / Finder с выделенным новым файлом <code>.JBS</code>.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Заметка о затирании на SSD:</strong> режим одиночного файла перезаписывает исходник 3 раза перед удалением. Поскольку механизмы выравнивания износа SSD могут временно удерживать старые блоки флеш-памяти, в особо секретных средах рекомендуется сочетать работу с полнодисковым шифрованием (BitLocker / FileVault).</div>
+            </section>
+
+            <section id="step08" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 8</span>
+                <h2>Сохранить или удалить исходную папку после упаковки</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Шифрование папки упаковывает все подходящие файлы в один архив <code>.JBS</code> без автоматического удаления исходной папки — запрос появляется только после завершения запечатывания.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_08.webp" alt="Запрос на сохранение или удаление исходной папки" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>По умолчанию «Сохранить исходную папку»:</strong> при первых запусках или работе с критически важными архивами оставьте оригинал, пока не выполните тестовую расшифровку контейнера <code>.JBS</code> и не убедитесь, что всё на месте.</div></li>
+              </ul>
+              <div class="guide-callout tip"><strong>Та же защита при расшифровке:</strong> после восстановления папки программа аналогично спросит, сохранить или удалить исходный архив <code>.JBS</code>.</div>
+            </section>
+
+            <section id="step09" class="card">
+              <div class="step-head">
+                <span class="step-pill">Шаг 9</span>
+                <h2>Восстановление и защита при сбое проверки</h2>
+              </div>
+              <p style="margin-bottom: 12px;">Дважды кликните по любому файлу <code>.JBS</code> — или перетащите его в главное окно — и укажите точно совпадающие учётные данные для восстановления.</p>
+              <figure class="guide-shot">
+                <img src="../guide_imgs/step_09.webp" alt="Успешная расшифровка против блокировки при ошибке проверки" loading="lazy">
+              </figure>
+              <ul class="guide-legend">
+                <li><span class="guide-num">1</span><div><strong>Расшифровка выполнена (зелёные 100.0%):</strong> результат записывается только после проверки полной печати файла. Существующие совпадающие имена автоматически сохраняются с суффиксом вроде <code>(1)</code>, чтобы ничего не было случайно перезаписано.</div></li>
+                <li><span class="guide-num">2</span><div><strong>Открыть расположение файла:</strong> мгновенно показывает восстановленный файл или папку.</div></li>
+                <li><span class="guide-num">3</span><div><strong>Защита при сбое (красное предупреждение):</strong> любое несовпадение ключа/удостоверения, несовпадение оборудования или подмена файла немедленно прерывают процесс с записью нуля временных открытых файлов на диск. При достижении 1 000 последовательных ошибок срабатывает блокировка с повышенным подтверждением.</div></li>
+              </ul>
+              <div class="guide-callout warn"><strong>Примечание:</strong> перенос привязанного к устройству файла с Компьютера A на Компьютер B вызовет ошибку проверки с нулевым выводом открытых данных — это штатное защитное поведение.</div>
+            </section>
+
+            <section id="guide-faq" class="card">
+              <h2>Решение практических вопросов (FAQ)</h2>
+              <div class="guide-faq-item">
+                <h3>Q1: При первом запуске macOS сообщает «Не удаётся проверить разработчика» — что делать?</h3>
+                <p>Сначала проверьте подлинность с помощью <code>JBA256G3-Verify</code>, затем откройте «Системные настройки» &rarr; «Конфиденциальность и безопасность», прокрутите вниз и нажмите «Всё равно открыть» (выполняется один раз).</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q2: Windows показывает синее окно SmartScreen «Система Windows защитила ваш компьютер»?</h3>
+                <p>Пока продолжается выпуск коммерческого сертификата подписи кода, сначала сверьте отпечаток SHA-256 через <code>JBA256G3-Verify</code>, а затем нажмите «Подробнее &rarr; Выполнить в любом случае».</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q3: Что делать, если второстепенный антивирус выдал ложное срабатывание?</h3>
+                <p>Крупные корпоративные защитные движки (CrowdStrike, BitDefender, TrendMicro, Avast, AVG, Avira, Trellix, Trapmine и др.) подтверждают чистоту файлов. Неподписанные чисто нативные инструменты шифрования иногда могут вызывать эвристику второстепенных антивирусов — всегда используйте официальные загрузки, проверенные через <code>JBA256G3-Verify</code>.</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q4: Смогу ли я открыть свои файлы после 30 дней или 10 шифрований в JBA256G3 Trial?</h3>
+                <p>Конечно! Пробная версия просто отключает новые шифрования и переходит в бессрочный режим «только расшифровка» — любой созданный вами архив <code>.JBS</code> остаётся бесплатным для расшифровки навсегда.</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q5: Может ли поддержка сбросить забытый пароль или имя учётной записи?</h3>
+                <p>Нет. Поскольку программа работает на 100% офлайн без серверов, баз аккаунтов и бэкдоров, каждые заданные вами учётные данные критически важны — обязательно храните их офлайн-резерв.</p>
+              </div>
+              <div class="guide-faq-item">
+                <h3>Q6: Как поступить с привязанными к устройству файлами перед апгрейдом или переустановкой ПК?</h3>
+                <p>Всегда расшифровывайте все привязанные к устройству файлы <code>.JBS</code> на исходном компьютере <em>до</em> замены комплектующих или переустановки ОС, а затем заново зашифруйте их на обновлённой системе.</p>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
+                <a href="download.html" class="btn btn-primary">Скачать JBA256G3 Trial и Verify &rarr;</a>
+                <a href="contact.html?topic=support" class="btn btn-outline">Нужна помощь? Свяжитесь с нами</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="download.html">Скачать</a>
+        <a href="guide.html">Руководство</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

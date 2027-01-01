@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>Avis de sécurité | CB Tec</title>
+  <meta name="description" content="Nous suivons régulièrement les bulletins publics de la CISA et du NIST ainsi que les incidents réels liés à la force brute et aux failles de bibliothèques…">
+  <link rel="canonical" href="https://www.cerbertec.com/fr/advisories">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/advisories">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/advisories">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/advisories">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/advisories">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/advisories">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/advisories">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/advisories">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/advisories">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Avis de sécurité | CB Tec">
+  <meta property="og:description" content="Nous suivons régulièrement les bulletins publics de la CISA et du NIST ainsi que les incidents réels liés à la force brute et aux failles de bibliothèques…">
+  <meta property="og:url" content="https://www.cerbertec.com/fr/advisories">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-fr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Chiffrement de Fichiers Hors Ligne 256-bit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Avis de sécurité | CB Tec">
+  <meta name="twitter:description" content="Nous suivons régulièrement les bulletins publics de la CISA et du NIST ainsi que les incidents réels liés à la force brute et aux failles de bibliothèques…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-fr.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="advisories" data-static-lang="fr">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">Technologie</a>
+        <a href="demo.html">Démo</a>
+        <a href="download.html">Télécharger</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html" class="active">Alertes</a>
+        <a href="roadmap.html">À venir</a>
+        <a href="enterprise.html">Entreprise</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html">Soutenir</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="Choisir la langue">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr" selected>🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">Essai gratuit</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">AVIS DE SÉCURITÉ</span>
+        <h1><span>Avis de sécurité</span> : que se passe-t-il réellement sur le terrain ?</h1>
+        <p class="lead">Nous suivons régulièrement les bulletins publics de la CISA et du NIST ainsi que les incidents réels liés à la force brute et aux failles de bibliothèques — pour les traduire en français clair et vous aider à protéger vos fichiers locaux.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card card-accent">
+            <span class="card-num">ALERTE CISA | COLLECTER AUJOURD'HUI, DÉCHIFFRER DEMAIN</span>
+            <h3>Les attaquants ne font pas que rançonner — ils exfiltrent vos sauvegardes</h3>
+            <p>La CISA avertit régulièrement que les acteurs malveillants dérobent dès aujourd'hui des sauvegardes non chiffrées ou faiblement verrouillées afin de les casser ultérieurement à mesure que la puissance de calcul progresse.</p>
+            <ul class="clean-list">
+              <li><strong>La réponse de CB Tec</strong> : scellez hors ligne des dossiers entiers avec le chiffrement 256-bit <code>JBA256G3</code> — masquant chaque nom de fichier et sous-dossier sans aucune exposition au cloud.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">RECOMMANDATION NIST | MODERNISER DÈS MAINTENANT LES DONNÉES LONGUE DURÉE</span>
+            <h3>Les données sensibles conservées des années ne peuvent pas attendre demain</h3>
+            <p>Le NIST continue d'exhorter les secteurs public et privé à accélérer la sortie de la cryptographie héritée, en particulier pour les archives R&amp;D, juridiques, médicales et financières à longue durée de conservation.</p>
+            <ul class="clean-list">
+              <li><strong>La réponse de CB Tec</strong> : laissez les standards NIST sur réseaux euclidiens (FIPS 203/204/205) protéger le transit réseau pendant que CB Tec protège vos disques locaux et sauvegardes à froid avec des clés 256-bit et des justificatifs numériques à pleine entropie.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">ÉVOLUTION DU CALCUL | LE CASSAGE GPU ACCÉLÈRE SANS CESSE</span>
+            <h3>Un simple mot de passe mémorisé ne suffit plus</h3>
+            <p>Les fermes multi-GPU de cassage hors ligne testent les mots de passe faibles à des vitesses vertigineuses : les archives ZIP classiques et les outils à hachage léger peuvent céder en quelques minutes.</p>
+            <ul class="clean-list">
+              <li><strong>La réponse de CB Tec</strong> : un <strong>mur mémoire KDF bi-phase de 32 MiB</strong> (2,3&times; plus exigeant que les conceptions classiques de 16 MiB) combinable avec des justificatifs numériques personnalisés, des clés dédiées ou le verrouillage sur l'appareil.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-num">CHAÎNE LOGICIELLE | LE RISQUE DE MONOCULTURE D'UNE SEULE BIBLIOTHÈQUE</span>
+            <h3>Une seule CVE cryptographique open source touche des millions d'applications</h3>
+            <p>Les paquets cryptographiques open source largement partagés et les enveloppes lourdes basées sur navigateur subissent des CVE critiques récurrentes, enfermant les équipes IT dans des cycles incessants de correctifs d'urgence.</p>
+            <ul class="clean-list">
+              <li><strong>La réponse de CB Tec</strong> : un noyau 100 % pur natif conçu de zéro de moins de 1 MB — zéro Electron, zéro Chromium et zéro dépendance OpenSSL/BoringSSL.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Derniers avis officiels du gouvernement américain (NIST / NSA / CISA)</h2>
+        <p class="section-desc">Ne nous croyez pas sur parole — vérifiez directement les bulletins publics originaux ci-dessous, classés du plus récent au plus ancien.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agence / ID</th>
+                <th>Date</th>
+                <th>Titre et résumé de l'avis</th>
+                <th class="center">Source officielle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">Transition Update</span></td>
+                <td>2026-12-30</td>
+                <td><strong>Accelerated Cryptographic Algorithm Transition Timeline</strong><br>Le NIST a nettement avancé les échéances d'abandon des algorithmes à clé publique hérités : les courbes elliptiques inférieures à 384 bits (dont les très répandues P-256 et Ed25519) sont dépréciées immédiatement et interdites pour toute nouvelle protection après le 31 décembre 2027, tandis que RSA et P-384/P-521 voient leur dépréciation avancée après le 31 décembre 2028.</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir NIST &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>ODNI / ONCD / NSA / CISA / NIST</strong><br><span class="mono">USG Joint Statement</span></td>
+                <td>2026-12-30</td>
+                <td><strong>USG Follow-Up Joint Statement on Post-Quantum Cryptography</strong><br>Cinq agences américaines de renseignement et de cybersécurité ont publié un suivi coordonné appelant à une remédiation immédiate pour DSA, les groupes Diffie-Hellman obsolètes et la cryptographie à couplages, tout en donnant la priorité à la migration P-256/Ed25519 et à la crypto-agilité.</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir NSA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">CISA Alert</span></td>
+                <td>2026-12-15<br><span class="mono" style="font-size:11px; color:var(--text-muted);">Initial : 11/30</span></td>
+                <td><strong>Defending Against Malicious Use of Agentic Offensive Frameworks</strong><br>La CISA alerte sur l'usage par des attaquants de cadres offensifs agentiques pilotés par l'IA (AOF), réduisant à quelques minutes le délai entre la divulgation d'une faille, l'intrusion automatisée et le vol de données — rendant le chiffrement préalable des fichiers locaux indispensable en ultime ligne de défense.</td>
+                <td class="center"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir CISA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>ONCD / NSA / CISA</strong><br><span class="mono">Joint Statement</span></td>
+                <td>2026-12-02</td>
+                <td><strong>Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</strong><br>À la suite des avancées rapides de l'IA de pointe en cryptanalyse et en sécurité, l'ONCD, la NSA et la CISA ont exhorté les organisations à traiter la modernisation cryptographique comme une priorité immédiate plutôt qu'un chantier pluriannuel lointain.</td>
+                <td class="center"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir NSA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA KEV</strong><br><span class="mono">CVE-2026-123158</span></td>
+                <td>2026-11-09<br><span class="mono" style="font-size:11px; color:var(--text-muted);">Pic KEV déc.</span></td>
+                <td><strong>OpenSSH Authentication Bypass ("SSHole") &amp; Late-2026 KEV Surge</strong><br>La CISA a inscrit au catalogue KEV un contournement d'authentification OpenSSH activement exploité, suivi en décembre d'une forte vague de failles exploitées visant des composants Cisco, F5, VMware et Microsoft — illustrant l'exposition liée aux chaînes logicielles homogènes.</td>
+                <td class="center"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir KEV &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-293A</span></td>
+                <td>2026-10-20</td>
+                <td><strong>#StopRansomware: SafePay Ransomware</strong><br>Avis international conjoint signalant que SafePay a touché plus de 600 organisations dans le monde — exploitant des identifiants VPN exposés, désactivant les clichés instantanés, réinitialisant les sauvegardes NAS et pratiquant la double extorsion.</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir CISA &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>NIST</strong><br><span class="mono">NISTIR 8547</span></td>
+                <td>2026-10</td>
+                <td><strong>Transition to Post-Quantum Cryptography Standards</strong><br>Feuille de route fondatrice du NIST détaillant l'abandon progressif de RSA, ECDSA et des algorithmes à clé publique associés (encore accéléré par la suite le 30 décembre 2026).</td>
+                <td class="center"><a href="https://www.nist.gov/pqc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir NIST &#8599;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CISA</strong><br><span class="mono">AA26-222A</span></td>
+                <td>2026-08-10</td>
+                <td><strong>#StopRansomware: Gunra Ransomware</strong><br>Avis sur un rançongiciel à double extorsion ciblant les infrastructures critiques ; la CISA y souligne explicitement la nécessité de conserver des sauvegardes indépendantes, immuables et hors ligne.</td>
+                <td class="center"><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Voir CISA &#8599;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">Guide</a>
+        <a href="index.html">Accueil</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

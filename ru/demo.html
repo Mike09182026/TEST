@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>Интерактивное демо | CB Tec и JBA256G3</title>
+  <meta name="description" content="Всё на этой странице моделируется локально в вашем браузере (ничего никуда не отправляется). Оцените запечатывание с цифровым удостоверением, блокировку при…">
+  <link rel="canonical" href="https://www.cerbertec.com/ru/demo">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/demo">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/demo">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/demo">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/demo">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/demo">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/demo">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/demo">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/demo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Интерактивное демо | CB Tec и JBA256G3">
+  <meta property="og:description" content="Всё на этой странице моделируется локально в вашем браузере (ничего никуда не отправляется). Оцените запечатывание с цифровым удостоверением, блокировку при…">
+  <meta property="og:url" content="https://www.cerbertec.com/ru/demo">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Автономная 256-битная защита файлов">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Интерактивное демо | CB Tec и JBA256G3">
+  <meta name="twitter:description" content="Всё на этой странице моделируется локально в вашем браузере (ничего никуда не отправляется). Оцените запечатывание с цифровым удостоверением, блокировку при…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="demo" data-static-lang="ru">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">Технология</a>
+        <a href="demo.html" class="active">Демо</a>
+        <a href="download.html">Скачать</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">Угрозы</a>
+        <a href="roadmap.html">Планы</a>
+        <a href="enterprise.html">Бизнес</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+        <a href="donate.html">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="Выбрать язык">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru" selected>🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">Пробовать</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">БЕЗ ЗАГРУЗКИ &middot; 100% ЛОКАЛЬНАЯ СИМУЛЯЦИЯ В БРАУЗЕРЕ</span>
+        <h1>Потратьте 30 секунд и <span>попробуйте вживую</span></h1>
+        <p class="lead">Всё на этой странице моделируется локально в вашем браузере (ничего никуда не отправляется). Оцените запечатывание с цифровым удостоверением, блокировку при подмене 1 бита, восстановление без перезаписи и постоянный расход памяти.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container" style="display: flex; flex-direction: column; gap: 36px;">
+        <div class="card card-accent demo-box">
+          <span class="card-num">ДЕМО 01 | ЗАПЕЧАТЫВАНИЕ, ЗАЩИТА ОТ ПОДМЕНЫ И БЕЗОПАСНЫЙ ВОЗВРАТ</span>
+          <h3>Нажмите, чтобы увидеть шифрование, перехват подмены и защиту от перезаписи</h3>
+          <div class="grid-2">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <strong style="font-size:13px;">1. Выберите тестовый объект:</strong>
+                <div class="pill-group" id="target-group" style="margin-top:6px;">
+                  <button class="pill-opt active" onclick="setTarget(this, 'Конфиденциальный_договор.pdf')">Конфиденциальный_договор.pdf</button>
+                  <button class="pill-opt" onclick="setTarget(this, 'Папка_проекта/')">Папка_проекта/</button>
+                </div>
+              </div>
+              <div>
+                <strong style="font-size:13px;">2. Выберите способ защиты:</strong>
+                <div class="pill-group" id="mode-group" style="margin-top:6px;">
+                  <button class="pill-opt active" onclick="setMode(this, 'Пользовательское цифровое удостоверение (фото / видео / файл)')">Использовать фото / файл как удостоверение</button>
+                  <button class="pill-opt" onclick="setMode(this, 'Локальная привязка к устройству в один клик')">Привязать к этому компьютеру</button>
+                  <button class="pill-opt" onclick="setMode(this, 'Отдельный ключ файла')">Задать отдельный ключ файла</button>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                <button class="btn btn-primary btn-sm" onclick="runEncryptSim()">&#9654; Симулировать шифрование</button>
+                <button class="btn btn-outline btn-sm" onclick="runTamperSim()">&#9888;&#xFE0F; Подменить 1 бит</button>
+                <button class="btn btn-outline btn-sm" onclick="runDecryptSim()">Симулировать возврат при совпадении имени</button>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div id="sim-status" class="sim-alert">Готово — нажмите «Симулировать шифрование» слева, чтобы начать</div>
+              <div id="sim-log" class="sim-output">Ожидание действия...<br>Профиль контейнера: фиксированные минимальные накладные расходы (&lt; 150 байт) + единый формат без подсказок + 256-bit печать всего файла</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card demo-box">
+          <span class="card-num">ДЕМО 02 | РАСТЁТ ЛИ ПОТРЕБЛЕНИЕ RAM НА ОГРОМНЫХ ФАЙЛАХ?</span>
+          <h3>Передвигайте ползунок, чтобы сравнить расход памяти на больших объёмах</h3>
+          <p>Симулируемый размер файла: <strong id="size-label" style="color:var(--accent);">100 MB</strong></p>
+          <input type="range" id="size-slider" min="10" max="20480" value="100" step="10" oninput="updateScaleSim(this.value)">
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px;">
+                <span><strong>Пик RAM в CB Tec / JBA256G3</strong> (32 MiB KDF, потоковая обработка)</span>
+                <span class="mono" id="cb-mem">~33.3 MiB</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:10%; background:var(--accent);"></div></div>
+              <p style="margin-top:6px; font-size:12px;">Оценка времени: <strong id="cb-time">~2.0 сек</strong> (с возобновлением)</p>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px;">
+                <span><strong>Устаревший непотоковый инструмент</strong> (растёт с размером файла)</span>
+                <span class="mono" id="trad-mem" style="color:var(--warn);">~140 МиБ</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="trad-bar" style="width:20%; background:var(--warn);"></div></div>
+              <p style="margin-top:6px; font-size:12px;">Риск аварийного сбоя из-за нехватки памяти: <strong id="trad-risk">Низкий</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card demo-box">
+          <span class="card-num">ДЕМО 03 | КАКОЙ ВАРИАНТ ПОДОЙДЁТ ИМЕННО ВАМ?</span>
+          <h3>Выберите сценарий, наиболее близкий к вашей задаче</h3>
+          <p>Нажмите на один из вариантов ниже:</p>
+          <div class="pill-group">
+            <button class="pill-opt" onclick="showRec('personal')">Защитить личные фото, договоры или папки полностью офлайн</button>
+            <button class="pill-opt" onclick="showRec('laptop')">Часто езжу с ноутбуком и опасаюсь кражи устройства или диска</button>
+            <button class="pill-opt" onclick="showRec('web3')">Создать автономную холодную резервную копию сид-фраз или ключей Web3</button>
+            <button class="pill-opt" onclick="showRec('b2b')">Встроить в корпоративное ПО, защитить ИИ-модели или выпустить частные удостоверения</button>
+          </div>
+          <div id="rec-box" class="sim-alert" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">Руководство</a>
+        <a href="index.html">Главная</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+    const D = {"defaultTarget": "Конфиденциальный_договор.pdf", "defaultMode": "Пользовательское цифровое удостоверение (фото / видео / файл)", "encStatus": "Запечатано! Двухфазная 32 MiB KDF завершена — все имена файлов и структура скрыты", "encOrigFolder": "Исходная папка проекта сохранена нетронутой по умолчанию (подтверждённая очистка по выбору после проверки)", "encOrigFile": "Для одиночного файла исходник безопасно затирается только после успешной проверки", "encLogTarget": "Цель", "encLogMode": "Защита", "encLogModeNote": " (в заголовке нет никаких подсказок о способе защиты)", "encLogContainer": "Контейнер: vault_archive.jbs (фиксированные расходы &lt; 150 байт)", "encLogOrig": "Исходный объект", "tamperStatus": "Заблокировано! Обнаружена подмена 1 бита — расшифровка немедленно остановлена!", "tamperLog": "Проход 1 двухпроходной проверки печати не пройден (несовпадение 256-bit печати всего файла)<br>Действие: операция немедленно прервана, на диск записано <strong>0 байт открытого текста<\/strong>.", "decStatus": "Двойной клик по .JBS проверен! Обнаружено совпадающее имя — файл безопасно сохранён без перезаписи", "decOutFolder": "Папка_проекта (1)/", "decOutFile": "Конфиденциальный_договор (1).pdf", "decLogVerify": "Проверка: Проход 1 подтвердил полную печать файла &rarr; безопасное восстановление", "decLogGuard": "Защита от перезаписи: автоматически сохранено как", "decLogGuardTail": " — существующие файлы не затронуты", "decLogBackup": "Исходный архив: оригинальный файл .JBS сохранён по умолчанию с опциональной подтверждённой очисткой.", "secFmt": "~{s} сек", "gibFmt": "~{v} ГиБ", "mibFmt": "~{v} МиБ", "riskHigh": "Очень высокий (вероятно аварийное завершение из-за нехватки RAM)", "riskMed": "Повышенный", "riskLow": "Низкий", "rec": {"personal": "Рекомендуем: <strong>JBA256G3 Trial v1.0 + пользовательское цифровое удостоверение<\/strong>. Мгновенный запуск при размере до 1 MB — используйте любое личное фото или видеоролик как 256-bit удостоверение, 100% офлайн с пожизненно бесплатной расшифровкой.", "laptop": "Рекомендуем: <strong>JBA256G3 + локальная привязка к устройству в один клик<\/strong>. Жёстко привязывает файлы к этому ноутбуку, так что украденный диск нельзя расшифровать на другом ПК (не забудьте расшифровать файлы перед заменой оборудования).", "web3": "Рекомендуем: <strong>Avalon ColdKey<\/strong> — отдельный полностью изолированный (air-gap) сейф сид-фраз и приватных ключей для холодного резервирования и доверенной передачи получателю.", "b2b": "Рекомендуем: <strong>JBA256G3 v1.0 Native SDK (&lt; 135 KB)<\/strong>. Свяжитесь с нами для получения отчёта о внутреннем тестировании безопасности по NDA, сборок с частным корпоративным доменом и антиподдельных удостоверений."}};
+    let simTarget = D.defaultTarget;
+    let simMode = D.defaultMode;
+    function setTarget(btn, val) {
+      simTarget = val;
+      btn.parentElement.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setMode(btn, val) {
+      simMode = val;
+      btn.parentElement.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function runEncryptSim() {
+      const st = document.getElementById('sim-status');
+      st.className = 'sim-alert';
+      st.textContent = D.encStatus;
+      const origNote = simTarget.endsWith('/') ? D.encOrigFolder : D.encOrigFile;
+      document.getElementById('sim-log').innerHTML =
+        `${D.encLogTarget}: ${simTarget}<br>${D.encLogMode}: ${simMode}${D.encLogModeNote}<br>${D.encLogContainer}<br>${D.encLogOrig}: ${origNote}`;
+    }
+    function runTamperSim() {
+      const st = document.getElementById('sim-status');
+      st.className = 'sim-alert danger';
+      st.textContent = D.tamperStatus;
+      document.getElementById('sim-log').innerHTML = D.tamperLog;
+    }
+    function runDecryptSim() {
+      const st = document.getElementById('sim-status');
+      st.className = 'sim-alert';
+      st.textContent = D.decStatus;
+      const outName = simTarget.endsWith('/') ? D.decOutFolder : D.decOutFile;
+      document.getElementById('sim-log').innerHTML =
+        `${D.decLogVerify}<br>${D.decLogGuard} <strong>${outName}</strong>${D.decLogGuardTail}<br>${D.decLogBackup}`;
+    }
+    function updateScaleSim(mb) {
+      mb = Number(mb);
+      const label = mb >= 1024 ? (mb / 1024).toFixed(1) + ' GB' : mb + ' MB';
+      document.getElementById('size-label').textContent = label;
+      const secs = Math.max(0.2, mb / 48).toFixed(1);
+      document.getElementById('cb-time').textContent = D.secFmt.replace('{s}', secs);
+      const tradMb = Math.round(mb * 1.4);
+      document.getElementById('trad-mem').textContent = tradMb >= 1024
+        ? D.gibFmt.replace('{v}', (tradMb / 1024).toFixed(1))
+        : D.mibFmt.replace('{v}', String(tradMb));
+      const pct = Math.min(100, Math.max(10, (mb / 4096) * 100));
+      document.getElementById('trad-bar').style.width = pct + '%';
+      document.getElementById('trad-risk').textContent = mb > 2048 ? D.riskHigh : (mb > 500 ? D.riskMed : D.riskLow);
+    }
+    function showRec(type) {
+      const box = document.getElementById('rec-box');
+      box.style.display = 'block';
+      box.className = 'sim-alert';
+      box.innerHTML = (D.rec && D.rec[type]) || '';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const slider = document.getElementById('size-slider');
+      if (slider) updateScaleSim(slider.value);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>Architecture &amp; Benchmarks | CB Tec &amp; JBA256G3 v1.0</title>
+  <meta name="description" content="Rédigé à l&#x27;intention des évaluateurs techniques. Afin de protéger notre propriété intellectuelle, la sélection interne des constantes, les paramètres…">
+  <link rel="canonical" href="https://www.cerbertec.com/fr/technology">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/technology">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/technology">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/technology">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/technology">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/technology">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/technology">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/technology">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/technology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Architecture &amp; Benchmarks | CB Tec &amp; JBA256G3 v1.0">
+  <meta property="og:description" content="Rédigé à l&#x27;intention des évaluateurs techniques. Afin de protéger notre propriété intellectuelle, la sélection interne des constantes, les paramètres…">
+  <meta property="og:url" content="https://www.cerbertec.com/fr/technology">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-fr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Chiffrement de Fichiers Hors Ligne 256-bit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Architecture &amp; Benchmarks | CB Tec &amp; JBA256G3 v1.0">
+  <meta name="twitter:description" content="Rédigé à l&#x27;intention des évaluateurs techniques. Afin de protéger notre propriété intellectuelle, la sélection interne des constantes, les paramètres…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-fr.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="technology" data-static-lang="fr">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html" class="active">Technologie</a>
+        <a href="demo.html">Démo</a>
+        <a href="download.html">Télécharger</a>
+        <a href="api.html">API</a>
+        <a href="advisories.html">Alertes</a>
+        <a href="roadmap.html">À venir</a>
+        <a href="enterprise.html">Entreprise</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html">Soutenir</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="Choisir la langue">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr" selected>🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru">🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">Essai gratuit</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">DOSSIER D'INGÉNIERIE ASSAINI OPSEC POUR ARCHITECTES ET RSSI</span>
+        <h1>Comment est-il conçu ? <span>Vérifiez les chiffres mesurés</span></h1>
+        <p class="lead">Rédigé à l'intention des évaluateurs techniques. Afin de protéger notre propriété intellectuelle, la sélection interne des constantes, les paramètres d'ordonnancement et les mécanismes anti-altération à l'exécution ne sont pas publiés ; nous expliquons plutôt notre architecture de sécurité à travers des principes cryptographiques éprouvés, accompagnés des benchmarks natifs reproductibles de <code>JBA256G3 v1.0</code>, des vérifications Clang ASan + UBSan et de nos tests de sécurité internes.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section-title">Six piliers de sécurité fondamentaux (100 % pur natif, zéro crypto externe)</h2>
+        <p class="section-desc">Non-RSA, non-AES et totalement dépourvu de S-Boxes à tables de consultation. Zéro Electron, Chromium, BoringSSL, OpenSSL, AES, SHA ou Argon2 — avec détection automatique de 7 langues dans un unique binaire pur natif de moins de 1 MB.</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-num">PILIER 01 | CONCEPTION MULTI-PRIMITIVES À SÉPARATION DE DOMAINES</span>
+            <h3>Isolation orthogonale stricte entre primitives clés</h3>
+            <p>Suivant les principes de séparation de domaines de Bellare &amp; Rogaway et l'approche NUMS, notre noyau de chiffrement par flot symétrique, notre noyau de hachage/MAC 256-bit et notre KDF résistante en mémoire opèrent dans des domaines de constantes mathématiquement indépendants et orthogonaux pour empêcher toute corrélation inter-primitives. Les nonces proviennent directement du CSPRNG natif du système d'exploitation.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">PILIER 02 | DIFFUSION ARX &times; CHAOS HAUTE DIMENSION</span>
+            <h3>Zéro S-Box tabulée, exécution en temps constant</h3>
+            <p>Élimine les tables de consultation S-Box vulnérables aux attaques temporelles sur le cache au profit d'un repliement non linéaire sur entiers larges, d'une arithmétique modulaire à nombres premiers dynamiques et d'un brassage chaotique ARX — sans branchements ni accès mémoire dépendants du secret (ratios temporels mesurés proches de <span class="mono">1,00&times;</span>).</p>
+          </div>
+          <div class="card">
+            <span class="card-num">PILIER 03 | COUCHE NON LINÉAIRE MODULAIRE DYNAMIQUE</span>
+            <h3>Sélection par masque binaire contre les chemins linéaires et différentiels</h3>
+            <p>Introduit une couche non linéaire modulaire dynamique à grands nombres premiers lors de la génération de sous-clés et de l'absorption du hachage, remplaçant les branchements conditionnels par une sélection par masque binaire en temps constant afin de briser les pistes différentielles et approximations linéaires sans fuite temporelle.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">PILIER 04 | KDF BI-PHASE ANTI-TMTO DE 32 MiB</span>
+            <h3>Mur mémoire conçu pour bloquer le cassage GPU / ASIC</h3>
+            <p>KDF bi-phase 100 % pure JBA résistante aux canaux auxiliaires et dure en mémoire (<span class="mono">32 MiB</span> de mémoire de travail), associable à des justificatifs numériques personnalisés, des clés dédiées ou le verrouillage sur l'appareil. La latence médiane sur un cœur Apple Silicon est d'environ <span class="mono">~146,3 ms</span> (<span class="mono">~33,3 MiB</span> de RAM maximale) — relevant le seuil de cassage hors ligne de <strong>2,3&times;</strong> face aux conceptions classiques de 16 MiB.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">PILIER 05 | ENCRYPT-THEN-MAC (EtM) STRICT</span>
+            <h3>Vérification intégrale préalable — zéro octet écrit en cas d'altération</h3>
+            <p>Architecture Encrypt-then-MAC combinant clé maître 256-bit, nonce CSPRNG OS 128-bit et sceau intégral 256-bit. La vérification en deux passes avec verrouillage de fichier déjoue les conditions de course TOCTOU : la moindre altération de 1 bit interrompt le déchiffrement avec <strong>0 octet de texte en clair écrit sur le disque</strong>.</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">PILIER 06 | JUSTIFICATIFS NUMÉRIQUES &amp; AUTO-CONTRÔLE AU DÉMARRAGE</span>
+            <h3>Encapsulation sans indice, garde anti-traversée de chemin et auto-vérification</h3>
+            <p>N'importe quel fichier physique se transforme en justificatif numérique 256-bit à pleine entropie tout en produisant une encapsulation uniforme masquant les métadonnées dans tous les modes. Les conteneurs de dossiers en flux continu n'écrivent aucun fichier temporaire en clair sur SSD, bloquent la traversée de répertoires et l'évasion par liens symboliques, renomment automatiquement les doublons en <code>(1)</code> et vérifient l'intégrité du binaire en quelques millisecondes au lancement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Analyse structurelle : deux faiblesses négligées des conceptions symétriques classiques</h2>
+        <p class="section-desc">À l'ère post-quantique et de la cryptanalyse assistée par IA de fin 2026 et au-delà, les couches symétriques et de hachage font face à deux vulnérabilités structurelles au-delà de la cryptographie à clé publique et des réseaux structurés.</p>
+        <div class="grid-2" style="margin-bottom: 36px;">
+          <div class="card card-accent">
+            <span class="card-num">DIFFÉRENCE 01 | CIBLE MOUVANTE VS TABLES STATIQUES MONDIALES</span>
+            <h3>Tables de constantes mondiales figées vs domaines de constantes privés d'entreprise</h3>
+            <p style="margin-bottom: 10px;"><strong>Risque d'homogénéité des standards classiques :</strong> des milliards d'appareils dans le monde partagent exactement les mêmes constantes de tour statiques fixées il y a des décennies — créant une cible mondiale unique si de futurs précalculs ou raccourcis analytiques apparaissent.</p>
+            <p><strong>L'avantage cible mouvante de CB Tec :</strong> les primitives clés occupent des domaines de constantes mathématiquement <strong>indépendants et orthogonaux</strong>, et notre SDK Entreprise compile des <strong>domaines de constantes privés dédiés par organisation</strong> associés à des nonces uniques de 128 bits par fichier — offrant <strong>un domaine privé par entreprise, un flux de clé indépendant par fichier</strong>.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">DIFFÉRENCE 02 | RÉSOUDRE LE GOULOT DES MOTS DE PASSE FAIBLES</span>
+            <h3>Saturation complète de l'entropie 2<sup>256</sup> + agilité future 512-bit</h3>
+            <p style="margin-bottom: 10px;"><strong>La réalité du maillon faible :</strong> la sécurité réelle est bornée par <code>min(entropie d'entrée totale, espace de clé du noyau)</code>. Les mots de passe mémorisés par un humain ne fournissent généralement que <strong>2<sup>30</sup>–2<sup>50</sup></strong> bits d'entropie, sous-exploitant un noyau 256-bit.</p>
+            <p><strong>Saturation complète et crypto-agilité :</strong> les justificatifs numériques basés sur un fichier physique injectent un <strong>condensat 256-bit à pleine entropie</strong> (multiplié par le coût de la KDF bi-phase de 32 MiB), saturant intégralement l'espace de clé classique <strong>2<sup>256</sup></strong> (2<sup>128</sup> face à l'algorithme quantique de Grover). Comme nous maîtrisons 100 % du noyau, les déploiements à exigences extrêmes peuvent aussi s'étendre proprement vers un <strong>état et des sorties de hachage 512-bit</strong>.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">Comparaison des capacités techniques face à cinq architectures majeures</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension technique</th>
+                <th class="center">HSM Entreprise / Cloud KMS</th>
+                <th class="center">Standards PQC réseau<br>(ML-KEM / ML-DSA)</th>
+                <th class="center">Chiffrement disque OS<br>(BitLocker / FileVault)</th>
+                <th class="center">Outils open source<br>(7-Zip / VeraCrypt)</th>
+                <th class="center col-highlight">CB Tec / JBA256G3 v1.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fonctionnement hors ligne air-gapped</td>
+                <td class="center">&#x274C; Dépend du réseau / baie</td>
+                <td class="center">&#x26A0;&#xFE0F; Protocoles de transit / signature</td>
+                <td class="center">&#x2705; Local</td>
+                <td class="center">&#x2705; Local</td>
+                <td class="center col-highlight">&#x2705; 100 % hors ligne, zéro module réseau</td>
+              </tr>
+              <tr>
+                <td>Protège les fichiers session ouverte (anti-infostealer)</td>
+                <td class="center">&#x26A0;&#xFE0F; Dépend des ACL du poste</td>
+                <td class="center">&#x274C; Ne verrouille pas les fichiers locaux</td>
+                <td class="center">&#x274C; En clair une fois l'OS déverrouillé</td>
+                <td class="center">&#x26A0;&#xFE0F; Dépend de l'état de montage</td>
+                <td class="center col-highlight">&#x2705; Isolation par fichier + justificatif numérique + verrouillage appareil</td>
+              </tr>
+              <tr>
+                <td>Résilience face aux CVE des bibliothèques open source</td>
+                <td class="center">&#x26A0;&#xFE0F; Correctifs firmware éditeur</td>
+                <td class="center">&#x26A0;&#xFE0F; Repose souvent sur OpenSSL / liboqs</td>
+                <td class="center">&#x26A0;&#xFE0F; Implémentation OS unique</td>
+                <td class="center">&#x26A0;&#xFE0F; Paquets standards publics</td>
+                <td class="center col-highlight">&#x2705; Zéro bibliothèque crypto tierce</td>
+              </tr>
+              <tr>
+                <td>Crypto-diversité (non-réseau euclidien, non-clé publique)</td>
+                <td class="center">&#x274C; Standards homogènes</td>
+                <td class="center">&#x26A0;&#xFE0F; Évolution sur réseaux structurés</td>
+                <td class="center">&#x274C; Standard AES unique</td>
+                <td class="center">&#x274C; Standard public unique</td>
+                <td class="center col-highlight">&#x2705; Diversité 256-bit purement symétrique hors réseaux euclidiens</td>
+              </tr>
+              <tr>
+                <td>Justificatifs numériques sur fichier physique (zéro indice d'en-tête)</td>
+                <td class="center">&#x274C; Aucun</td>
+                <td class="center">&#x274C; Aucun</td>
+                <td class="center">&#x274C; TPM / PIN uniquement</td>
+                <td class="center">&#x26A0;&#xFE0F; Ergonomie complexe</td>
+                <td class="center col-highlight">&#x2705; Tout fichier devient un justificatif 256-bit</td>
+              </tr>
+              <tr>
+                <td>Protection anti-altération par vérification préalable (EtM)</td>
+                <td class="center">&#x2705; Oui (selon implémentation)</td>
+                <td class="center">&#x2705; Oui</td>
+                <td class="center">&#x26A0;&#xFE0F; Niveau secteur</td>
+                <td class="center">&#x274C; 7-Zip peut produire des fichiers corrompus</td>
+                <td class="center col-highlight">&#x2705; Sceau EtM en deux passes ; 0 octet en cas d'altération</td>
+              </tr>
+              <tr>
+                <td>Rôle aux côtés des standards internationaux</td>
+                <td class="center">Colonne vertébrale clés &amp; signatures</td>
+                <td class="center">Transit réseau &amp; PKI</td>
+                <td class="center">Couche disque de base de l'OS</td>
+                <td class="center">Utilitaire local basique</td>
+                <td class="center col-highlight"><strong>Coffre statique complémentaire double couche</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Benchmarks mesurés et tests de sécurité internes</h2>
+        <p class="section-desc">Mesurés sur des binaires pur natifs de <code>JBA256G3 v1.0</code> et <code>JBA256G3 Trial v1.0</code>. Les équipes d'ingénierie d'entreprise peuvent reproduire chaque indicateur lors de leur évaluation PoC.</p>
+
+        <h3 style="margin-bottom: 14px;">Benchmark 1 | Vitesse, empreinte binaire et profil mémoire (0 o – 1 GiB)</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>Indicateur testé</th><th class="center">Valeur mesurée</th><th>Portée technique</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Taille de l'édition complète pur native (Win / Linux .deb / macOS, 7 langues)</td><td class="center mono">339 KB / 116 KB / 919 KB</td><td>Détection automatique intégrée de 7 langues (EN/ZH/JA/ES/FR/DE/RU), lancement instantané &lt; 1 MB, zéro DLL externe (Trial Win : 356.5 KB)</td></tr>
+              <tr><td>Débit du noyau de flux pur</td><td class="center mono">~208 MiB/s</td><td>Exécution logicielle pure sur un cœur, sans instructions cryptographiques matérielles dédiées</td></tr>
+              <tr><td>Chiffrement d'un conteneur de dossier de 100 MiB (20 fichiers &times; 5 MiB)</td><td class="center mono">1,284 s (77,9 MiB/s)</td><td>Aucun fichier temporaire en clair écrit sur SSD ; flux continu en direct + sceau intégral</td></tr>
+              <tr><td>Déchiffrement d'un conteneur de dossier de 100 MiB (vérification en deux passes)</td><td class="center mono">1,982 s (50,5 MiB/s)</td><td>La passe 1 vérifie l'intégralité du sceau avant de créer la moindre arborescence de sortie</td></tr>
+              <tr><td>Chiffrement bout-en-bout fichier unique 100 MiB (KDF + sceau + broyage 3 passes)</td><td class="center mono">2,041 s (49,0 MiB/s)</td><td>Inclut le broyage sécurisé par écrasement en 3 passes du fichier original en clair</td></tr>
+              <tr><td>Déchiffrement bout-en-bout fichier unique 100 MiB (deux passes anti-TOCTOU)</td><td class="center mono">2,012 s (49,7 MiB/s)</td><td>Inclut une double vérification intégrale bloquant les substitutions par condition de course</td></tr>
+              <tr><td>Traitement bout-en-bout d'un gros fichier de 1 GiB</td><td class="center mono">21,79 s (~47 MiB/s)</td><td>Progression par étapes (Analyse &rarr; Chiffrement &rarr; Nettoyage) + reprise pour grandes archives médias/génomiques</td></tr>
+              <tr><td>Pic mémoire (RSS) de 1 MiB à 1 GiB</td><td class="center mono">~33,3 MiB (Constant)</td><td>Empreinte mémoire constante (pic KDF) — jamais de saturation RAM sur les fichiers volumineux</td></tr>
+              <tr><td>Surcoût d'encapsulation par fichier chiffré</td><td class="center mono">Fixe minimal (&lt; 150 octets)</td><td>En-tête d'authentification et sceau fixes que le fichier pèse 1 KB ou 10 GB</td></tr>
+              <tr><td>Latence de la KDF bi-phase anti-TMTO de 32 MiB</td><td class="center mono">~146,3 ms (Apple Silicon)</td><td>Barrière de cassage hors ligne 2,3&times; supérieure aux KDF 16 MiB classiques tout en restant fluide</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">Benchmark 2 | Aléa statistique, effet avalanche et vérifications de canaux auxiliaires</h3>
+        <div class="table-wrap" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr><th>Test de vérification</th><th>Résultat mesuré</th><th class="center">Verdict</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ordonnancement de clé en temps constant (2 000 essais lisses vs semi-premiers)</td><td class="mono">1,000&times; – 1,046&times; (idéal : 1,00&times;)</td><td class="center"><span class="pill-pass">RÉUSSI</span></td></tr>
+              <tr><td>Test de charge sur entrées dégénérées extrêmes (tout à 0 / tout à 1)</td><td>Entropie de Shannon <span class="mono">7,9998+ bits/octet</span> (qualité bruit blanc), test du Chi-deux validé, 0 fuite</td><td class="center"><span class="pill-pass">RÉUSSI</span></td></tr>
+              <tr><td>Effet avalanche et distance de domaine (inversion d'un seul paramètre)</td><td>Distance de Hamming <span class="mono">126 – 139 / 256 bits</span> (idéal : 128 bits)</td><td class="center"><span class="pill-pass">RÉUSSI</span></td></tr>
+              <tr><td>Test de non-chevauchement d'IV liés (<code>iv + delta</code> vs <code>counter = delta</code>)</td><td><span class="mono">100 / 100 paires</span> de flux de clés totalement indépendants</td><td class="center"><span class="pill-pass">RÉUSSI</span></td></tr>
+              <tr><td>Activité des bits de sortie du hachage</td><td><span class="mono">256 / 256 bits</span> actifs, zéro bit inactif, effacement immédiat du contexte</td><td class="center"><span class="pill-pass">RÉUSSI</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 14px;">Benchmark 3 | Sûreté mémoire, tests de sécurité internes et anti-altération natif</h3>
+        <div class="table-wrap" style="margin-bottom: 32px;">
+          <table>
+            <thead>
+              <tr><th>Suite de tests</th><th>Périmètre de vérification</th><th class="center">Résultat</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Régression mathématique et démarrage à froid Clang ASan + UBSan</td>
+                <td>Chemins en temps constant, effet avalanche KDF, séparation NULL vs vecteur nul, limite 0 octet, ordre d'initialisation à froid, mise à zéro complète de la mémoire</td>
+                <td class="center"><span class="pill-pass">TOUT RÉUSSI (0 erreur)</span></td>
+              </tr>
+              <tr>
+                <td>Tests de sécurité internes et fuzzing</td>
+                <td>Vérification de la couche modulaire et des temps d'exécution en temps constant, contrôles de la KDF bi-phase 32 MiB, tests d'inversion de bits sur l'en-tête d'authentification, dizaines de milliers de cas de fuzzing malformés/reprise (rapport complet disponible sous NDA pour les entreprises)</td>
+                <td class="center"><span class="pill-pass">NOYAU VALIDÉ</span></td>
+              </tr>
+              <tr>
+                <td>Suite fonctionnelle conteneur de dossier et édition Trial</td>
+                <td>Dossiers imbriqués Unicode, filtrage des fichiers cachés/à risque, conservation ou suppression confirmée, anti-écrasement automatique <code>(1)</code> sur doublon, limite de 500 MB, passage en mode déchiffrement seul après 10 exécutions / 30 jours (vérifié en conteneur Linux)</td>
+                <td class="center"><span class="pill-pass">RÉUSSI</span></td>
+              </tr>
+              <tr>
+                <td>Test d'altération 1 bit pur natif sur 3 plateformes</td>
+                <td>Modification binaire intentionnelle de 1 bit sur les exécutables compilés Windows / macOS / Linux</td>
+                <td class="center"><span class="pill-pass">Blocage instantané au démarrage</span></td>
+              </tr>
+              <tr>
+                <td>Audit de pureté binaire multiplateforme</td>
+                <td>Zéro avertissement de compilation ; zéro Electron / Chromium / BoringSSL / OpenSSL / AES / SHA / Argon2 ; macOS Universal, Windows x64 (zéro DLL externe), Linux x64 (GTK3 + TUI), Android (SAF pur, zéro permission dangereuse)</td>
+                <td class="center"><span class="pill-pass">TOUT RÉUSSI</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Besoin de la documentation technique complète ?</h3>
+          <p>Les trois premiers résumés publics et guides utilisateur seront publiés avec les téléchargements officiels ; le rapport complet de tests de sécurité internes est mis à disposition des équipes d'entreprise sous accord de confidentialité (NDA) :</p>
+          <div class="grid-2" style="margin-top: 14px;">
+            <button class="btn btn-outline" onclick="showToast('Le résumé public est en cours de finalisation — contactez-nous via la page Contact pour un accès anticipé')">Comparaison architecturale : CB Tec vs chiffrements symétriques classiques (Résumé)</button>
+            <button class="btn btn-outline" onclick="showToast('Le résumé public est en cours de finalisation — contactez-nous via la page Contact pour un accès anticipé')">Positionnement complémentaire : CB Tec et réseaux euclidiens post-quantiques (Résumé)</button>
+            <a href="guide.html" class="btn btn-outline">Guide utilisateur illustré JBA256G3 v1.0 / Trial v1.0 &rarr;</a>
+            <a href="contact.html?topic=enterprise" class="btn btn-primary">Demander le rapport complet de tests de sécurité internes (NDA Entreprise) &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">Guide</a>
+        <a href="index.html">Accueil</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

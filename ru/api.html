@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <title>Native SDK и интеграция API | CB Tec и JBA256G3 v1.0</title>
+  <meta name="description" content="Всё наше нативное криптографическое ядро занимает менее 135 KB без Electron, OpenSSL и сторонних криптозависимостей — поставляется в виде чистых…">
+  <link rel="canonical" href="https://www.cerbertec.com/ru/api">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.cerbertec.com/api">
+  <link rel="alternate" hreflang="en" href="https://www.cerbertec.com/en/api">
+  <link rel="alternate" hreflang="ja" href="https://www.cerbertec.com/ja/api">
+  <link rel="alternate" hreflang="es" href="https://www.cerbertec.com/es/api">
+  <link rel="alternate" hreflang="fr" href="https://www.cerbertec.com/fr/api">
+  <link rel="alternate" hreflang="de" href="https://www.cerbertec.com/de/api">
+  <link rel="alternate" hreflang="ru" href="https://www.cerbertec.com/ru/api">
+  <link rel="alternate" hreflang="x-default" href="https://www.cerbertec.com/en/api">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CB Tec | CerberTec">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Native SDK и интеграция API | CB Tec и JBA256G3 v1.0">
+  <meta property="og:description" content="Всё наше нативное криптографическое ядро занимает менее 135 KB без Electron, OpenSSL и сторонних криптозависимостей — поставляется в виде чистых…">
+  <meta property="og:url" content="https://www.cerbertec.com/ru/api">
+  <meta property="og:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CB Tec (CerberTec) — JBA256G3 Автономная 256-битная защита файлов">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Native SDK и интеграция API | CB Tec и JBA256G3 v1.0">
+  <meta name="twitter:description" content="Всё наше нативное криптографическое ядро занимает менее 135 KB без Electron, OpenSSL и сторонних криптозависимостей — поставляется в виде чистых…">
+  <meta name="twitter:image" content="https://www.cerbertec.com/og/og-ru.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="api" data-static-lang="ru">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>CB Tec<span class="brand-sub">CERBERTEC.COM</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="g3.html">JBA256G3</a>
+        <a href="avalon.html">Avalon ColdKey</a>
+        <a href="technology.html">Технология</a>
+        <a href="demo.html">Демо</a>
+        <a href="download.html">Скачать</a>
+        <a href="api.html" class="active">API</a>
+        <a href="advisories.html">Угрозы</a>
+        <a href="roadmap.html">Планы</a>
+        <a href="enterprise.html">Бизнес</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+        <a href="donate.html">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="lang-select" class="lang-select" aria-label="Выбрать язык">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ru" selected>🌐 Русский</option>
+        </select>
+        <a href="download.html" class="btn btn-primary btn-sm">Пробовать</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <span class="badge">КОРПОРАТИВНЫЙ NATIVE SDK И ИНТЕГРАЦИЯ СТАТИЧЕСКИХ / ДИНАМИЧЕСКИХ БИБЛИОТЕК</span>
+        <h1>Встройте <span>JBA256G3 v1.0</span> напрямую в ваши собственные продукты</h1>
+        <p class="lead">Всё наше нативное криптографическое ядро занимает менее <code>135 KB</code> без Electron, OpenSSL и сторонних криптозависимостей — поставляется в виде чистых кроссплатформенных нативных библиотек и CLI-утилит, позволяя вашей команде быстро выпускать продукты без бесконечных циклов патчей CVE.</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom: 36px;">
+          <div class="card">
+            <span class="card-num">КРОССПЛАТФОРМЕННОЕ МИНИМАЛЬНОЕ ЯДРО</span>
+            <h3>Простая статическая и динамическая интеграция</h3>
+            <p>Поддерживает macOS, Windows x64 (ноль внешних DLL), Linux x64, Android NDK и iOS. Размер ядра — менее <span class="mono">135 KB</span> при стабильном пике памяти <span class="mono">~33.3 MiB</span> (пик 32 MiB KDF, постоянный поток).</p>
+          </div>
+          <div class="card card-accent">
+            <span class="card-num">КРУПНЫЕ ФАЙЛЫ &middot; ПРОВЕРКА ДО ЗАПИСИ</span>
+            <h3>Потоковые контейнеры и возобновление задач</h3>
+            <p>Обрабатывает любые объёмы — от крошечных конфигов до многогигабайтных ИИ-моделей и бэкапов с фиксированными накладными расходами <span class="mono">&lt; 150 байт</span>. Двухпроходная проверка печати всего файла записывает 0 байт при подмене хотя бы 1 бита.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">ЧАСТНЫЕ ДОМЕНЫ И ЗАЩИТА ОТ ПОДДЕЛКИ</span>
+            <h3>Выделенные сборки и проверка происхождения</h3>
+            <p>Компиляция выделенных частных доменов шифрования для каждой компании и неподдельных удостоверений происхождения файлов — гарантируя полную изоляцию шифротекстов между организациями без раскрытия исходного кода.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+          <span class="card-num">ЗАЩИТА ИС &middot; БЕЗ ПУБЛИКАЦИИ ИСХОДНОГО КОДА И СИГНАТУР ФУНКЦИЙ</span>
+          <h3>Корпоративная интеграция в 3 простых шага</h3>
+          <p style="margin-bottom: 18px;">Для защиты интеллектуальной собственности заголовочные файлы SDK и фрагменты кода не публикуются в открытом доступе. Самый быстрый путь для инженерных команд:</p>
+          <div class="grid-3">
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">ШАГ 01</span>
+              <h3>Согласование задач и платформ</h3>
+              <p>Сообщите целевые платформы (Windows / macOS / Linux / Android / iOS), сценарии работы с одиночными файлами или потоковыми папками, а также потребность в частных удостоверениях подлинности источника.</p>
+            </div>
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">ШАГ 02</span>
+              <h3>NDA и практический пакет PoC</h3>
+              <p>В рамках взаимного NDA вы получите полную спецификацию интерфейсов, полный отчёт о внутреннем тестировании безопасности и оценочный пакет Native SDK для живых тестов на вашей инфраструктуре.</p>
+            </div>
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <span class="card-num">ШАГ 03</span>
+              <h3>Поставка выделенного частного домена</h3>
+              <p>После прохождения бенчмарков и приёмочных испытаний мы собираем изолированный релиз с частным доменом эксклюзивно для вашей компании, готовый к немедленному внедрению в продакшн.</p>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
+            <a href="contact.html?topic=enterprise" class="btn btn-primary">Запросить спецификации по NDA и оценку SDK PoC &rarr;</a>
+            <a href="technology.html" class="btn btn-outline">Изучить публичные бенчмарки и шесть опор</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright © 2026 J Will Team (CB Tec). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="guide.html">Руководство</a>
+        <a href="index.html">Главная</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Контакты</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
